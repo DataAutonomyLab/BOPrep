@@ -15,7 +15,7 @@ BO-Prep/
     └── figure/         Plotting scripts for the paper
 ```
 
-The results included in `result/` were compiled from the experiment outputs for the paper.
+The results included in `result/` were compiled from the experiment outputs. They are organized by dataset and TQA system.
 
 ## Setup
 
