@@ -1,0 +1,1391 @@
+{
+  "config": {
+    "run": 2,
+    "system": "DIN-SQL",
+    "planner": "gpt-5.4-mini",
+    "answer_model": "gpt-5.1-codex-mini",
+    "budget_usd": 0.028,
+    "kappa": 0.0,
+    "sketches": 5,
+    "profile": "code/operator_estimator.json",
+    "fallback_profile": "code/operator_estimator_bird.json"
+  },
+  "plans": {
+    "bird-dev-european_football_2-1115": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "Player join Player_Attributes using columns Player.player_api_id and Player_Attributes.player_api_id",
+          "join_columns": [
+            "Player.player_api_id",
+            "Player_Attributes.player_api_id"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"Player.player_name\", \"Player_Attributes.date\", \"Player_Attributes.overall_rating\", \"Player.player_api_id\", \"Player_Attributes.player_api_id\"]",
+          "columns": [
+            "Player.player_name",
+            "Player_Attributes.date",
+            "Player_Attributes.overall_rating",
+            "Player.player_api_id",
+            "Player_Attributes.player_api_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-california_schools-38": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "satscores join schools using columns satscores.cds and schools.CDSCode",
+          "join_columns": [
+            "satscores.cds",
+            "schools.CDSCode"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"satscores.cname\", \"satscores.NumTstTakr\", \"schools.Website\", \"satscores.cds\", \"schools.CDSCode\"]",
+          "columns": [
+            "satscores.cname",
+            "satscores.NumTstTakr",
+            "schools.Website",
+            "satscores.cds",
+            "schools.CDSCode"
+          ]
+        }
+      ]
+    },
+    "bird-dev-codebase_community-680": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "posts join users using columns posts.OwnerUserId and users.Id",
+          "join_columns": [
+            "posts.OwnerUserId",
+            "users.Id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"users.DisplayName\", \"posts.Score\", \"posts.OwnerUserId\", \"users.Id\"]",
+          "columns": [
+            "users.DisplayName",
+            "posts.Score",
+            "posts.OwnerUserId",
+            "users.Id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-formula_1-909": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "races join circuits using columns races.circuitId and circuits.circuitId",
+          "join_columns": [
+            "races.circuitId",
+            "circuits.circuitId"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"races.name\", \"circuits.country\", \"races.circuitId\", \"circuits.circuitId\"]",
+          "columns": [
+            "races.name",
+            "circuits.country",
+            "races.circuitId",
+            "circuits.circuitId"
+          ]
+        }
+      ]
+    },
+    "bird-dev-student_club-1384": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "income join member using columns income.link_to_member and member.member_id",
+          "join_columns": [
+            "income.link_to_member",
+            "member.member_id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"member.first_name\", \"member.last_name\", \"income.amount\", \"income.link_to_member\", \"member.member_id\"]",
+          "columns": [
+            "member.first_name",
+            "member.last_name",
+            "income.amount",
+            "income.link_to_member",
+            "member.member_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-financial-126": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "account join district using columns account.district_id and district.district_id",
+          "join_columns": [
+            "account.district_id",
+            "district.district_id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"account.date\", \"district.A2\", \"account.district_id\", \"district.district_id\"]",
+          "columns": [
+            "account.date",
+            "district.A2",
+            "account.district_id",
+            "district.district_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-superhero-783": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "superhero join colour using columns superhero.eye_colour_id and colour.id",
+          "join_columns": [
+            "superhero.eye_colour_id",
+            "colour.id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"superhero.skin_colour_id\", \"colour.colour\", \"superhero.eye_colour_id\", \"colour.id\"]",
+          "columns": [
+            "superhero.skin_colour_id",
+            "colour.colour",
+            "superhero.eye_colour_id",
+            "colour.id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-financial-105": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "loan join account using columns loan.account_id and account.account_id",
+          "join_columns": [
+            "loan.account_id",
+            "account.account_id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"loan.date\", \"account.district_id\", \"loan.account_id\", \"account.account_id\"]",
+          "columns": [
+            "loan.date",
+            "account.district_id",
+            "loan.account_id",
+            "account.account_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-formula_1-920": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "circuits join races using columns circuits.circuitId and races.circuitId",
+          "join_columns": [
+            "circuits.circuitId",
+            "races.circuitId"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"circuits.name\", \"races.year\", \"circuits.circuitId\", \"races.circuitId\"]",
+          "columns": [
+            "circuits.name",
+            "races.year",
+            "circuits.circuitId",
+            "races.circuitId"
+          ]
+        }
+      ]
+    },
+    "bird-dev-thrombosis_prediction-1252": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "Laboratory join Patient using columns Laboratory.ID and Patient.ID",
+          "join_columns": [
+            "Laboratory.ID",
+            "Patient.ID"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Join",
+          "requirement": "Patient join Examination using columns Patient.ID and Examination.ID",
+          "join_columns": [
+            "Patient.ID",
+            "Examination.ID"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"Laboratory.ID\", \"Laboratory.IGG\", \"Examination.ID\", \"Examination.Symptoms\", \"Patient.ID\"]",
+          "columns": [
+            "Laboratory.ID",
+            "Laboratory.IGG",
+            "Examination.ID",
+            "Examination.Symptoms",
+            "Patient.ID"
+          ]
+        }
+      ]
+    },
+    "bird-dev-toxicology-285": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "connected join bond using columns connected.bond_id and bond.bond_id",
+          "join_columns": [
+            "connected.bond_id",
+            "bond.bond_id"
+          ],
+          "implementation": "param_generation",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Join",
+          "requirement": "bond join atom using columns bond.molecule_id and atom.molecule_id",
+          "join_columns": [
+            "bond.molecule_id",
+            "atom.molecule_id"
+          ],
+          "implementation": "param_generation",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"bond.bond_id\", \"atom.element\", \"connected.bond_id\", \"bond.molecule_id\", \"atom.molecule_id\"]",
+          "columns": [
+            "bond.bond_id",
+            "atom.element",
+            "connected.bond_id",
+            "bond.molecule_id",
+            "atom.molecule_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-card_games-385": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "cards join rulings using columns cards.uuid and rulings.uuid",
+          "join_columns": [
+            "cards.uuid",
+            "rulings.uuid"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"cards.name\", \"cards.uuid\", \"rulings.text\", \"rulings.uuid\"]",
+          "columns": [
+            "cards.name",
+            "cards.uuid",
+            "rulings.text",
+            "rulings.uuid"
+          ]
+        }
+      ]
+    },
+    "bird-dev-codebase_community-622": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "badges join users using columns badges.UserId and users.Id",
+          "join_columns": [
+            "badges.UserId",
+            "users.Id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"users.DisplayName\", \"badges.Name\", \"badges.UserId\", \"users.Id\"]",
+          "columns": [
+            "users.DisplayName",
+            "badges.Name",
+            "badges.UserId",
+            "users.Id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-debit_card_specializing-1506": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "transactions_1k join gasstations using columns transactions_1k.GasStationID and gasstations.GasStationID",
+          "join_columns": [
+            "transactions_1k.GasStationID",
+            "gasstations.GasStationID"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Join",
+          "requirement": "transactions_1k join products using columns transactions_1k.ProductID and products.ProductID",
+          "join_columns": [
+            "transactions_1k.ProductID",
+            "products.ProductID"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"gasstations.Country\", \"products.Description\", \"transactions_1k.GasStationID\", \"gasstations.GasStationID\", \"transactions_1k.ProductID\", \"products.ProductID\"]",
+          "columns": [
+            "gasstations.Country",
+            "products.Description",
+            "transactions_1k.GasStationID",
+            "gasstations.GasStationID",
+            "transactions_1k.ProductID",
+            "products.ProductID"
+          ]
+        }
+      ]
+    },
+    "bird-dev-formula_1-940": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "results join drivers using columns results.driverId and drivers.driverId",
+          "join_columns": [
+            "results.driverId",
+            "drivers.driverId"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Join",
+          "requirement": "results join races using columns results.raceId and races.raceId",
+          "join_columns": [
+            "results.raceId",
+            "races.raceId"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"results.time\", \"races.year\", \"races.name\", \"drivers.driverId\", \"results.driverId\", \"results.raceId\", \"races.raceId\"]",
+          "columns": [
+            "results.time",
+            "races.year",
+            "races.name",
+            "drivers.driverId",
+            "results.driverId",
+            "results.raceId",
+            "races.raceId"
+          ]
+        }
+      ]
+    },
+    "bird-dev-codebase_community-576": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "comments join users using columns comments.UserId and users.Id",
+          "join_columns": [
+            "comments.UserId",
+            "users.Id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"comments.Text\", \"comments.UserId\", \"users.DisplayName\", \"users.Id\"]",
+          "columns": [
+            "comments.Text",
+            "comments.UserId",
+            "users.DisplayName",
+            "users.Id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-european_football_2-1071": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "Team join Team_Attributes using columns Team.team_api_id and Team_Attributes.team_api_id",
+          "join_columns": [
+            "Team.team_api_id",
+            "Team_Attributes.team_api_id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"Team.team_short_name\", \"Team_Attributes.buildUpPlaySpeed\", \"Team_Attributes.buildUpPlayDribbling\", \"Team_Attributes.buildUpPlayPassing\", \"Team.team_api_id\", \"Team_Attributes.team_api_id\"]",
+          "columns": [
+            "Team.team_short_name",
+            "Team_Attributes.buildUpPlaySpeed",
+            "Team_Attributes.buildUpPlayDribbling",
+            "Team_Attributes.buildUpPlayPassing",
+            "Team.team_api_id",
+            "Team_Attributes.team_api_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-debit_card_specializing-1510": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "transactions_1k join gasstations using columns transactions_1k.GasStationID and gasstations.GasStationID",
+          "join_columns": [
+            "transactions_1k.GasStationID",
+            "gasstations.GasStationID"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"total_price\" from source columns [\"transactions_1k.Amount\", \"transactions_1k.Price\"]",
+          "columns": [
+            "transactions_1k.Amount",
+            "transactions_1k.Price"
+          ],
+          "new_column": "total_price",
+          "implementation": "param_generation",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"gasstations.Country\", \"transactions_1k.Amount\", \"total_price\", \"transactions_1k.Price\", \"transactions_1k.GasStationID\", \"gasstations.GasStationID\"]",
+          "columns": [
+            "gasstations.Country",
+            "transactions_1k.Amount",
+            "total_price",
+            "transactions_1k.Price",
+            "transactions_1k.GasStationID",
+            "gasstations.GasStationID"
+          ]
+        }
+      ]
+    },
+    "bird-dev-student_club-1368": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "member join major using columns member.link_to_major and major.major_id",
+          "join_columns": [
+            "member.link_to_major",
+            "major.major_id"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"member.phone\", \"member.link_to_major\", \"major.major_name\", \"major.major_id\"]",
+          "columns": [
+            "member.phone",
+            "member.link_to_major",
+            "major.major_name",
+            "major.major_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-toxicology-311": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "atom join bond using columns atom.molecule_id and bond.molecule_id",
+          "join_columns": [
+            "atom.molecule_id",
+            "bond.molecule_id"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.3-codex"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"atom.molecule_id\", \"atom.element\", \"bond.bond_type\", \"bond.molecule_id\"]",
+          "columns": [
+            "atom.molecule_id",
+            "atom.element",
+            "bond.bond_type",
+            "bond.molecule_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-toxicology-297": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "atom join molecule using columns atom.molecule_id and molecule.molecule_id",
+          "join_columns": [
+            "atom.molecule_id",
+            "molecule.molecule_id"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"atom.element\", \"molecule.label\", \"atom.molecule_id\", \"molecule.molecule_id\"]",
+          "columns": [
+            "atom.element",
+            "molecule.label",
+            "atom.molecule_id",
+            "molecule.molecule_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-european_football_2-1065": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "Team join Team_Attributes using columns Team.team_api_id and Team_Attributes.team_api_id",
+          "join_columns": [
+            "Team.team_api_id",
+            "Team_Attributes.team_api_id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"Team.team_long_name\", \"Team_Attributes.buildUpPlaySpeedClass\", \"Team.team_api_id\", \"Team_Attributes.team_api_id\"]",
+          "columns": [
+            "Team.team_long_name",
+            "Team_Attributes.buildUpPlaySpeedClass",
+            "Team.team_api_id",
+            "Team_Attributes.team_api_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-thrombosis_prediction-1231": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "Laboratory join Patient using columns Laboratory.ID and Patient.ID",
+          "join_columns": [
+            "Laboratory.ID",
+            "Patient.ID"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"Patient.Birthday\", \"Patient.SEX\", \"Laboratory.CPK\", \"Laboratory.ID\", \"Patient.ID\"]",
+          "columns": [
+            "Patient.Birthday",
+            "Patient.SEX",
+            "Laboratory.CPK",
+            "Laboratory.ID",
+            "Patient.ID"
+          ]
+        }
+      ]
+    },
+    "bird-dev-european_football_2-1056": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "League join Country using columns League.country_id and Country.id",
+          "join_columns": [
+            "League.country_id",
+            "Country.id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"League.name\", \"Country.name\", \"League.country_id\", \"Country.id\"]",
+          "columns": [
+            "League.name",
+            "Country.name",
+            "League.country_id",
+            "Country.id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-codebase_community-600": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "postLinks join posts using columns postLinks.RelatedPostId and posts.Id",
+          "join_columns": [
+            "postLinks.RelatedPostId",
+            "posts.Id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"postLinks.PostId\", \"posts.Id\", \"posts.ViewCount\", \"posts.FavoriteCount\", \"postLinks.RelatedPostId\"]",
+          "columns": [
+            "postLinks.PostId",
+            "posts.Id",
+            "posts.ViewCount",
+            "posts.FavoriteCount",
+            "postLinks.RelatedPostId"
+          ]
+        }
+      ]
+    },
+    "bird-dev-card_games-507": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "cards join set_translations using columns cards.setCode and set_translations.setCode",
+          "join_columns": [
+            "cards.setCode",
+            "set_translations.setCode"
+          ],
+          "implementation": "param_generation",
+          "model": "claude-sonnet-4-6"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"cards.isOnlineOnly\", \"set_translations.language\", \"set_translations.translation\", \"cards.setCode\", \"set_translations.setCode\"]",
+          "columns": [
+            "cards.isOnlineOnly",
+            "set_translations.language",
+            "set_translations.translation",
+            "cards.setCode",
+            "set_translations.setCode"
+          ]
+        }
+      ]
+    },
+    "bird-dev-student_club-1339": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "expense join member using columns expense.link_to_member and member.member_id",
+          "join_columns": [
+            "expense.link_to_member",
+            "member.member_id"
+          ],
+          "implementation": "param_generation",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"member.first_name\", \"member.last_name\", \"expense.expense_date\", \"expense.cost\", \"expense.link_to_member\", \"member.member_id\"]",
+          "columns": [
+            "member.first_name",
+            "member.last_name",
+            "expense.expense_date",
+            "expense.cost",
+            "expense.link_to_member",
+            "member.member_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-toxicology-210": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "connected join bond using columns connected.bond_id and bond.bond_id",
+          "join_columns": [
+            "connected.bond_id",
+            "bond.bond_id"
+          ],
+          "implementation": "param_generation",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"connected.atom_id\", \"connected.atom_id2\", \"bond.bond_type\", \"connected.bond_id\", \"bond.bond_id\"]",
+          "columns": [
+            "connected.atom_id",
+            "connected.atom_id2",
+            "bond.bond_type",
+            "connected.bond_id",
+            "bond.bond_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-toxicology-206": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "connected join bond using columns connected.bond_id and bond.bond_id",
+          "join_columns": [
+            "connected.bond_id",
+            "bond.bond_id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Join",
+          "requirement": "connected join atom using columns connected.atom_id and atom.atom_id",
+          "join_columns": [
+            "connected.atom_id",
+            "atom.atom_id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"bond.bond_id\", \"atom.atom_id\", \"atom.element\", \"connected.bond_id\", \"connected.atom_id\"]",
+          "columns": [
+            "bond.bond_id",
+            "atom.atom_id",
+            "atom.element",
+            "connected.bond_id",
+            "connected.atom_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-thrombosis_prediction-1204": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "Laboratory join Patient using columns Laboratory.ID and Patient.ID",
+          "join_columns": [
+            "Laboratory.ID",
+            "Patient.ID"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"Patient.ID\", \"Patient.First Date\", \"Laboratory.Date\", \"Laboratory.ID\"]",
+          "columns": [
+            "Patient.ID",
+            "Patient.First Date",
+            "Laboratory.Date",
+            "Laboratory.ID"
+          ]
+        }
+      ]
+    },
+    "bird-dev-toxicology-200": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "bond join molecule using columns bond.molecule_id and molecule.molecule_id",
+          "join_columns": [
+            "bond.molecule_id",
+            "molecule.molecule_id"
+          ],
+          "implementation": "param_generation",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"bond.bond_type\", \"molecule.label\", \"bond.molecule_id\", \"molecule.molecule_id\"]",
+          "columns": [
+            "bond.bond_type",
+            "molecule.label",
+            "bond.molecule_id",
+            "molecule.molecule_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-debit_card_specializing-1513": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "transactions_1k join gasstations using columns transactions_1k.GasStationID and gasstations.GasStationID",
+          "join_columns": [
+            "transactions_1k.GasStationID",
+            "gasstations.GasStationID"
+          ],
+          "implementation": "param_generation",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"transactions_1k.Date\", \"transactions_1k.Time\", \"gasstations.Country\", \"transactions_1k.GasStationID\", \"gasstations.GasStationID\"]",
+          "columns": [
+            "transactions_1k.Date",
+            "transactions_1k.Time",
+            "gasstations.Country",
+            "transactions_1k.GasStationID",
+            "gasstations.GasStationID"
+          ]
+        }
+      ]
+    },
+    "bird-dev-card_games-391": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "cards join foreign_data using columns cards.uuid and foreign_data.uuid",
+          "join_columns": [
+            "cards.uuid",
+            "foreign_data.uuid"
+          ],
+          "implementation": "param_generation",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"cards.type\", \"cards.borderColor\", \"cards.uuid\", \"foreign_data.language\", \"foreign_data.uuid\"]",
+          "columns": [
+            "cards.type",
+            "cards.borderColor",
+            "cards.uuid",
+            "foreign_data.language",
+            "foreign_data.uuid"
+          ]
+        }
+      ]
+    },
+    "bird-dev-financial-121": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "account join district using columns account.district_id and district.district_id",
+          "join_columns": [
+            "account.district_id",
+            "district.district_id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gpt-5.3-codex"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"account.account_id\", \"account.date\", \"district.A2\", \"account.district_id\", \"district.district_id\"]",
+          "columns": [
+            "account.account_id",
+            "account.date",
+            "district.A2",
+            "account.district_id",
+            "district.district_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-codebase_community-550": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "tags join posts using columns tags.ExcerptPostId and posts.Id",
+          "join_columns": [
+            "tags.ExcerptPostId",
+            "posts.Id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gpt-5.3-codex"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"tags.Count\", \"tags.TagName\", \"posts.Body\", \"tags.ExcerptPostId\", \"posts.Id\"]",
+          "columns": [
+            "tags.Count",
+            "tags.TagName",
+            "posts.Body",
+            "tags.ExcerptPostId",
+            "posts.Id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-toxicology-232": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "bond join molecule using columns bond.molecule_id and molecule.molecule_id",
+          "join_columns": [
+            "bond.molecule_id",
+            "molecule.molecule_id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gpt-5.3-codex"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"bond.bond_type\", \"molecule.label\", \"molecule.molecule_id\", \"bond.molecule_id\"]",
+          "columns": [
+            "bond.bond_type",
+            "molecule.label",
+            "molecule.molecule_id",
+            "bond.molecule_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-codebase_community-707": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "posts join comments using columns posts.Id and comments.PostId",
+          "join_columns": [
+            "posts.Id",
+            "comments.PostId"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"posts.ViewCount\", \"posts.Id\", \"comments.Score\", \"comments.Text\", \"comments.PostId\"]",
+          "columns": [
+            "posts.ViewCount",
+            "posts.Id",
+            "comments.Score",
+            "comments.Text",
+            "comments.PostId"
+          ]
+        }
+      ]
+    },
+    "bird-dev-thrombosis_prediction-1307": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "Laboratory join Patient using columns Laboratory.ID and Patient.ID",
+          "join_columns": [
+            "Laboratory.ID",
+            "Patient.ID"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"Laboratory.RBC\", \"Patient.Admission\", \"Patient.ID\", \"Laboratory.ID\"]",
+          "columns": [
+            "Laboratory.RBC",
+            "Patient.Admission",
+            "Patient.ID",
+            "Laboratory.ID"
+          ]
+        }
+      ]
+    },
+    "bird-dev-thrombosis_prediction-1280": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "Laboratory join Patient using columns Laboratory.ID and Patient.ID",
+          "join_columns": [
+            "Laboratory.ID",
+            "Patient.ID"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"Patient.SEX\", \"Laboratory.GOT\", \"Laboratory.ID\", \"Patient.ID\"]",
+          "columns": [
+            "Patient.SEX",
+            "Laboratory.GOT",
+            "Laboratory.ID",
+            "Patient.ID"
+          ]
+        }
+      ]
+    },
+    "bird-dev-student_club-1453": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "event join budget using columns event.event_id and budget.link_to_event",
+          "join_columns": [
+            "event.event_id",
+            "budget.link_to_event"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"budget.category\", \"budget.amount\", \"budget.link_to_event\", \"event.event_name\", \"event.event_id\"]",
+          "columns": [
+            "budget.category",
+            "budget.amount",
+            "budget.link_to_event",
+            "event.event_name",
+            "event.event_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-debit_card_specializing-1480": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "customers join yearmonth using columns customers.CustomerID and yearmonth.CustomerID",
+          "join_columns": [
+            "customers.CustomerID",
+            "yearmonth.CustomerID"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"customers.Segment\", \"yearmonth.Date\", \"yearmonth.Consumption\", \"customers.CustomerID\", \"yearmonth.CustomerID\"]",
+          "columns": [
+            "customers.Segment",
+            "yearmonth.Date",
+            "yearmonth.Consumption",
+            "customers.CustomerID",
+            "yearmonth.CustomerID"
+          ]
+        }
+      ]
+    },
+    "bird-dev-student_club-1415": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "member join major using columns member.link_to_major and major.major_id",
+          "join_columns": [
+            "member.link_to_major",
+            "major.major_id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "claude-sonnet-4-6"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"member.position\", \"major.major_name\", \"member.link_to_major\", \"major.major_id\"]",
+          "columns": [
+            "member.position",
+            "major.major_name",
+            "member.link_to_major",
+            "major.major_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-thrombosis_prediction-1296": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "Patient join Laboratory using columns Patient.ID and Laboratory.ID",
+          "join_columns": [
+            "Patient.ID",
+            "Laboratory.ID"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "claude-sonnet-4-6"
+        },
+        {
+          "operator": "Join",
+          "requirement": "Patient join Examination using columns Patient.ID and Examination.ID",
+          "join_columns": [
+            "Patient.ID",
+            "Examination.ID"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "claude-sonnet-4-6"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"Laboratory.T-BIL\", \"Laboratory.ID\", \"Laboratory.Date\", \"Examination.ID\", \"Examination.ANA\", \"Patient.ID\"]",
+          "columns": [
+            "Laboratory.T-BIL",
+            "Laboratory.ID",
+            "Laboratory.Date",
+            "Examination.ID",
+            "Examination.ANA",
+            "Patient.ID"
+          ]
+        }
+      ]
+    },
+    "bird-dev-financial-163": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "account join loan using columns account.account_id and loan.account_id",
+          "join_columns": [
+            "account.account_id",
+            "loan.account_id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Join",
+          "requirement": "account join district using columns account.district_id and district.district_id",
+          "join_columns": [
+            "account.district_id",
+            "district.district_id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"loan.status\", \"account.district_id\", \"district.district_id\", \"account.account_id\", \"loan.account_id\"]",
+          "columns": [
+            "loan.status",
+            "account.district_id",
+            "district.district_id",
+            "account.account_id",
+            "loan.account_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-student_club-1455": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "budget join event using columns budget.link_to_event and event.event_id",
+          "join_columns": [
+            "budget.link_to_event",
+            "event.event_id"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"budget.category\", \"budget.amount\", \"event.event_name\", \"budget.link_to_event\", \"event.event_id\"]",
+          "columns": [
+            "budget.category",
+            "budget.amount",
+            "event.event_name",
+            "budget.link_to_event",
+            "event.event_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-formula_1-853": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "races join circuits using columns races.circuitId and circuits.circuitId",
+          "join_columns": [
+            "races.circuitId",
+            "circuits.circuitId"
+          ],
+          "implementation": "param_generation",
+          "model": "claude-sonnet-4-6"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"circuits.country\", \"races.name\", \"races.circuitId\", \"circuits.circuitId\"]",
+          "columns": [
+            "circuits.country",
+            "races.name",
+            "races.circuitId",
+            "circuits.circuitId"
+          ]
+        }
+      ]
+    },
+    "bird-dev-codebase_community-542": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "posts join users using columns posts.OwnerUserId and users.Id",
+          "join_columns": [
+            "posts.OwnerUserId",
+            "users.Id"
+          ],
+          "implementation": "param_generation",
+          "model": "claude-sonnet-4-6"
+        },
+        {
+          "operator": "Join",
+          "requirement": "comments join posts using columns comments.PostId and posts.Id",
+          "join_columns": [
+            "comments.PostId",
+            "posts.Id"
+          ],
+          "implementation": "param_generation",
+          "model": "claude-sonnet-4-6"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"users.DisplayName\", \"posts.Id\", \"comments.Id\", \"posts.OwnerUserId\", \"users.Id\", \"comments.PostId\"]",
+          "columns": [
+            "users.DisplayName",
+            "posts.Id",
+            "comments.Id",
+            "posts.OwnerUserId",
+            "users.Id",
+            "comments.PostId"
+          ]
+        }
+      ]
+    },
+    "bird-dev-financial-140": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "account join district using columns account.district_id and district.district_id",
+          "join_columns": [
+            "account.district_id",
+            "district.district_id"
+          ],
+          "implementation": "param_generation",
+          "model": "claude-sonnet-4-6"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"district.A2\", \"account.account_id\", \"account.district_id\", \"district.district_id\"]",
+          "columns": [
+            "district.A2",
+            "account.account_id",
+            "account.district_id",
+            "district.district_id"
+          ]
+        }
+      ]
+    },
+    "bird-dev-thrombosis_prediction-1217": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "Patient join Laboratory using columns Patient.ID and Laboratory.ID",
+          "join_columns": [
+            "Patient.ID",
+            "Laboratory.ID"
+          ],
+          "implementation": "param_generation",
+          "model": "claude-sonnet-4-6"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"Patient.Birthday\", \"Laboratory.ALB\", \"Patient.ID\", \"Laboratory.ID\"]",
+          "columns": [
+            "Patient.Birthday",
+            "Laboratory.ALB",
+            "Patient.ID",
+            "Laboratory.ID"
+          ]
+        }
+      ]
+    },
+    "bird-dev-european_football_2-1114": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Join",
+          "requirement": "Player_Attributes join Player using columns Player_Attributes.player_fifa_api_id and Player.player_fifa_api_id",
+          "join_columns": [
+            "Player_Attributes.player_fifa_api_id",
+            "Player.player_fifa_api_id"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.3-codex"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"Player.player_name\", \"Player_Attributes.date\", \"Player_Attributes.overall_rating\", \"Player_Attributes.player_fifa_api_id\", \"Player.player_fifa_api_id\"]",
+          "columns": [
+            "Player.player_name",
+            "Player_Attributes.date",
+            "Player_Attributes.overall_rating",
+            "Player_Attributes.player_fifa_api_id",
+            "Player.player_fifa_api_id"
+          ]
+        }
+      ]
+    }
+  }
+}

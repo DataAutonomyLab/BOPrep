@@ -1,0 +1,3015 @@
+{
+  "config": {
+    "run": 3,
+    "system": "NL2SQL",
+    "planner": "gpt-5.4-mini",
+    "answer_model": "gpt-5.1-codex-mini",
+    "budget_usd": 0.016,
+    "kappa": 0.0,
+    "sketches": 5,
+    "profile": "code/operator_estimator.json"
+  },
+  "metrics": {
+    "accuracy": 0.92
+  },
+  "predictions": {
+    "test_19": {
+      "id": "test_19",
+      "question": "milcah chemos has a record of 9:15.06 in the 3000 m steeplechase event",
+      "table": "row_id | athlete | record\n---|---|---\n1 | shelly - ann fraser - pryce | 10.72 ( - 0.3 m / s)\n2 | merlene ottey | 21.64 ( + 0.8 m / s)\n3 | sanya richards | 48.83\n4 | pamela jelimo | 1:55.16\n5 | svetlana masterkova | 2:28.98\n6 | sureyya ayhan | 3:55.33\n7 | maryam yusuf jamal | 4:17.75\n8 | gelete burka | 5:30.19\n9 | meseret defar | 8:24.81 +\n10 | meseret defar | 8:58.58\n11 | vivian cheruiyot | 14:25.43\n12 | yordanka donkova | 12.42 ( - 0.3 m / s)\n13 | nezha bidouane | 53.43\n14 | milcah chemos | 9:15.06\n15 | anna chicherova | 2.05 m\n16 | yelena isinbayeva | 4.93 m\n17 | heike drechsler | 7.25 m ( + 1.7 m / s)\n18 | tatyana lebedeva | 15.14 m ( + 0.3 m / s)\n19 | natalya lisovskaya | 20.57 m\n20 | tsvetanka christova | 69.84 m\n21 | fatima whitbread trine hattestad | 72.18 m ( old design ) 67.76 m ( current design )\n22 | united states | 42.97",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00273975,
+        "plan_time_sec": 4.349542399999999,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.004286199999999241
+      }
+    },
+    "test_24": {
+      "id": "test_24",
+      "question": "fatima whitbread trine hattestad was in the discus throw event",
+      "table": "row_id | athlete | event | date\n---|---|---|---\n1 | shelly - ann fraser - pryce | 100 m | 6 september 2013\n2 | merlene ottey | 200 m | 13 september 1991\n3 | sanya richards | 400 m | 4 september 2009\n4 | pamela jelimo | 800 m | 6 september 2008\n5 | svetlana masterkova | 1000 m | 23 august 1996\n6 | sureyya ayhan | 1500 m | 5 september 2003\n7 | maryam yusuf jamal | mile | 14 september 2007\n8 | gelete burka | 2000 m | 4 september 2009\n9 | meseret defar | 3000 m | 14 september 2007\n10 | meseret defar | two miles | 14 september 2007\n11 | vivian cheruiyot | 5000 m | 6 september 2008\n12 | yordanka donkova | 100 m hurdles | 5 september 1986\n13 | nezha bidouane | 400 m hurdles | 28 august 1998\n14 | milcah chemos | 3000 m steeplechase | 6 september 2013\n15 | anna chicherova | high jump | 16 september 2011\n16 | yelena isinbayeva | pole vault | 26 august 2005\n17 | heike drechsler | long jump | 13 september 1991\n18 | tatyana lebedeva | triple jump | 5 september 2003\n19 | natalya lisovskaya | shot put | 11 september 1987\n20 | tsvetanka christova | discus throw | 5 september 1986\n21 | fatima whitbread trine hattestad | javelin throw | 5 september 1986 25 august 2000\n22 | united states | 4100 m relay | 19 august 1988",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026265,
+        "plan_time_sec": 2.9036752000000003,
+        "implementation_cost_usd": 0.00152775,
+        "implementation_time_sec": 2.2832078000000013
+      }
+    },
+    "test_31": {
+      "id": "test_31",
+      "question": "game 4 had a location attendance of at&t center 20491 and the series was 1 - 1",
+      "table": "row_id | game | location_attendance | series\n---|---|---|---\n1 | 1 | at&t center 18797 | 0-1\n2 | 2 | at&t center 18797 | 1-1\n3 | 3 | american airlines center 20491 | 1-2\n4 | 4 | american airlines center 20829 | 1-3\n5 | 5 | at&t center 20829 | 1-4",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00335475,
+        "plan_time_sec": 3.1852766999999993,
+        "implementation_cost_usd": 0.0013245,
+        "implementation_time_sec": 3.1287295999999998
+      }
+    },
+    "test_44": {
+      "id": "test_44",
+      "question": "uab was the opponent when the attendance was 33002",
+      "table": "row_id | date | opponent | attendance\n---|---|---|---\n1 | september 5 | virginia tech | 48134\n2 | september 12 | chattanooga | 34028\n3 | september 19 | ohio | 19186\n4 | october 3 | army | 40607\n5 | october 10 | uab | 31002\n6 | october 17 | alabama | 80079\n7 | october 24 | southern miss | 24020\n8 | october 31 | houston | 26821\n9 | november 5 | cincinnati | 19098\n10 | november 14 | louisville | 26258\n11 | november 21 | memphis | 16052\n12 | all times are in eastern | all times are in eastern | [n.a.]",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0025867499999999996,
+        "plan_time_sec": 2.4836145999999992,
+        "implementation_cost_usd": 0.0009697499999999999,
+        "implementation_time_sec": 1.493174800000002
+      }
+    },
+    "test_57": {
+      "id": "test_57",
+      "question": "t7 is the place of peter oosterhuis , who won 7500",
+      "table": "row_id | place | player | money\n---|---|---|---\n1 | 1 | lou graham | [n.a.]\n2 | 1 | john mahaffey | [n.a.]\n3 | 3 | frank beard | 10875\n4 | 3 | ben crenshaw | 10875\n5 | 3 | hale irwin | 10875\n6 | 3 | bob murphy | 10875\n7 | 7 | jack nicklaus | 7500\n8 | 7 | peter oosterhuis | 7500\n9 | 9 | pat fitzsimons | 5000\n10 | 9 | arnold palmer | 5000\n11 | 9 | tom watson | 5000",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002934,
+        "plan_time_sec": 3.471795499999999,
+        "implementation_cost_usd": 0.0017369999999999998,
+        "implementation_time_sec": 6.148576599999998
+      }
+    },
+    "test_61": {
+      "id": "test_61",
+      "question": "there were 2.4 blocks per game in the selection where not field goal percentage was 594 (2nd)",
+      "table": "row_id | selection | field_goal_percentage | blocks_per_game\n---|---|---|---\n1 | 1 | 531 | 0.7\n2 | 2 | 576 | 1.9\n3 | 3 | 618 | 2.7\n4 | 4 | 598 | 2.9\n5 | 5 | 594 | 2.4",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0034515,
+        "plan_time_sec": 3.4153281999999976,
+        "implementation_cost_usd": 0.001905,
+        "implementation_time_sec": 3.1350063000000006
+      }
+    },
+    "test_62": {
+      "id": "test_62",
+      "question": "there were 24.8 points per game in the selection where rebounds per game were 17",
+      "table": "row_id | selection | points_per_game | rebounds_per_game\n---|---|---|---\n1 | 1 | 18.1 | 14.0\n2 | 2 | 17.1 | 13.6\n3 | 3 | 23.8 | 15.0\n4 | 4 | 21.7 | 16.1\n5 | 5 | 21.8 | 12.1",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0031335,
+        "plan_time_sec": 3.0212717,
+        "implementation_cost_usd": 0.00237,
+        "implementation_time_sec": 2.144707100000005
+      }
+    },
+    "test_68": {
+      "id": "test_68",
+      "question": "the toronto maple leafs is the only opponent with 63 points",
+      "table": "row_id | opponent | points\n---|---|---\n1 | detroit red wings | 59\n2 | california golden seals | 60\n3 | minnesota north stars | 60\n4 | pittsburgh penguins | 61\n5 | new york rangers | 61\n6 | toronto maple leafs | 63\n7 | new york rangers | 65\n8 | boston bruins | 65\n9 | toronto maple leafs | 66\n10 | montreal canadiens | 66\n11 | minnesota north stars | 67\n12 | chicago black hawks | 67\n13 | pittsburgh penguins | 69",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026490000000000003,
+        "plan_time_sec": 3.4203926999999936,
+        "implementation_cost_usd": 0.0017569999999999999,
+        "implementation_time_sec": 3.4543508999999943
+      }
+    },
+    "test_74": {
+      "id": "test_74",
+      "question": "an army - navy game will be played on 10 dec 2016 at baltimore , md",
+      "table": "row_id | season | army_navy_score\n---|---|---\n1 | 1972 | 23-15\n2 | 1973 | 51-0\n3 | 1974 | 19-0\n4 | 1975 | 30-6\n5 | 1976 | 38-10\n6 | 1977 | 17-14\n7 | 1978 | 28-0\n8 | 1979 | 31-7\n9 | 1980 | 33-6\n10 | 1981 | 3-3\n11 | 1982 | 24-7\n12 | 1983 | 42-13\n13 | 1984 | 28-11\n14 | 1985 | 17-7\n15 | 1986 | 27-7\n16 | 1987 | 17-3\n17 | 1988 | 20-15\n18 | 1989 | 19-17\n19 | 1990 | 30-20\n20 | 1991 | 24-3\n21 | 1992 | 25-24\n22 | 1993 | 16-14\n......",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0031627499999999998,
+        "plan_time_sec": 3.465614400000007,
+        "implementation_cost_usd": 0.0015525,
+        "implementation_time_sec": 56.697553400000004
+      }
+    },
+    "test_80": {
+      "id": "test_80",
+      "question": "in 2006 , the mixed doubles was danny bawa chrisnanta debby susanto and the boys singles was nugroho andi saputro",
+      "table": "row_id | year | boys_singles | girls_singles | boys_doubles | girls_doubles | mixed_doubles\n---|---|---|---|---|---|---\n1 | 2001 | Holvy de Pauw | maria kristin yulianti | hendra setiawan joko riyadi | lilyana natsir natalia poluakan | Hendra Setiawan / Greysia Polii\n2 | 2002 | Andre Kurniawan Tedjono | fransisca ratnasari | ujang suherlan yoga ukikasah | purwati meiliana jauhari | Muhammad Rijal / Meiliana Jauhari\n3 | 2003 | Alamsyah Yunus | wiwis meilyanna | fran kurniawan chandra kowi | pia zebadiah nitya krishinda maheswari | Fran Kurniawan / Yulianti\n4 | 2004 | Andre Kurniawan Tedjono | pia zebadiah | aditya dwi putra i made agung | pia zebadiah nitya krishinda maheswari | Lingga Lie / Yulianti\n5 | 2005 | Achmad Rivai | bellaetrix manuputty | rio willianto davin prawidssa | lily siswanti shendy puspa irawati | Abdul Rahman / Richi Puspita Dili\n6 | 2006 | Nugroho Andi Saputro | sylvinna kurniawan | danny bawa chrisnanta afiat yuris wirawan | bellaetrix manuputty samantha lintang | Danny Bawa Chrisnanta / Debby Susanto\n7 | 2007 | Nandang Arif | lindaweni fanetri | budi hartono yohanes rendy sugiarto | anneke feinya agustin wenny setiawati | Wifqi Windarto / Debby Susanto\n8 | 2008 | Hermansyah | ana rovita | didit juang indrianto seiko wahyu kusdianto | suci rizki andini tiara rosalia nuraidah | Irfan Fadhilah / Weni Anggraeni\n9 | 2009 | Riyanto Subagja | ana rovita | jones ralfy jansen dandi prabudita | ayu pratiwi anggi widia | Didit Juang Indrianto / Yayu Rahayu\n10 | 2010 | Shesar Hiren Rhustavito | ganis nur rahmadani | jones ralfy jansen dandi prabudita | aris budiharti dian fitriani | Jones Ralfy Jansen / Nurbeta Kwanrico",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00314775,
+        "plan_time_sec": 2.9889188999999874,
+        "implementation_cost_usd": 0.005830999999999999,
+        "implementation_time_sec": 5.0946500000000015
+      }
+    },
+    "test_95": {
+      "id": "test_95",
+      "question": "punt road oval was the venue where richmond played as the away team",
+      "table": "row_id | home_team | away_team | venue\n---|---|---|---\n1 | geelong | melbourne | kardinia park\n2 | essendon | footscray | windy hill\n3 | collingwood | hawthorn | victoria park\n4 | carlton | south melbourne | princes park\n5 | st kilda | north melbourne | junction oval\n6 | richmond | fitzroy | punt road oval",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0028515,
+        "plan_time_sec": 2.994304200000016,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.003962500000000091
+      }
+    },
+    "test_97": {
+      "id": "test_97",
+      "question": "on 13 july , 1946 , the home team scored 14.8 (92)",
+      "table": "row_id | date | home_team_score | home_team\n---|---|---|---\n1 | 13 july 1946 | 15.7 (97) | geelong\n2 | 13 july 1946 | 16.24 (120) | essendon\n3 | 13 july 1946 | 15.23 (113) | collingwood\n4 | 13 july 1946 | 12.13 (85) | carlton\n5 | 13 july 1946 | 10.14 (74) | st kilda\n6 | 13 july 1946 | 14.14 (98) | richmond",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00298125,
+        "plan_time_sec": 2.8122386000000006,
+        "implementation_cost_usd": 0.0014190000000000001,
+        "implementation_time_sec": 1.7580265999999938
+      }
+    },
+    "test_106": {
+      "id": "test_106",
+      "question": "there were more republican than democratic incumbents who were first elected in 1974",
+      "table": "row_id | party | first_elected\n---|---|---\n1 | democratic | 1992\n2 | republican | 1978\n3 | republican | 1986\n4 | republican | 1972\n5 | democratic | 1974\n6 | republican | 1982\n7 | republican | 1990\n8 | republican | 1974",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00315,
+        "plan_time_sec": 4.191566300000005,
+        "implementation_cost_usd": 0.001399,
+        "implementation_time_sec": 1.1611904000000095
+      }
+    },
+    "test_111": {
+      "id": "test_111",
+      "question": "9 adr has a bore of mm (in) just like every other bore in the table",
+      "table": "row_id | name | bore\n---|---|---\n1 | 9 ad | mm (in)\n2 | 9 adb | mm (in)\n3 | 9 adr | mm (in)\n4 | 7 ac | mm (in)\n5 | 9 ac | mm (in)\n6 | 9 nc | mm (in)\n7 | 9 nct | mm (in)\n8 | 9 ab | mm (in)\n9 | 9 na | mm (in)\n10 | 9 nas | mm (in)\n11 | 18 ab | mm (in)\n12 | 18 abs | mm (in)",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026024999999999998,
+        "plan_time_sec": 3.068242799999979,
+        "implementation_cost_usd": 0.0021950000000000003,
+        "implementation_time_sec": 2.2316495999999972
+      }
+    },
+    "test_164": {
+      "id": "test_164",
+      "question": "xi or xian is the name when the state is jin and the title is duke",
+      "table": "row_id | state | title | name\n---|---|---|---\n1 | cai | marquis | yi\n2 | cao | count | you\n3 | cao | count | dai\n4 | chen | duke | li\n5 | chu | viscount | xiong yan the younger\n6 | chu | viscount | xiong shuang\n7 | chu | viscount | xiong xun\n8 | jin | marquis | xi\n9 | jin | marquis | xian\n10 | lu | duke | shen\n11 | lu | duke | wu\n12 | qi | duke | wu\n13 | qi | duke | li\n14 | qin | ruler | qin zhong\n15 | qin | duke | zhuang\n16 | song | duke | hui\n17 | wey | marquis | li\n18 | yan | marquis | hui\n19 | yan | marquis | li",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0027877500000000003,
+        "plan_time_sec": 3.0435958999999855,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.003595500000017182
+      }
+    },
+    "test_168": {
+      "id": "test_168",
+      "question": "player greg monroe (7) scored the highest number of rebounds and player rodney stuckey (16) scored the highest number of points in the game",
+      "table": "row_id | game | high_rebounds | high_points\n---|---|---|---\n1 | 1 | ben gordon , charlie villanueva (5) | ben gordon (17)\n2 | 2 | austin daye (7) | austin daye (21)\n3 | 3 | greg monroe (7) | rodney stuckey (16)\n4 | 4 | ben wallace , jason maxiell (8) | austin daye (16)\n5 | 5 | austin daye (11) | austin daye (18)\n6 | 6 | greg monroe (8) | rodney stuckey (25)\n7 | 7 | ben wallace (11) | rodney stuckey (34)",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.003012,
+        "plan_time_sec": 2.8846855000000176,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0074242000000026565
+      }
+    },
+    "test_184": {
+      "id": "test_184",
+      "question": "larry mize and scott simpson are tied for 5th place",
+      "table": "row_id | place | player\n---|---|---\n1 | 1 | curtis strange\n2 | t2 | nick faldo\n3 | t2 | bob gilder\n4 | t2 | scott simpson\n5 | t5 | larry mize\n6 | t5 | d a weibring\n7 | 7 | mark o'meara\n8 | 8 | fred couples\n9 | 9 | lanny wadkins\n10 | 10 | ken green",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0025972499999999997,
+        "plan_time_sec": 3.338546899999983,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0038997000000051685
+      }
+    },
+    "test_186": {
+      "id": "test_186",
+      "question": "the score on 15 / 04 / 07 in super league xii was 52 - 22",
+      "table": "row_id | date | score | competition\n---|---|---|---\n1 | 2007-11-02 | 18 - 14 | super league xii\n2 | 2007-02-18 | 20 - 36 | super league xii\n3 | 2007-02-24 | 32 - 28 | super league xii\n4 | 2007-03-02 | 34 - 22 | super league xii\n5 | 2007-03-11 | 56 - 18 | super league xii\n6 | 2007-03-17 | 22 - 36 | super league xii\n7 | 2007-03-25 | 22 - 29 | super league xii\n8 | 2007-03-30 | 24 - 16 | rugby league challenge cup\n9 | 2007-04-05 | 14 - 18 | super league xii\n10 | 2007-04-09 | 24 - 36 | super league xii\n11 | 2007-04-15 | 52 - 22 | super league xii\n12 | 2007-04-20 | 22 - 32 | super league xii\n13 | 2007-04-29 | 36 - 24 | super league xii\n14 | 2007-05-06 | 38 - 42 | super league xii\n15 | 2007-05-13 | 4 - 14 | rugby league challenge cup\n16 | 2007-05-18 | 36 - 12 | super league xii\n17 | 2007-05-27 | 44 - 18 | super league xii\n18 | 2007-06-02 | 20 - 28 | super league xii\n19 | 2007-06-10 | 52 - 20 | rugby league challenge cup\n20 | 2007-06-17 | 34 - 8 | super league xii\n21 | 2007-06-29 | 14 - 38 | super league xii\n22 | 2007-07-06 | 25 - 18 | super league xii\n......",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00318825,
+        "plan_time_sec": 4.273401500000006,
+        "implementation_cost_usd": 0.002609,
+        "implementation_time_sec": 2.426328799999993
+      }
+    },
+    "test_192": {
+      "id": "test_192",
+      "question": "on may 7th , 1960 the crowd was larger than 23135 that watched an away team score of 3.8 (26) and a home team score of 5.12 (42)",
+      "table": "row_id | date | crowd\n---|---|---\n1 | 1960-05-07 | 9000\n2 | 1960-05-07 | 23135\n3 | 1960-05-07 | 13802\n4 | 1960-05-07 | 16000\n5 | 1960-05-07 | 30000\n6 | 1960-05-07 | 18700",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00284625,
+        "plan_time_sec": 3.2286104999999736,
+        "implementation_cost_usd": 0.0021349999999999997,
+        "implementation_time_sec": 4.61868530000001
+      }
+    },
+    "test_213": {
+      "id": "test_213",
+      "question": "the result of the 1999 favorite movie was nominated",
+      "table": "row_id | year | category | result\n---|---|---|---\n1 | 1997 | favorite movie actress | nominated\n2 | 1999 | favorite movie | won\n3 | 2001 | favorite voice from an animated movie | won\n4 | 2004 | favorite voice from an animated movie | nominated\n5 | 2005 | favorite movie actor | nominated\n6 | 2007 | favorite movie actor | nominated\n7 | 2007 | favorite movie actress | won\n8 | 2012 | favorite voice from an animated movie | nominated",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00256425,
+        "plan_time_sec": 2.4581361000000186,
+        "implementation_cost_usd": 0.0021325,
+        "implementation_time_sec": 1.9576229000000183
+      }
+    },
+    "test_224": {
+      "id": "test_224",
+      "question": "the black knights scored 54 points against lehigh on september 20th raising their record to 2 - 0",
+      "table": "row_id | date | opponent | black_knights_points | record\n---|---|---|---|---\n1 | 09-13 | holy cross | 44 | 1 - 0\n2 | 09-20 | lehigh | 54 | 2 - 0\n3 | 09-27 | villanova | 0 | 2 - 1\n4 | 10-04 | stanford | 14 | 2 - 2\n5 | 10-11 | duke | 10 | 2 - 3\n6 | 10-18 | pittsburgh | 20 | 2 - 4\n7 | 10-25 | penn state | 0 | 2 - 5\n8 | 11-01 | air force | 3 | 2 - 6\n9 | 11-08 | boston college | 0 | 2 - 7\n10 | 11-15 | vanderbilt | 14 | 2 - 8",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0029962499999999998,
+        "plan_time_sec": 2.8534956999999963,
+        "implementation_cost_usd": 0.0010530000000000001,
+        "implementation_time_sec": 1.2544047000000091
+      }
+    },
+    "test_230": {
+      "id": "test_230",
+      "question": "the brazil population of 100% for ages 15 - 17 is with unspecified 0.0034% of 321 is 10 357 874",
+      "table": "row_id | age_group | brazil_100_percent_percent_of_the_population | unspecified_0_0034_percent | ratio_between_population_and_unspecified\n---|---|---|---|---\n1 | population | 190 755 799 | 6 608[n.a.] | [n.a.]\n2 | 0 - 4 | 13 796 158 (7 , 23%) | 225 | 61316.25777777778\n3 | 5 - 9 | 14 969 375 (7 , 85%) | 241 | 62113.58921161826\n4 | 10 - 14 | 17 166 761 (9 , 00%) | 320 | 53646.128125\n5 | 15 - 19 | 16 990 872 (8 , 91%) | 321 | 52931.27725856698\n6 | 15 - 17 | 10 357 874 | 170 | 60928.67058823529\n7 | 18 - 19 | 6 632 998 | 151 | 43927.13907284768\n8 | 20 - 24 | 17 245 192 (9 , 04%) | 1 093[n.a.] | [n.a.]\n9 | 25 - 29 | 17 104 414 (8 , 97%) | 1 240[n.a.] | [n.a.]\n10 | 30 - 34 | 15 744 512 (8 , 25%) | 963 | 16349.44132917965\n11 | 35 - 39 | 13 888 579 (7 , 28%) | 623 | 22293.064205457464\n12 | 40 - 44 | 13 009 364 (6 , 82%) | 461 | 28220.746203904556\n13 | 45 - 49 | 11 833 352 (6 , 20%) | 331 | 35750.3081570997\n14 | 50 - 54 | 10 140 402 (5 , 32%) | 258 | 39303.88372093023\n15 | 55 - 59 | 8 276 221 (4 , 34%) | 181 | 45724.97845303867\n16 | 60 - 69 | 11 349 930 (5 , 95%) | 213 | 53286.05633802817",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00415575,
+        "plan_time_sec": 3.624626599999999,
+        "implementation_cost_usd": 0.0036948,
+        "implementation_time_sec": 14.954509200000018
+      }
+    },
+    "test_245": {
+      "id": "test_245",
+      "question": "steve gould is the lead in the city of winnipeg",
+      "table": "row_id | skip | third_vice_skip | second | lead | city\n---|---|---|---|---|---\n1 | kerry burtnyk | don walchuk | richard daneault | Garth Smith | winnipeg\n2 | pat simmons | gerry adam | jeff sharp | Steve Laycock | davidson\n3 | jeff stoughton | kevin park | rob fowler | Steve Gould | winnipeg\n4 | wayne middaugh | jon mead | john epping | Scott Bailey | islington\n5 | brad gushue | mark nichols | ryan fry | Jamie Korab | st john s\n6 | mike mcewen | b j neufeld | matt wozniak | Denni Neufeld | winnipeg\n7 | joel jordison | scott bitz | aryn schmidt | Dean Hicke | moose jaw\n8 | bob ursel | jim cotter | kevin folk | Rick Sawatsky | kelowna\n9 | jean - michel menard | martin crete | eric sylvain | Jean Gagnon | levis\n10 | ted appelman | tom appelman | bradon klassen | Brendan Melnyk | edmonton\n11 | greg mcaulay | ken maskiewich | deane horning | Aaron Watson | richmond\n12 | jason gunnlaugson | justin richter | braden zawada | Tyler Forrest | beausejour",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002568,
+        "plan_time_sec": 2.2437795000000165,
+        "implementation_cost_usd": 0.006418,
+        "implementation_time_sec": 7.398184399999991
+      }
+    },
+    "test_251": {
+      "id": "test_251",
+      "question": "steve gould is lead in richmond",
+      "table": "row_id | lead | city\n---|---|---\n1 | garth smith | winnipeg\n2 | steve laycock | davidson\n3 | steve gould | winnipeg\n4 | scott bailey | islington\n5 | jamie korab | st john 's\n6 | denni neufeld | winnipeg\n7 | dean hicke | moose jaw\n8 | rick sawatsky | kelowna\n9 | jean gagnon | levis\n10 | brendan melnyk | edmonton\n11 | aaron watson | richmond\n12 | tyler forrest | beausejour",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00279,
+        "plan_time_sec": 3.9761146999999823,
+        "implementation_cost_usd": 0.001142,
+        "implementation_time_sec": 1.469154500000002
+      }
+    },
+    "test_253": {
+      "id": "test_253",
+      "question": "brendan melnyk is lead and ted appelman is third / vice skip",
+      "table": "row_id | lead | third_vice_skip\n---|---|---\n1 | garth smith | don walchuk\n2 | steve laycock | gerry adam\n3 | steve gould | kevin park\n4 | scott bailey | jon mead\n5 | jamie korab | mark nichols\n6 | denni neufeld | b j neufeld\n7 | dean hicke | scott bitz\n8 | rick sawatsky | jim cotter\n9 | jean gagnon | martin crete\n10 | brendan melnyk | tom appelman\n11 | aaron watson | ken maskiewich\n12 | tyler forrest | justin richter",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026827500000000002,
+        "plan_time_sec": 2.4064610000000357,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0035938999999984844
+      }
+    },
+    "test_262": {
+      "id": "test_262",
+      "question": "the episode number in the series the test is before 148.0",
+      "table": "row_id | title | no_in_series\n---|---|---\n1 | it was a dark and stormy night | 145\n2 | the apartment | 146\n3 | wrong - way tanner | 147\n4 | tough love | 148\n5 | fast friends | 149\n6 | smash club : the next generation | 150\n7 | high anxiety | 151\n8 | another opening , another no show | 152\n9 | the day of the rhino | 153\n10 | the prying game | 154\n11 | the bicycle thief | 155\n12 | support your local parents | 156\n13 | the perfect couple | 157\n14 | is it true about stephanie | 158\n15 | the test | 159\n16 | joey 's funny valentine | 160\n17 | the last dance | 161\n18 | kissing cousins | 162\n19 | love on the rocks | 163",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0025972499999999997,
+        "plan_time_sec": 2.7764004999999656,
+        "implementation_cost_usd": 0.001165,
+        "implementation_time_sec": 1.3231744000000276
+      }
+    },
+    "test_264": {
+      "id": "test_264",
+      "question": "gerardo reinoso was sacked by firpo on august 25th , 2008",
+      "table": "row_id | team | outgoing_manager | manner_of_departure\n---|---|---|---\n1 | nejapa | mauricio cienfuegos | mutual consent\n2 | firpo | gerardo reinoso | sacked\n3 | balboa | gustavo de simone | sacked\n4 | alianza | pablo centrone | sacked\n5 | firpo | oscar benitez | sacked\n6 | aguila | agustin castillo | sacked\n7 | fas | nelson ancheta | sacked\n8 | nejapa | daniel uberti | sacked\n9 | balboa | roberto gamarra | mutual consent",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0034590000000000003,
+        "plan_time_sec": 6.833636099999978,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0035560000000032232
+      }
+    },
+    "test_266": {
+      "id": "test_266",
+      "question": "roberto gamarra is the outgoing manager of nejapa",
+      "table": "row_id | team | outgoing_manager\n---|---|---\n1 | nejapa | mauricio cienfuegos\n2 | firpo | gerardo reinoso\n3 | balboa | gustavo de simone\n4 | alianza | pablo centrone\n5 | firpo | oscar benitez\n6 | aguila | agustin castillo\n7 | fas | nelson ancheta\n8 | nejapa | daniel uberti\n9 | balboa | roberto gamarra",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00281775,
+        "plan_time_sec": 2.5601040999999896,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.002713700000015251
+      }
+    },
+    "test_272": {
+      "id": "test_272",
+      "question": "st kilda was the away team on sunday , 13 february",
+      "table": "row_id | away_team | date | home_team\n---|---|---|---\n1 | melbourne | sunday , 30 january[n.a.] | adelaide\n2 | st kilda | sunday , 30 january[n.a.] | geelong\n3 | melbourne | saturday , 5 february[n.a.] | st kilda\n4 | geelong | sunday , 6 february[n.a.] | adelaide\n5 | st kilda | sunday , 13 february[n.a.] | adelaide\n6 | melbourne | monday , 14 february[n.a.] | geelong",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0028485000000000003,
+        "plan_time_sec": 2.7941912,
+        "implementation_cost_usd": 0.001062,
+        "implementation_time_sec": 1.2111947000000214
+      }
+    },
+    "test_276": {
+      "id": "test_276",
+      "question": "the opponent was the yankees when the record was 4 - 5",
+      "table": "row_id | opponent | record\n---|---|---\n1 | royals | 1\n2 | royals | 1\n3 | royals | 1\n4 | rangers | 2\n5 | rangers | 2\n6 | rangers | 2\n7 | yankees | 3\n8 | yankees | 4\n9 | yankees | 4\n10 | royals | 5\n11 | royals | 5\n12 | royals | 6\n13 | yankees | 6\n14 | yankees | 6\n15 | yankees | 6\n16 | rangers | 7\n17 | rangers | 8\n18 | rangers | 8\n19 | athletics | 8\n20 | athletics | 8\n21 | mariners | 8\n22 | mariners | 9\n......",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0027945,
+        "plan_time_sec": 2.4099507000000244,
+        "implementation_cost_usd": 0.0024342499999999998,
+        "implementation_time_sec": 4.199849700000016
+      }
+    },
+    "test_280": {
+      "id": "test_280",
+      "question": "series number 8 had a production code of 208",
+      "table": "row_id | series | production_code\n---|---|---\n1 | 1 | 201\n2 | 2 | 202\n3 | 3 | 203\n4 | 4 | 204\n5 | 5 | 205\n6 | 6 | 206\n7 | 7 | 207\n8 | 8 | 208\n9 | 9 | 209\n10 | 10 | 210\n11 | 11 | 211\n12 | 12 | 212\n13 | 13 | 213\n14 | 14 | 214\n15 | 15 | 215\n16 | 16 | 216\n17 | 17 | 217\n18 | 18 | 218\n19 | 19 | 219\n20 | 20 | 220\n21 | 21 | 221\n22 | 22 | 222\n......",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0027195,
+        "plan_time_sec": 6.828570299999967,
+        "implementation_cost_usd": 0.001133,
+        "implementation_time_sec": 1.4181950999999913
+      }
+    },
+    "test_291": {
+      "id": "test_291",
+      "question": "olympic games held at venice , italy in 1984 had notes 2:10:57",
+      "table": "row_id | year | competition | venue | notes\n---|---|---|---|---\n1 | 1984 | new york city marathon | new york , united states | 2:14:53\n2 | 1985 | new york city marathon | new york , united states | 2:11:34\n3 | 1986 | european championships | stuttgart , west germany | 2:10:57\n4 | 1987 | world championships | rome , italy | 2:14:03\n5 | 1988 | olympic games | seoul , south korea | 2:15:20\n6 | 1988 | venice marathon | venice , italy | 2:15:24",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00252975,
+        "plan_time_sec": 2.276435099999958,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0034550999999964915
+      }
+    },
+    "test_315": {
+      "id": "test_315",
+      "question": "vodafone had 8704 subscribers (thousands) in 2006 with a 38 growth percentage",
+      "table": "row_id | provider | subscribers_2006_thousands | growth_percent\n---|---|---|---\n1 | airtel | 31800000 | 54.9\n2 | vodacom | 21800000 | 23.9\n3 | mtn | 12483000 | 22.0\n4 | mtn | 12281000 | 47.0\n5 | glo mobile | 11000000 | 22.0\n6 | maroc | 10707000 | 30.0\n7 | djezzy | 10531000 | 48.0\n8 | mobinil | 9267000 | 38.0\n9 | vodafone | 8704000 | 42.0\n10 | mobilis | 7476000 | 52.0",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0028102500000000002,
+        "plan_time_sec": 2.4480744999999615,
+        "implementation_cost_usd": 0.006883,
+        "implementation_time_sec": 8.059527099999968
+      }
+    },
+    "test_324": {
+      "id": "test_324",
+      "question": "active from 1947 - 1964 , titus ozon scored 157 goals",
+      "table": "row_id | name | years | goals\n---|---|---|---\n1 | dudu georgescu | 1970-1986 | 252\n2 | ionel danciulescu | [n.a.] | 210\n3 | rodion camataru | 1974-1989 | 198\n4 | marin radu | 1974-1989 | 190\n5 | ion oblemenco | 1964-1976 | 170\n6 | florea dumitrache | 1966-1983 | 170\n7 | mircea sandu | 1970-1987 | 167\n8 | victor piturca | 1975-1989 | 166\n9 | mihai adam | 1962-1976 | 160\n10 | titus ozon | 1947-1964 | 157",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0027945,
+        "plan_time_sec": 5.152734699999996,
+        "implementation_cost_usd": 0.0014039999999999999,
+        "implementation_time_sec": 2.1636998999999832
+      }
+    },
+    "test_327": {
+      "id": "test_327",
+      "question": "for series 105 there were 15.8 million us viewers",
+      "table": "row_id | series | us_viewers_millions\n---|---|---\n1.0 | 93.0 | 21.5\n2.0 | 94.0 | 20.6\n3.0 | 95.0 | 20.2\n4.0 | 96.0 | 19.5\n5.0 | 97.0 | 17.2\n6.0 | 98.0 | 21.1\n7.0 | 99.0 | 19.1\n8.0 | 100.0 | 24.3\n9.0 | 101.0 | 19.3\n10.0 | 102.0 | 16.2\n11.0 | 103.0 | 16.2\n12.0 | 104.0 | 16.0\n13.0 | 105.0 | 15.8\n14.0 | 106.0 | 16.5\n15.0 | 107.0 | 18.7\n16.0 | 108.0 | 16.4\n17.0 | 109.0 | 15.0\n18.0 | 110.0 | 15.0\n19.0 | 111.0 | 14.7\n20.0 | 112.0 | 17.7",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0030255,
+        "plan_time_sec": 2.7832844000000136,
+        "implementation_cost_usd": 0.00231175,
+        "implementation_time_sec": 3.242031300000008
+      }
+    },
+    "test_348": {
+      "id": "test_348",
+      "question": "rita is made into an actress is the title of episode five",
+      "table": "row_id | episode | episode_summary | premier_date\n---|---|---|---\n1 | 1 | cara is made into an actress | june 18 , 2012\n2 | 2 | felicia is made into a rapper | june 19 , 2012\n3 | 3 | rachel is made into a makeup mogul | june 20 , 2012\n4 | 4 | megan is made into a model | june 22 , 2012\n5 | 5 | rita is made into an actress | june 25 , 2012\n6 | 6 | aly is made into a roller derby girl | june 25 , 2012\n7 | 7 | dana is made into having her own show | june 26 , 2012\n8 | 8 | amber is made into a recording artist | june 29 , 2012\n9 | 9 | chris is made into a celebrity assistant | october 9 , 2012\n10 | 10 | shane is made into a tough mudder | october 10 , 2012\n11 | 11 | shambre is made into a gogo dancer | october 11 , 2012\n12 | 12 | richard is made into a drag queen | october 12 , 2012\n13 | 13 | ashley is made into a circus performer | october 15 , 2012\n14 | 14 | emilly and jeanette are made into actresses | october 17 , 2012\n15 | 15 | maeve is made into a pageant queen | november 3 , 2012",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00250125,
+        "plan_time_sec": 2.447435299999995,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0038168000000382563
+      }
+    },
+    "test_353": {
+      "id": "test_353",
+      "question": "episode 11 premiered on october 9 , 2012 with a coach named rebecca star has summarys ashley is made into a circus performer",
+      "table": "row_id | episode | premier_date | coach | episode_summary\n---|---|---|---|---\n1 | 1 | 2026-06-18 | nikki deloach | cara is made into an actress\n2 | 2 | 2026-06-19 | killer mike | - | | felicia is made into a rapper\n3 | 3 | 2026-06-20 | nikki robinson | rachel is made into a makeup mogul\n4 | 4 | 2026-06-22 | whitney thompson | megan is made into a model\n5 | 5 | 2026-06-25 | amanda seales | rita is made into an actress\n6 | 6 | 2026-06-25 | tracy disco akers | aly is made into a roller derby girl\n7 | 7 | 2026-06-26 | lashan browning | dana is made into having her own show\n8 | 8 | 2026-06-29 | abesi manyando | amber is made into a recording artist\n9 | 9 | 2026-10-09 | bj coleman | chris is made into a celebrity assistant\n10 | 10 | 2026-10-10 | chris | shane is made into a tough mudder\n11 | 11 | 2026-10-11 | katie kansas | shambre is made into a gogo dancer\n12 | 12 | 2026-10-12 | manila luzon | richard is made into a drag queen\n13 | 13 | 2026-10-15 | rebecca star | ashley is made into a circus performer\n14 | 14 | 2026-10-17 | brian patacca | emilly and jeanette are made into actresses\n15 | 15 | 2026-11-03 | gina cerilli , elena laquatra | maeve is made into a pageant queen",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00297375,
+        "plan_time_sec": 2.6185969,
+        "implementation_cost_usd": 0.002114,
+        "implementation_time_sec": 2.629297000000008
+      }
+    },
+    "test_359": {
+      "id": "test_359",
+      "question": "john j phillips (r) 57.6% n e west (d) 42.4% are from the democratic party",
+      "table": "row_id | candidates | party\n---|---|---\n1 | harry lane englebright (r) unopposed | republican\n2 | thomas rolph (r) 98.3% archie brown ( w / i ) 1.7% | republican\n3 | john h tolan (d) unopposed | democratic\n4 | bertrand w gearhart (r) unopposed | republican\n5 | alfred j elliott (d) unopposed | democratic\n6 | cecil r king (d) unopposed | democratic\n7 | john j phillips (r) 57.6% n e west (d) 42.4% | none (district created)",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026595,
+        "plan_time_sec": 2.4230589999999665,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0025883000000135326
+      }
+    },
+    "test_365": {
+      "id": "test_365",
+      "question": "the total attendance for week 8 was 61603",
+      "table": "row_id | week | attendance\n---|---|---\n1 | 2 | 64006\n2 | 3 | 45653\n3 | 4 | 68481\n4 | 5 | 61535\n5 | 6 | 63406\n6 | 7 | 54328\n7 | 8 | 61603\n8 | 9 | 73118\n9 | 10 | 54759\n10 | 11 | 62170\n11 | 12 | 60292\n12 | 13 | 63925\n13 | 14 | 50289\n14 | 15 | 68498\n15 | 16 | 50469\n16 | 17 | 64902",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002457,
+        "plan_time_sec": 2.3009157000000187,
+        "implementation_cost_usd": 0.001166,
+        "implementation_time_sec": 1.4424278999999842
+      }
+    },
+    "test_376": {
+      "id": "test_376",
+      "question": "on sunday , september 30 , the chicago bears beat the green bay packers 31 - 20",
+      "table": "row_id | date | winner | result\n---|---|---|---\n1 | sunday , october 1[n.a.] | green bay packers | 31 - 21\n2 | sunday , october 15[n.a.] | chicago bears | 28 - 14\n3 | sunday , september 30[n.a.] | chicago bears | 31 - 20\n4 | sunday , november 18[n.a.] | chicago bears | 24 - 13\n5 | sunday , september 28[n.a.] | chicago bears | 24 - 14\n6 | sunday , november 9[n.a.] | green bay packers | 41 - 28\n7 | sunday , october 4[n.a.] | chicago bears | 17 - 13\n8 | sunday , november 8[n.a.] | chicago bears | 21 - 21\n9 | sunday , october 3[n.a.] | chicago bears | 10 - 3\n10 | sunday , november 7[n.a.] | chicago bears | 28 - 23\n11 | sunday , october 2[n.a.] | green bay packers | 24 - 3\n12 | sunday , november 6[n.a.] | chicago bears | 52 - 31\n13 | sunday , october 7[n.a.] | chicago bears | 37 - 21\n14 | sunday , november 11[n.a.] | chicago bears | 38 - 14\n15 | sunday , september 29[n.a.] | green bay packers | 21 - 17\n16 | sunday , november 10[n.a.] | chicago bears | 21 - 14\n17 | sunday , september 28[n.a.] | chicago bears | 34 - 20\n18 | sunday , november 9[n.a.] | chicago bears | 24 - 10\n19 | sunday , september 27[n.a.] | green bay packers | 9 - 6\n20 | sunday , november 8[n.a.] | chicago bears | 28 - 17",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.003057,
+        "plan_time_sec": 2.8670119000000227,
+        "implementation_cost_usd": 0.00210175,
+        "implementation_time_sec": 3.0586592000000223
+      }
+    },
+    "test_378": {
+      "id": "test_378",
+      "question": "gene borek is from the united states",
+      "table": "row_id | nationality | player | country\n---|---|---|---\n1 | South African | gary player | south africa\n2 | American | jim colbert | united states\n3 | American | jack nicklaus | united states\n4 | American | johnny miller | united states\n5 | New Zealander | bob charles | new zealand\n6 | American | gene borek | united states\n7 | American | julius boros | united states\n8 | American | tom weiskopf | united states\n9 | American | arnold palmer | united states\n10 | American | lee trevino | united states",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002631,
+        "plan_time_sec": 3.625561399999981,
+        "implementation_cost_usd": 0.00234,
+        "implementation_time_sec": 3.597635700000012
+      }
+    },
+    "test_389": {
+      "id": "test_389",
+      "question": "more than 100 games were played for the series with the sawhorse dollar trophy",
+      "table": "row_id | trophy | games_played\n---|---|---\n1 | empire cup | 98\n2 | trustee 's cup | 118\n3 | sawhorse dollar | 90\n4 | none | 129\n5 | none | 134",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0030359999999999996,
+        "plan_time_sec": 3.3301562999999987,
+        "implementation_cost_usd": 0.0016250000000000001,
+        "implementation_time_sec": 1.6704040999999847
+      }
+    },
+    "test_392": {
+      "id": "test_392",
+      "question": "paddock 's last appearance was in blood is thicker than water , and red squirrel 's last appearance was in a hero 's welcome",
+      "table": "row_id | animal_name | last_appearance | first_appearance | species\n---|---|---|---|---\n1 | the great white stag | comings and goings (3x01) | so near and yet so far (1x13) | deer\n2 | the warden | homeward bound (3x12) | winter (2x02) | human\n3 | scarface | reconciliation (2x13) | a hero 's welcome (2x01) | fox\n4 | lady blue | reconciliation (2x13) | a hero 's welcome (2x01) | fox\n5 | measley | bully , bully , bully (3x13) | a hero 's welcome (2x01) | weasel\n6 | speedy | bully , bully , bully (3x13) | a hero 's welcome (2x01) | heron\n7 | ranger | bully , bully , bully (3x13) | a joke backfires (2x05) | fox\n8 | bounder | like father , like son (2x08) | a joke backfires (2x05) | fox\n9 | hurkel | bully , bully , bully (3x13) | comings and goings (3x01) | badger\n10 | sinuous | a bigger oink (3x09) | comings and goings (3x01) | snake\n11 | trey | bully , bully , bully (3x13) | comings and goings (3x01) | deer\n12 | laird | bully , bully , bully (3x13) | the worst kind of hurricane (3x11) | deer\n13 | ginger cat | homeward bound (3x12) | winter (2x02) | cat\n14 | bully | bully , bully , bully (3x13) | comings and goings (3x01) | rat\n15 | spike | bully , bully , bully (3x13) | comings and goings (3x01) | rat\n16 | brat | scared by silly snakes (3x08) | comings and goings (3x01) | rat\n17 | mateless (mirthful) | reconciliation (2x13) (as mirthful) | new enemies (2x04) (as mateless) | mole\n18 | paddock | blood is thicker then water (2x12) | home is where the heart is (2x06) | toad\n19 | the edible frogs | unknown | a hero 's welcome (2x01) | frog\n20 | red squirrels | a hero 's welcome (2x01) | a hero 's welcome (2x01) | red squirrel\n21 | stoat | new enemies (2x04) | new enemies (2x04) | stoat\n22 | blaze | n / a | n / a | fox\n......",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00282525,
+        "plan_time_sec": 4.026114799999959,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.004386600000032104
+      }
+    },
+    "test_397": {
+      "id": "test_397",
+      "question": "a clay surface used at the tournament on october 10 , 2004",
+      "table": "row_id | date | surface\n---|---|---\n1 | january 14 , 1996 | hard\n2 | november 1 , 1998 | clay\n3 | may 6 , 2001 | clay\n4 | july 15 , 2001 | clay\n5 | july 13 , 2003 | clay\n6 | october 10 , 2004 | hard\n7 | november 3 , 2004 | carpet indoor",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00261825,
+        "plan_time_sec": 2.217311699999982,
+        "implementation_cost_usd": 0.0019625,
+        "implementation_time_sec": 3.3029067999999597
+      }
+    },
+    "test_411": {
+      "id": "test_411",
+      "question": "one grid has 105 laps and a time / retired of + 6.18",
+      "table": "row_id | grid | laps | time_retired\n---|---|---|---\n1 | 7 | 105 | [n.a.]\n2 | 5 | 105 | 6.18\n3 | 14 | 102 | 3\n4 | 19 | 102 | 3\n5 | 11 | 102 | 3\n6 | 10 | 101 | 4\n7 | 15 | 96 | 9\n8 | 18 | 95 | 10\n9 | 6 | 76 | 29\n10 | 13 | 58 | [n.a.]\n11 | 20 | 58 | [n.a.]\n12 | 4 | 47 | [n.a.]\n13 | 9 | 43 | [n.a.]\n14 | 8 | 41 | [n.a.]\n15 | 3 | 40 | [n.a.]\n16 | 16 | 21 | [n.a.]\n17 | 12 | 18 | [n.a.]\n18 | 2 | 9 | [n.a.]\n19 | 17 | 7 | [n.a.]\n20 | 1 | 5 | [n.a.]",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0028455,
+        "plan_time_sec": 2.701642100000015,
+        "implementation_cost_usd": 0.00286475,
+        "implementation_time_sec": 2.5349544000000037
+      }
+    },
+    "test_431": {
+      "id": "test_431",
+      "question": "dan o 'sullivan plays center for the fordham jazz club",
+      "table": "row_id | player | position | school_club_team\n---|---|---|---\n1 | mehmet okur | forward - center | efes pilsen ( turkey )\n2 | josa ortiz | center | oregon state\n3 | greg ostertag | center | kansas\n4 | dan o 'sullivan | center | fordham\n5 | andre owens | guard | houston",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0028935000000000002,
+        "plan_time_sec": 2.9135564000000045,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0037701999999626423
+      }
+    },
+    "test_435": {
+      "id": "test_435",
+      "question": "andre owens played center for the jazz from 2005 - 06",
+      "table": "row_id | player | position | years_for_jazz\n---|---|---|---\n1 | mehmet okur | forward - center | 2004 - 11\n2 | josa ortiz | center | 1988 - 90\n3 | greg ostertag | center | 1995 - 2004 , 2005 - 06\n4 | dan o 'sullivan | center | 1990 - 91\n5 | andre owens | guard | 2005 - 06",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026880000000000003,
+        "plan_time_sec": 2.2113206999999875,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0028628000000026077
+      }
+    },
+    "test_438": {
+      "id": "test_438",
+      "question": "the position was center in the club team of efes pilsen (turkey)",
+      "table": "row_id | position | school_club_team\n---|---|---\n1 | forward - center | efes pilsen ( turkey )\n2 | center | oregon state\n3 | center | kansas\n4 | center | fordham\n5 | guard | houston",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00263475,
+        "plan_time_sec": 2.332475000000045,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.002684600000065984
+      }
+    },
+    "test_443": {
+      "id": "test_443",
+      "question": "in 2011 , 0.535 is the average win percentage of a season with a gb of 5",
+      "table": "row_id | year | win_percent | gb\n---|---|---|---\n1 | 1978 | 0.454 | 22\n2 | 1979 | 0.576 | [n.a.]\n3 | 1980 | 0.678 | [n.a.]\n4 | 1981 | 0.566 | [n.a.]\n5 | 1982 | 0.535 | [n.a.]\n6 | 1983 | 0.603 | 3\n7 | 1984 | 0.503 | [n.a.]\n8 | 1985 | 0.504 | 2\n9 | 1986 | 0.479 | 12\n10 | 1987 | 0.457 | 15\n11 | 1988 | 0.514 | 16\n12 | 1989 | 0.507 | 13\n13 | 1990 | 0.585 | [n.a.]\n14 | 1991 | 0.455 | 16\n15 | 1992 | 0.465 | 20\n16 | 1993 | 0.566 | [n.a.]\n17 | 1994 | 0.576 | 3\n18 | 1995 | 0.472 | 20\n19 | 1996 | 0.535 | 7\n20 | 1997 | 0.517 | 12\n21 | 1998 | 0.469 | 9\n22 | 1999 | 0.571 | 2\n......",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.003066,
+        "plan_time_sec": 4.252707799999939,
+        "implementation_cost_usd": 0.01222,
+        "implementation_time_sec": 9.07758119999994
+      }
+    },
+    "test_446": {
+      "id": "test_446",
+      "question": "mirielle dittmann was the opponent in the final on hard surface on 6 february 2000 in wellington new zealand",
+      "table": "row_id | location | date | surface | opponent_in_final\n---|---|---|---|---\n1 | coatzacoalcos , mexico | 1999-05-02 | Hard | candice jairala\n2 | felixstowe , england | 1999-07-11 | Grass | karen nugent\n3 | wellington , new zealand | 2000-02-06 | Hard | mirielle dittmann\n4 | el paso , texas , usa | 2000-05-28 | Hard | erin burdette\n5 | spoleto , italy | 2003-09-14 | Clay | lenka snajdrova\n6 | wellington , new zealand | 2005-02-06 | Hard | mirielle dittmann\n7 | jesi , italy | 2005-08-28 | Hard | vanessa pinto\n8 | taupo , new zealand | 2006-02-05 | Hard | natsumi hamamura\n9 | wellington , new zealand | 2006-02-12 | Hard | katerina kramperova\n10 | mazatlan , mexico | 2008-04-20 | Hard | anna lubinsky",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0033247500000000004,
+        "plan_time_sec": 5.484941100000015,
+        "implementation_cost_usd": 0.003439,
+        "implementation_time_sec": 3.3014693999999736
+      }
+    },
+    "test_464": {
+      "id": "test_464",
+      "question": "in 1980 , the east region results were a loss of 72 - 86 from a seed 12 plus the year was smaller than 1996",
+      "table": "row_id | year | region | results | seed\n---|---|---|---|---\n1 | 1980 | east | 72 | 12\n2 | 1981 | east | 85 | 5\n3 | 1983 | east | 76 | 5\n4 | 1984 | east | 70 | 6\n5 | 1985 | west | 81 | 2\n6 | 1996 | southeast | 51 | 12\n7 | 2004 | east | 78 | 13\n8 | 2007 | west | 79 | 11\n9 | 2009 | east | 64 | 11\n10 | 2011 | southwest | 59 | 11\n11 | 2012 | midwest | 62 | 12\n12 | 2013 | south | 88 | 5",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0028605,
+        "plan_time_sec": 2.6829560999999558,
+        "implementation_cost_usd": 0.003595,
+        "implementation_time_sec": 3.4019067000000405
+      }
+    },
+    "test_473": {
+      "id": "test_473",
+      "question": "the earliest year when the result is nominated and the role / episode is fox mulder is 1996",
+      "table": "row_id | year | role_episode | result\n---|---|---|---\n1 | 1996 | fox mulder | won\n2 | 1996 | dana scully | nominated\n3 | 1996 | best series - drama | won\n4 | 1997 | david duchovny | nominated\n5 | 1997 | gillian anderson | nominated\n6 | 1997 | best series - drama | nominated\n7 | 1998 | gillian anderson | nominated\n8 | 1998 | best series - drama | nominated\n9 | 2000 | gillian anderson | nominated",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0028754999999999996,
+        "plan_time_sec": 4.568230299999982,
+        "implementation_cost_usd": 0.00229,
+        "implementation_time_sec": 2.9584257999999863
+      }
+    },
+    "test_483": {
+      "id": "test_483",
+      "question": "robert bauman is the incumbent for the republican party",
+      "table": "row_id | incumbent | party | first_elected\n---|---|---|---\n1 | robert bauman | Republican | 1973\n2 | clarence long | Democratic | 1962\n3 | marjorie holt | Republican | 1972\n4 | goodloe byron | Democratic | 1970\n5 | parren mitchell | Democratic | 1970",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002856,
+        "plan_time_sec": 2.59344509999994,
+        "implementation_cost_usd": 0.001635,
+        "implementation_time_sec": 3.1628044000000273
+      }
+    },
+    "test_509": {
+      "id": "test_509",
+      "question": "the ufc 20 eveny ended with a method of decision (unanimus)",
+      "table": "row_id | event | method | round\n---|---|---|---\n1 | 1 | ko | 1\n2 | 2 | submission (armbar) | 1\n3 | 33 | decision (unanimous) | 3\n4 | 32 | ko (punches) | 1\n5 | 30 | submission (armbar) | 1\n6 | 29 | tko (strikes) | 1\n7 | 27 | submission (armbar) | 1\n8 | 4 | submission (armbar) | 1\n9 | 24 | decision | 3\n10 | 8 | tko (strikes) | 1\n11 | 20 | tko (cut) | 1\n12 | 22 | ko | 1\n13 | 22 | submission (armbar) | 1\n14 | 5 | submission (armbar) | 1",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00264825,
+        "plan_time_sec": 3.9137311000000636,
+        "implementation_cost_usd": 0.0024395,
+        "implementation_time_sec": 3.0943377999999484
+      }
+    },
+    "test_521": {
+      "id": "test_521",
+      "question": "iran has the lowest mideast rank",
+      "table": "row_id | country | rank_mideast\n---|---|---\n1 | iran | 1\n2 | saudi arabia | 2\n3 | united arab emirates | 3\n4 | israel | 4\n5 | qatar | 5\n6 | kuwait | 6\n7 | iraq | 7\n8 | syria | 8\n9 | oman | 9\n10 | yemen | 10\n11 | lebanon | 11\n12 | jordan | 12\n13 | bahrain | 13",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026925,
+        "plan_time_sec": 5.956525400000032,
+        "implementation_cost_usd": 0.001121,
+        "implementation_time_sec": 1.4374169999999822
+      }
+    },
+    "test_559": {
+      "id": "test_559",
+      "question": "halloween is the title of the episode with the production code of 2arg09",
+      "table": "row_id | title | production_code\n---|---|---\n1 | the old wagon | 2arg05\n2 | the kiss | 2arg04\n3 | earthquake | 2arg01\n4 | strangers on a treadmill | 2arg02\n5 | unplugged | 2arg06\n6 | halloween | 2arg09\n7 | chirp | 2arg03\n8 | manny get your gun | 2arg11\n9 | mother tucker | 2arg07\n10 | dance dance revelation | 2arg08\n11 | slow down your neighbors | 2arg12\n12 | our children , ourselves | 2arg10\n13 | caught in the act | 2arg13\n14 | bixby 's back | 2arg16\n15 | princess party | 2arg17\n16 | regrets only | 2arg14\n17 | two monkeys and a panda | 2arg15\n18 | boys' night | 2arg20\n19 | the musical man | 2arg19\n20 | someone to watch over lily | 2arg18\n21 | mother 's day | 2arg21\n22 | see you next fall | 2arg24",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00258,
+        "plan_time_sec": 2.1885171000000128,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.003588300000046729
+      }
+    },
+    "test_576": {
+      "id": "test_576",
+      "question": "episode 4 is the earliest episode number that originally aired on june 8th , 2008",
+      "table": "row_id | original_airdate | episode\n---|---|---\n1 | 18 may 2008 | 1\n2 | 25 may 2008 | 2\n3 | 1 june 2008 | 3\n4 | 8 june 2008 | 4\n5 | 15 june 2008 | 5\n6 | 22 june 2008 | 6\n7 | 29 june 2008 | 7\n8 | 6 july 2008 | 8\n9 | 13 july 2008 | 9\n10 | 20 july 2008 | 10\n11 | 27 july 2008 | 11\n12 | 31 august 2008 | 12\n13 | 7 september 2008 | 13\n14 | 10 november 2008 | 14\n15 | 17 november 2008 | 15",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0029595000000000003,
+        "plan_time_sec": 3.4449926999999434,
+        "implementation_cost_usd": 0.00206325,
+        "implementation_time_sec": 1.6214903999999706
+      }
+    },
+    "test_582": {
+      "id": "test_582",
+      "question": "washington has a record of 41 - 36 and played at the verizon center with 20173 people in attendance",
+      "table": "row_id | team | record | location_attendance\n---|---|---|---\n1 | dallas | 39 | 20021\n2 | charlotte | 40 | 19568\n3 | washington | 41 | 20173\n4 | new orleans | 41 | 19600\n5 | boston | 41 | 18624\n6 | new york | 42 | 19600\n7 | atlanta | 42 | [n.a.]\n8 | detroit | 43 | [n.a.]",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0030945,
+        "plan_time_sec": 3.0582938000000013,
+        "implementation_cost_usd": 0.00453075,
+        "implementation_time_sec": 6.327117700000031
+      }
+    },
+    "test_585": {
+      "id": "test_585",
+      "question": "when michael beade was the highest scorer , the score was w 97 - 92 (ot)",
+      "table": "row_id | game | high_points | score | scorer_label\n---|---|---|---|---\n1 | 75 | dwyane wade (23) | l 96 - 98 (ot) | not michael beasley\n2 | 76 | dwyane wade (27) | w 97 - 92 (ot) | not michael beasley\n3 | 77 | dwyane wade (33) | w 118 - 104 (ot) | not michael beasley\n4 | 78 | dwyane wade (32) | l 87 - 93 (ot) | not michael beasley\n5 | 79 | dwyane wade (31) | l 98 - 105 (ot) | not michael beasley\n6 | 80 | dwyane wade (55) | w 122 - 105 (ot) | not michael beasley\n7 | 81 | michael beasley (23) | l 79 - 81 (ot) | michael beasley\n8 | 82 | chris quinn (26) | w 102 - 96 (ot) | not michael beasley",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026587499999999997,
+        "plan_time_sec": 2.3420294000000013,
+        "implementation_cost_usd": 0.00247,
+        "implementation_time_sec": 1.9642176999999492
+      }
+    },
+    "test_602": {
+      "id": "test_602",
+      "question": "o'hare international airport ranked 17th on the table in total cargo",
+      "table": "row_id | rank | airport | total_cargo_metric_tonnes\n---|---|---|---\n1 | 1 | hong kong international airport | 4062261\n2 | 2 | memphis international airport | 3916535\n3 | 3 | shanghai pudong international airport | 2939157\n4 | 4 | incheon international airport | 2456724\n5 | 5 | ted stevens anchorage international airport | 2449551\n6 | 6 | dubai international airport | 2267365\n7 | 7 | louisville international airport | 2187766\n8 | 8 | paris - charles de gaulle airport | 2150950\n9 | 9 | frankfurt airport | 2066432\n10 | 10 | narita international airport | 2006173\n11 | 11 | miami international airport | 1929889\n12 | 12 | singapore changi airport | 1898850\n13 | 13 | beijing capital international airport | 1787027\n14 | 14 | los angeles international airport | 1688351\n15 | 15 | taiwan taoyuan international airport | 1577728\n16 | 16 | london heathrow airport | 1556203\n17 | 17 | o'hare international airport | 1512186\n18 | 18 | amsterdam airport schiphol | 1511824\n19 | 19 | suvarnabhumi airport | 1345487\n20 | 20 | john f kennedy international airport | 1283663\n21 | 21 | guangzhou baiyun international airport | 1246467\n22 | 22 | indianapolis international airport | 932105\n......",
+      "label": "1",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00318525,
+        "plan_time_sec": 3.2060194000000592,
+        "implementation_cost_usd": 0.0044975,
+        "implementation_time_sec": 3.7037870999999996
+      }
+    },
+    "test_603": {
+      "id": "test_603",
+      "question": "shanghai pudong international airport ranked 3rd in total cargo with 2939157 metric tonnes",
+      "table": "row_id | rank | airport | total_cargo_metric_tonnes\n---|---|---|---\n1 | 1 | hong kong international airport | 4062261\n2 | 2 | memphis international airport | 3916535\n3 | 3 | shanghai pudong international airport | 2939157\n4 | 4 | incheon international airport | 2456724\n5 | 5 | ted stevens anchorage international airport | 2449551\n6 | 6 | dubai international airport | 2267365\n7 | 7 | louisville international airport | 2187766\n8 | 8 | paris - charles de gaulle airport | 2150950\n9 | 9 | frankfurt airport | 2066432\n10 | 10 | narita international airport | 2006173\n11 | 11 | miami international airport | 1929889\n12 | 12 | singapore changi airport | 1898850\n13 | 13 | beijing capital international airport | 1787027\n14 | 14 | los angeles international airport | 1688351\n15 | 15 | taiwan taoyuan international airport | 1577728\n16 | 16 | london heathrow airport | 1556203\n17 | 17 | o'hare international airport | 1512186\n18 | 18 | amsterdam airport schiphol | 1511824\n19 | 19 | suvarnabhumi airport | 1345487\n20 | 20 | john f kennedy international airport | 1283663\n21 | 21 | guangzhou baiyun international airport | 1246467\n22 | 22 | indianapolis international airport | 932105\n......",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0032294999999999997,
+        "plan_time_sec": 2.9665948000000526,
+        "implementation_cost_usd": 0.0045864,
+        "implementation_time_sec": 20.462820999999963
+      }
+    },
+    "test_612": {
+      "id": "test_612",
+      "question": "season 1 is directed by dean devlin",
+      "table": "row_id | series | season | directed_by\n---|---|---|---\n1 | 45 | 1 | dean devlin\n2 | 46 | 2 | arvin brown\n3 | 47 | 3 | marc roskin\n4 | 48 | 4 | john rogers\n5 | 49 | 5 | john harrison\n6 | 50 | 6 | frank oz\n7 | 51 | 7 | john harrison\n8 | 52 | 8 | arvin brown\n9 | 54 | 10 | jonathan frakes\n10 | 55 | 11 | marc roskin\n11 | 56 | 12 | jonathan frakes\n12 | 57 | 13 | marc roskin\n13 | 58 | 14 | john rogers\n14 | 59 | 15 | jonathan frakes\n15 | 60 | 16 | marc roskin\n16 | 61 | 17 | dean devlin",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0028702500000000004,
+        "plan_time_sec": 2.575590600000055,
+        "implementation_cost_usd": 0.0019452,
+        "implementation_time_sec": 8.576154200000019
+      }
+    },
+    "test_621": {
+      "id": "test_621",
+      "question": "in 2011 , n / a was the reader 's vote",
+      "table": "row_id | year | reader_s_vote\n---|---|---\n1 | 1996 | [n.a.]\n2 | 1997 | [n.a.]\n3 | 1998 | [n.a.]\n4 | 1999 | [n.a.]\n5 | 2000 | [n.a.]\n6 | 2001 | bleeding hearts by lindy cameron\n7 | 2002 | apartment 255 by bunty avieson\n8 | 2003 | [n.a.]\n9 | 2004 | [n.a.]\n10 | 2005 | [n.a.]\n11 | 2006 | [n.a.]\n12 | 2007 | [n.a.]\n13 | 2008 | [n.a.]\n14 | 2009 | [n.a.]\n15 | 2010 | [n.a.]\n16 | 2011 | [n.a.]",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00282675,
+        "plan_time_sec": 5.428258700000015,
+        "implementation_cost_usd": 0.0022176,
+        "implementation_time_sec": 9.878819399999998
+      }
+    },
+    "test_638": {
+      "id": "test_638",
+      "question": "1 - 0 was the score when the home team was wimbledon",
+      "table": "row_id | home_team | score | away_score | home_score\n---|---|---|---|---\n1 | liverpool | 2 - 2 | 2 | 2\n2 | brighton & hove albion | 2 - 3 | 3 | 2\n3 | notts county | 2 - 0 | 0 | 2\n4 | crewe alexandra | 1 - 0 | 0 | 1\n5 | luton town | 1 - 1 | 1 | 1\n6 | west ham united | 5 - 0 | 0 | 5\n7 | woking | 0 - 1 | 1 | 0\n8 | shrewsbury town | 1 - 0 | 0 | 1\n9 | newcastle united | 2 - 2 | 2 | 2\n10 | nottingham forest | 3 - 0 | 0 | 3\n11 | tottenham hotspur | 4 - 2 | 2 | 4\n12 | coventry city | 1 - 1 | 1 | 1\n13 | southampton | 2 - 0 | 0 | 2\n14 | portsmouth | 5 - 1 | 1 | 5\n15 | manchester united | 1 - 0 | 0 | 1\n16 | norwich city | 3 - 1 | 1 | 3\n17 | millwall | 4 - 4 | 4 | 4\n18 | sheffield wednesday | 2 - 0 | 0 | 2\n19 | port vale | 1 - 2 | 2 | 1\n20 | arsenal | 0 - 0 | 0 | 0\n21 | leeds united | 1 - 1 | 1 | 1\n22 | arsenal | 0 - 0 | 0 | 0\n......",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002598,
+        "plan_time_sec": 4.410476299999914,
+        "implementation_cost_usd": 0.0054744,
+        "implementation_time_sec": 25.104952199999957
+      }
+    },
+    "test_679": {
+      "id": "test_679",
+      "question": "the opponent is at cleveland browns on week 14",
+      "table": "row_id | opponent | week\n---|---|---\n1 | new england patriots | 1\n2 | baltimore ravens | 2\n3 | san diego chargers | 3\n4 | pittsburgh steelers | 4\n5 | cleveland browns | 5\n6 | chicago bears | 6\n7 | detroit lions | 7\n8 | jacksonville jaguars | 9\n9 | tennessee titans | 10\n10 | cleveland browns | 11\n11 | tampa bay buccaneers | 12\n12 | jacksonville jaguars | 13\n13 | new york jets | 14\n14 | baltimore ravens | 15\n15 | pittsburgh steelers | 16\n16 | tennessee titans | 17",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002535,
+        "plan_time_sec": 2.392212299999983,
+        "implementation_cost_usd": 0.00195,
+        "implementation_time_sec": 8.963225999999963
+      }
+    },
+    "test_682": {
+      "id": "test_682",
+      "question": "only one game was played on november 27",
+      "table": "row_id | game | date | team | score | high_points | high_rebounds | high_assists | location_attendance | record\n---|---|---|---|---|---|---|---|---|---\n1 | 1 | November 14 | delaware | w 76 - 56 | ryan brooks - 23 | lavoy allen - 15 | juan fernandez - 5 | bob carpenter center , newark , de (3080) | 1 - 0\n2 | 2 | November 17 | georgetown (19) | l 46 - 45 | allen - 12 | allen - 14 | luiz guzman - 6 | verizon center , washington , dc (8712) | 1 - 1\n3 | 3 | November 21 | siena | w 73 - 69 | fernandez - 20 | allen - 7 | allen - 5 | liacouras center , philadelphia , pa (6759) | 2 - 1\n4 | 4 | November 24 | ball state | w 66 - 46 | brooks - 17 | allen - 9 | allen / brooks - 7 | liacouras center , philadelphia , pa (3597) | 3 - 1\n5 | 5 | November 27 | virginia tech | w 61 - 50 | allen - 18 | allen - 10 | fernandez - 6 | palestra , philadelphia , pa (3750) | 4 - 1",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00279975,
+        "plan_time_sec": 2.914768600000002,
+        "implementation_cost_usd": 0.001725,
+        "implementation_time_sec": 1.5045949000000292
+      }
+    },
+    "test_689": {
+      "id": "test_689",
+      "question": "at dream 11 , his fight with shinya aoki went to 4:56",
+      "table": "row_id | opponent | event | round | time\n---|---|---|---|---\n1 | doo won seo | road fc 11 | 2 | 2:24\n2 | tatsuya kawajiri | dream 17 | 3 | 2:30\n3 | mitsuhiro ishida | dream : fight for japan! | 2 | 5:00\n4 | usama aziz | super challenge 6 | 2 | 3:47\n5 | hideo tokoro | dream 16 | 1 | 2:48\n6 | hiroyuki takaya | dream 14 | 1 | 4:27\n7 | bibiano fernandes | dream 13 | 2 | 5:00\n8 | shinya aoki | dream 11 | 2 | 4:56\n9 | shinya aoki | dream 5 | 1 | 4:19\n10 | kultar gill | dream 5 | 1 | 2:33\n11 | eddie alvarez | dream 3 | 2 | 5:00\n12 | kotetsu boku | dream 1 | 2 | 5:00\n13 | kazuyuki miyata | dynamite!! 2007 | 2 | 1:33\n14 | eiji mitsuoka | shooto : back to our roots 6 | 3 | 5:00\n15 | jason ireland | pride 33 | 3 | 2:33\n16 | shinya aoki | pride shockwave 2006 | 1 | 2:24\n17 | luiz azeredo | pride bushido 10 | 1 | 7:09\n18 | tatsuya kawajiri | shooto : the victory of the truth | 1 | 0:08\n19 | hayato sakurai | pride bushido 9 | 2 | 5:00\n20 | yves edwards | pride bushido 9 | 2 | 5:00\n21 | kenichiro togashi | shooto : alive road | 3 | 5:00\n22 | masakazu imanari | pride bushido 8 | 1 | 2:34\n......",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0030074999999999998,
+        "plan_time_sec": 3.0461228000000347,
+        "implementation_cost_usd": 0.0083076,
+        "implementation_time_sec": 37.075282000000016
+      }
+    },
+    "test_693": {
+      "id": "test_693",
+      "question": "dream 11 was the event at 5:00 with the opponent of caol uno",
+      "table": "row_id | event | time | opponent\n---|---|---|---\n1 | road fc 11 | 2:24 | doo won seo\n2 | dream 17 | 2:30 | tatsuya kawajiri\n3 | dream : fight for japan! | 5:00 | mitsuhiro ishida\n4 | super challenge 6 | 3:47 | usama aziz\n5 | dream 16 | 2:48 | hideo tokoro\n6 | dream 14 | 4:27 | hiroyuki takaya\n7 | dream 13 | 5:00 | bibiano fernandes\n8 | dream 11 | 4:56 | shinya aoki\n9 | dream 5 | 4:19 | shinya aoki\n10 | dream 5 | 2:33 | kultar gill\n11 | dream 3 | 5:00 | eddie alvarez\n12 | dream 1 | 5:00 | kotetsu boku\n13 | dynamite!! 2007 | 1:33 | kazuyuki miyata\n14 | shooto : back to our roots 6 | 5:00 | eiji mitsuoka\n15 | pride 33 | 2:33 | jason ireland\n16 | pride shockwave 2006 | 2:24 | shinya aoki\n17 | pride bushido 10 | 7:09 | luiz azeredo\n18 | shooto : the victory of the truth | 0:08 | tatsuya kawajiri\n19 | pride bushido 9 | 5:00 | hayato sakurai\n20 | pride bushido 9 | 5:00 | yves edwards\n21 | shooto : alive road | 5:00 | kenichiro togashi\n22 | pride bushido 8 | 2:34 | masakazu imanari\n......",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002805,
+        "plan_time_sec": 2.5371214000000464,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.003958900000043286
+      }
+    },
+    "test_704": {
+      "id": "test_704",
+      "question": "the compitition that he won on june 2 , 2007 is friendly",
+      "table": "row_id | date | result | competition\n---|---|---|---\n1 | 2007-03-07 | win | friendly\n2 | 2007-06-02 | lost | uefa euro 2008 qualifying\n3 | 2007-08-22 | win | friendly\n4 | 2007-09-12 | draw | friendly\n5 | 2008-06-04 | win | friendly\n6 | 2008-11-19 | draw | friendly\n7 | 2012-08-15 | win | friendly",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0029565,
+        "plan_time_sec": 2.573435600000039,
+        "implementation_cost_usd": 0.0014964000000000002,
+        "implementation_time_sec": 6.946992799999975
+      }
+    },
+    "test_705": {
+      "id": "test_705",
+      "question": "the friendly competition at the venue shymkent , kazakhstan , was on june 2 , 2007",
+      "table": "row_id | date | venue | competition\n---|---|---|---\n1 | march 7 , 2007 | shymkent , kazakhstan | friendly\n2 | june 2 , 2007 | baku , azerbaijan | uefa euro 2008 qualifying\n3 | august 22 , 2007 | dushanbe , tajikistan | friendly\n4 | september 12 , 2007 | baku , azerbaijan | friendly\n5 | june 4 , 2008 | andorra la vella , andorra | friendly\n6 | november 19 , 2008 | baku , azerbaijan | friendly\n7 | august 15 , 2012 | baku , azerbaijan | friendly",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00238425,
+        "plan_time_sec": 2.2445125000000417,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.003399100000024191
+      }
+    },
+    "test_727": {
+      "id": "test_727",
+      "question": "the westgaard bridge is a pratt pony through truss bridge in traill county",
+      "table": "row_id | name | county | type\n---|---|---|---\n1 | beaver creek bridge | steele | pratt through truss\n2 | caledonia bridge | traill | pratt through truss\n3 | cedar creek bridge | adams | pratt through truss\n4 | colton 's crossing bridge | ransom | pratt through truss\n5 | crystal bridge | pembina | concrete t - beam bridge\n6 | eastwood park bridge | ward | cantilever type\n7 | elliott bridge | mchenry | pratt through truss\n8 | fairview lift bridge | mckenzie | railroad lift bridge\n9 | grace city bridge | foster | pratt through truss\n10 | great northern railway underpass | mountrail | concrete deck girder bridge\n11 | knife river bridge near stanton | mercer | pratt through truss\n12 | lisbon bridge | ransom | steel cantilever bean bridge\n13 | midland continental overpass | stutsman | steel cantilever beam bridge\n14 | midway bridge | grand forks | warren bedstead bridge\n15 | nesheim bridge | nelson | pratt through truss\n16 | new rockford bridge | eddy | warren through truss bridge\n17 | northwood bridge | grand forks | pratt pony truss\n18 | norway bridge | traill | pratt pony truss\n19 | ost valle bridge | grand forks | pratt through truss\n20 | romness bridge | griggs | pratt through truss\n21 | sorlie memorial bridge | grand forks | parker through truss bridge\n22 | viking bridge | traill | pratt through truss\n......",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00271275,
+        "plan_time_sec": 2.4276213000000553,
+        "implementation_cost_usd": 0.003654,
+        "implementation_time_sec": 17.15874789999998
+      }
+    },
+    "test_751": {
+      "id": "test_751",
+      "question": "episode number 202 aired on february 4 , 2008",
+      "table": "row_id | episode_no | original_airdate | production_no\n---|---|---|---\n1 | 201 | january 28 , 2008 | 15\n2 | 202 | february 4 , 2008 | 16\n3 | 203 | february 11 , 2008 | 17\n4 | 204 | february 25 , 2008 | 18\n5 | 205 | march 3 , 2008 | 19\n6 | 206 | march 10 , 2008 | 20\n7 | 207 | march 17 , 2008 | 21\n8 | 208 | march 24 , 2008 | 22\n9 | 209 | march 31 , 2008 | 23\n10 | 210 | april 14 , 2008 | 24\n11 | 211 | april 21 , 2008 | 25\n12 | 212 | april 28 , 2008 | 26\n13 | 213 | may 5 , 2008 | 27",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0027195,
+        "plan_time_sec": 2.8534418000000414,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.003482799999915187
+      }
+    },
+    "test_758": {
+      "id": "test_758",
+      "question": "kings island opened before 1999",
+      "table": "row_id | opened | park\n---|---|---\n1 | 1997-01-01 | canada 's wonderland\n2 | 1996-03-01 | carowinds\n3 | 1996-03-01 | california 's great america\n4 | 2003-03-22 | kings dominion\n5 | 1999-01-01 | kings island",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026505,
+        "plan_time_sec": 4.468754200000035,
+        "implementation_cost_usd": 0.0019425000000000002,
+        "implementation_time_sec": 3.7187165999999934
+      }
+    },
+    "test_760": {
+      "id": "test_760",
+      "question": "the pentium dual - core t3200 has a frequency of 2 ghz",
+      "table": "row_id | model_number | frequency\n---|---|---\n1 | pentium dual - core t2310 | 1.47 GHz\n2 | pentium dual - core t2330 | 1.6 GHz\n3 | pentium dual - core t2370 | 1.73 GHz\n4 | pentium dual - core t2390 | 1.87 GHz\n5 | pentium dual - core t2410 | 2 GHz\n6 | pentium dual - core t3200 | 2 GHz",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026115,
+        "plan_time_sec": 2.5956678999999667,
+        "implementation_cost_usd": 0.0019675,
+        "implementation_time_sec": 2.538232600000015
+      }
+    },
+    "test_769": {
+      "id": "test_769",
+      "question": "part number lf80537 ge0251 mn of sspec number sla4 g (m0) has fsb 533 mt / s",
+      "table": "row_id | part_number_s | fsb\n---|---|---\n1 | lf80537 ge0201 m | 533 mt / s\n2 | lf80537 ge0251 mn | 533 mt / s\n3 | lf80537 ge0301 m | 533 mt / s\n4 | lf80537 ge0361 m | 533 mt / s\n5 | lf80537 ge0411 m | 533 mt / s\n6 | lf80537 gf0411 m | 667 mt / s",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0030202500000000004,
+        "plan_time_sec": 2.8909462000000303,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.002737400000000889
+      }
+    },
+    "test_776": {
+      "id": "test_776",
+      "question": "katee shean and joshua allen danced to filet from le rêve and was choreographed by tyce diorio",
+      "table": "row_id | couple | music | choreographer_s\n---|---|---|---\n1 | courtney galiano mark kanemura | The Time of My Life - David Cook | jason gilkison\n2 | courtney galiano mark kanemura | The Garden - Mirah | sonya tayeh\n3 | katee shean joshua allen | All by Myself - Celine Dion | tyce diorio\n4 | katee shean joshua allen | Filet from Le Rêve | jason gilkison\n5 | chelsie hightower stephen twitch boss | Ahora Me Toca a Mi - Victor Manuelle | tony meredith melanie lapatin assisting\n6 | chelsie hightower stephen twitch boss | Control - Vitamin String Quartet | tabitha and napoleon d'umo",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00318,
+        "plan_time_sec": 2.856653100000017,
+        "implementation_cost_usd": 0.0023525,
+        "implementation_time_sec": 2.0607124999999087
+      }
+    },
+    "test_813": {
+      "id": "test_813",
+      "question": "alvaro campos is goalkeeper for the team that had no matches with an average higher than 0.61",
+      "table": "row_id | goalkeeper | team | average | matches\n---|---|---|---|---\n1 | miguel zapata | atletico ciudad | 0.61 | 28\n2 | ruben martinez | cartagena | 0.75 | 32\n3 | orlando quintana | lorca deportiva | 0.85 | 34\n4 | alvaro campos | real murcia b | 0.86 | 28\n5 | matias garavano | merida | 0.87 | 30",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00296625,
+        "plan_time_sec": 2.79892940000002,
+        "implementation_cost_usd": 0.0017425,
+        "implementation_time_sec": 3.4559706000000006
+      }
+    },
+    "test_834": {
+      "id": "test_834",
+      "question": "12.8 is one of the mileposts listed for the location rockland",
+      "table": "row_id | location | milepost\n---|---|---\n1 | stoughton | 3.0\n2 | weymouth | [n.a.]\n3 | rockland | 12.2\n4 | rockland | 12.8\n5 | hanover | 17.9",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00264975,
+        "plan_time_sec": 2.551127899999983,
+        "implementation_cost_usd": 0.001775,
+        "implementation_time_sec": 3.988108200000056
+      }
+    },
+    "test_845": {
+      "id": "test_845",
+      "question": "mirko vučinić didn't score any goals in a debut year later than 2008",
+      "table": "row_id | name | debut_year | goals\n---|---|---|---\n1 | francesco totti | 1992 | 230\n2 | antonio di natale | 2002 | 180\n3 | alberto gilardino | 1999 | 164\n4 | luca toni | 2000 | 114\n5 | antonio cassano | 1999 | 99\n6 | giampaolo pazzini | 2004 | 95\n7 | mirko vucinic | 2000 | 95\n8 | diego milito | 2008 | 86\n9 | sergio pellissier | 2002 | 86\n10 | amauri | 2000 | 76",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00288225,
+        "plan_time_sec": 5.2995081000000255,
+        "implementation_cost_usd": 0.0048825,
+        "implementation_time_sec": 4.762343299999998
+      }
+    },
+    "test_876": {
+      "id": "test_876",
+      "question": "21.16 (142) home team score had a away team of fitzroy",
+      "table": "row_id | home_team | home_team_score | away_team | away_team_score\n---|---|---|---|---\n1 | footscray | 7.8 (50) | richmond | 16.16 (112)\n2 | fitzroy | 21.16 (142) | st kilda | 11.12 (78)\n3 | north melbourne | 22.18 (150) | geelong | 11.16 (82)\n4 | hawthorn | 20.20 (140) | collingwood | 16.22 (118)\n5 | essendon | 20.17 (137) | melbourne | 14.17 (101)\n6 | swans | 15.16 (106) | carlton | 9.18 (72)",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002673,
+        "plan_time_sec": 4.21172660000002,
+        "implementation_cost_usd": 0.003852,
+        "implementation_time_sec": 2.4014194999999745
+      }
+    },
+    "test_878": {
+      "id": "test_878",
+      "question": "skip jean - michel ménard has a shot pct of 80% and 8 blank ends",
+      "table": "row_id | skip | shot_pct | blank_ends\n---|---|---|---\n1 | randy ferbey | 86% | 7\n2 | randy dutiaume | 79% | 10\n3 | shawn adams | 83% | 16\n4 | jean - michel manard | 80% | 8\n5 | deane horning | 80% | 18\n6 | wayne middaugh | 82% | 10\n7 | brad gushue | 79% | 13\n8 | pat simmons | 80% | 12\n9 | rod macdonald | 79% | 12\n10 | mike jakubo | 79% | 9\n11 | wade blanchard | 78% | 17",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00329625,
+        "plan_time_sec": 5.0310062999999445,
+        "implementation_cost_usd": 0.0030504,
+        "implementation_time_sec": 15.095871099999954
+      }
+    },
+    "test_893": {
+      "id": "test_893",
+      "question": "paul findley , district illinois 20 , was first elected after henry hyde , district illinois 6",
+      "table": "row_id | district | incumbent | first_elected\n---|---|---|---\n1 | illinois 2 | morgan f murphy | 1970\n2 | illinois 6 | henry hyde | 1974\n3 | illinois 7 | cardiss collins | 1973\n4 | illinois 12 | phil crane | 1969\n5 | illinois 13 | robert mcclory | 1962\n6 | illinois 15 | tom corcoran | 1976\n7 | illinois 19 | tom railsback | 1966\n8 | illinois 20 | paul findley | 1960",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00321375,
+        "plan_time_sec": 3.158490499999971,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.003525100000047132
+      }
+    },
+    "test_901": {
+      "id": "test_901",
+      "question": "2010 - 11 details season has a runner - up of tokai , and a title of 47th",
+      "table": "row_id | season | title | runner_up\n---|---|---|---\n1 | 1993 - 4 details | 30 | hosei\n2 | 1994 - 5 details | 31 | meiji\n3 | 1995 - 6 details | 32 | waseda\n4 | 1996 - 7 details | 33 | waseda\n5 | 1997 - 8 details | 34 | meiji\n6 | 1998 - 9 details | 35 | meiji\n7 | 1999 - 0 details | 36 | kanto gakuin university\n8 | 2000 - 1 details | 37 | hosei\n9 | 2001 - 2 details | 38 | waseda\n10 | 2002 - 3 details | 39 | kanto gakuin university\n11 | 2003 - 4 details | 40 | waseda\n12 | 2004 - 5 details | 41 | kanto gakuin university\n13 | 2005 - 6 details | 42 | kanto gakuin university\n14 | 2006 - 7 details | 43 | waseda\n15 | 2007 - 8 details | 44 | keio\n16 | 2008 - 9 details | 45 | teikyo\n17 | 2009 - 10 details | 46 | tokai\n18 | 2010 - 11 details | 47 | waseda\n19 | 2011 - 12 details | 48 | tenri\n20 | 2012 - 13 details | 49 | tsukuba",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00289275,
+        "plan_time_sec": 2.6770082999998976,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0036794000000099913
+      }
+    },
+    "test_902": {
+      "id": "test_902",
+      "question": "tenri was the winner in the game that had teikyo as the runner - up",
+      "table": "row_id | winner | runner_up\n---|---|---\n1 | meiji | hosei\n2 | daito bunka university | meiji\n3 | meiji | waseda\n4 | meiji | waseda\n5 | kanto gakuin university | meiji\n6 | kanto gakuin university | meiji\n7 | keio | kanto gakuin university\n8 | kanto gakuin university | hosei\n9 | kanto gakuin university | waseda\n10 | waseda | kanto gakuin university\n11 | kanto gakuin university | waseda\n12 | waseda | kanto gakuin university\n13 | waseda | kanto gakuin university\n14 | kanto gakuin university | waseda\n15 | waseda | keio\n16 | waseda | teikyo\n17 | teikyo | tokai\n18 | teikyo | waseda\n19 | teikyo | tenri\n20 | teikyo | tsukuba",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0027765,
+        "plan_time_sec": 4.123778399999992,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0029002999999647727
+      }
+    },
+    "test_907": {
+      "id": "test_907",
+      "question": "antonio pompa - baldi italy took the first postion in year 1999",
+      "table": "first | row_id | year\n---|---|---\nstanislav khristenko russia | 1 | 2013\nalexander schimpf germany | 2 | 2011\nmartina filjak croatia | 3 | 2009\nalexander ghindin russia | 4 | 2007\nchu-fang huang china | 5 | 2005\nkotaro fukuma japan | 6 | 2003\nroberto plano italy | 7 | 2001\nantonio pompa-baldi italy | 8 | 1999\nper tengstrand sweden | 9 | 1997\nmargarita shevchenko russia | 10 | 1995\namir katz israel | 11 | 1993\nilya itin russia | 12 | 1991\nsergei babayan armenia (ussr) | 13 | 1989\nthierry huillet france | 14 | 1987\ndaejin kim south korea | 15 | 1985\nyoungshin an south korea | 16 | 1983\nphilippe bianconi france | 17 | 1981\nedward newman usa | 18 | 1979\nnathalie bera-tagrines france | 19 | 1977\njohn owings usa | 20 | 1975",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0027854999999999998,
+        "plan_time_sec": 5.707155199999988,
+        "implementation_cost_usd": 0.005862,
+        "implementation_time_sec": 26.396942800000033
+      }
+    },
+    "test_908": {
+      "id": "test_908",
+      "question": "jean - françois bouvery france is fourth when anders martinson usa is second",
+      "table": "row_id | year | first | second | third | fourth | ranking_position\n---|---|---|---|---|---|---\n1 | 2013 | stanislav khristenko russia | arseny tarasevich - nikolaev russia | francois dumont france | jiayan sun china | first\n2 | 2011 | alexander schimpf germany | alexei chernov russia | eric zuber usa | kyu yeon kim south korea | first\n3 | 2009 | martina filjak croatia | dmitri levkovich canada | william youn south korea | evgeny brakhman russia | first\n4 | 2007 | alexander ghindin russia | yaron kohlberg israel | alexandre moutouzkine russia | ran dank israel | first\n5 | 2005 | chu - fang huang china | sergey kuznetsov russia | stanislav khristenko russia | spencer myer usa | first\n6 | 2003 | kotaro fukuma japan | soyeon lee south korea | konstantin soukhovetski russia | andrius zlabys lithuania | first\n7 | 2001 | roberto plano italy | minsoo sohn south korea | ozgur aydin turkey | gilles vonsattel switzerland | first\n8 | 1999 | antonio pompa - baldi italy | vassily primakov russia | shoko inoue japan | sean botkin usa | first\n9 | 1997 | per tengstrand sweden | gulnora alimova uzbekistan | ning an china | dror biran israel | first\n10 | 1995 | margarita shevchenko russia | marina lomazov / ukraine / usa | dmitri teterin russia | giampaolo stuani italy | first\n11 | 1993 | amir katz israel | not awarded | seizo azuma and japan yuko nakamichi japan | katsunori ishii japan | first\n12 | 1991 | ilya itin russia | anders martinson usa | markus pawlik germany | jean - francois bouvery france | first\n13 | 1989 | sergei babayan armenia ( ussr ) | nicholas angelich usa | megumi kaneko japan | pascal godart france | first\n14 | 1987 | thierry huillet france | asaf zohar israel | jonathan bass usa | beatrice hsin - chen long / taiwan / china | first\n15 | 1985 | daejin kim south korea | benedetto lupo italy | helene jeanney france | neil rutman usa | first\n16 | 1983 | youngshin an south korea | mayumi kameda japan | stephane lemelin canada | roy kogan usa | first\n17 | 1981 | philippe bianconi france | dan riddle usa | remy loumbrozo france | roy kogan usa | first\n18 | 1979 | edward newman usa | jean - yves thibaudet france | angela hewitt canada | frederick blum usa | first\n19 | 1977 | nathalie bera - tagrine france | barry salwen usa | douglas montgomery usa | laura silverman usa | first\n20 | 1975 | john owings usa | julian martin usa | john - patrick millow france | roe van boskirk usa | first",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0033967500000000005,
+        "plan_time_sec": 3.7507884999999987,
+        "implementation_cost_usd": 0.0030732,
+        "implementation_time_sec": 10.66197289999991
+      }
+    },
+    "test_921": {
+      "id": "test_921",
+      "question": "cody zeller went to washington high school , and his hometown is washington , in",
+      "table": "row_id | player | school | hometown\n---|---|---|---\n1 | khem birch | notre dame prep | Montreal, QC, Canada\n2 | perry ellis | wichita heights high school | Wichita, KS\n3 | myles mack | st anthony high school | Jersey City, NJ\n4 | shabazz muhammad | bishop gorman high school | Las Vegas, NV\n5 | cody zeller | washington high school | Washington, IN",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00291225,
+        "plan_time_sec": 3.292037100000016,
+        "implementation_cost_usd": 0.003294,
+        "implementation_time_sec": 2.0773275999999896
+      }
+    },
+    "test_924": {
+      "id": "test_924",
+      "question": "player shabazz muhammad stands 6 - 11 in height and is from jersey city , nj",
+      "table": "row_id | player | height | hometown\n---|---|---|---\n1 | khem birch | 6'9\" | montreal , qc , canada\n2 | perry ellis | 6'8\" | wichita , ks\n3 | myles mack | 5'9\" | jersey city , nj\n4 | shabazz muhammad | 6'6\" | las vegas , nv\n5 | cody zeller | 6'11\" | washington , in",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00274425,
+        "plan_time_sec": 3.464214299999867,
+        "implementation_cost_usd": 0.003222,
+        "implementation_time_sec": 2.307011500000044
+      }
+    },
+    "test_927": {
+      "id": "test_927",
+      "question": "the home town of cody zeller is wichita , ks",
+      "table": "row_id | player | hometown\n---|---|---\n1 | khem birch | montreal , qc , canada\n2 | perry ellis | wichita , ks\n3 | myles mack | jersey city , nj\n4 | shabazz muhammad | las vegas , nv\n5 | cody zeller | washington , in",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0023647499999999997,
+        "plan_time_sec": 2.225939100000005,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0029329000001325767
+      }
+    },
+    "test_929": {
+      "id": "test_929",
+      "question": "jonathan leathers was picked 25th",
+      "table": "row_id | pick | player\n---|---|---\n1 | 15 | shea salinas\n2 | 16 | eric brunner\n3 | 17 | alex nimo\n4 | 18 | michael videira\n5 | 19 | eric avila\n6 | 20 | george josten\n7 | 21 | ely allen\n8 | 22 | ricardo pierre - louis\n9 | 23 | yomby william\n10 | 24 | andrew jacobson\n11 | 25 | jonathan leathers\n12 | 26 | peter lowry\n13 | 27 | joe germanese\n14 | 28 | brian edwards",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026362499999999997,
+        "plan_time_sec": 3.9991898000000674,
+        "implementation_cost_usd": 0.0017928,
+        "implementation_time_sec": 8.22757200000001
+      }
+    },
+    "test_936": {
+      "id": "test_936",
+      "question": "62936 was the highest attendance for the whole week",
+      "table": "row_id | week | attendance\n---|---|---\n1 | 1 | 62936\n2 | 2 | 57236\n3 | 3 | 69126\n4 | 4 | 62820\n5 | 5 | 39091\n6 | 6 | 62984\n7 | 7 | 63903\n8 | 8 | 62938\n9 | 9 | 62915\n10 | 10 | 59117\n11 | 11 | 50415\n12 | 12 | 62870\n13 | 13 | 50845\n14 | 14 | 62870",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002733,
+        "plan_time_sec": 2.783589599999914,
+        "implementation_cost_usd": 0.0021000000000000003,
+        "implementation_time_sec": 9.61533559999998
+      }
+    },
+    "test_946": {
+      "id": "test_946",
+      "question": "the geo id for dickey county is 3804740620",
+      "table": "row_id | county | geo_id\n---|---|---\n1 | Sargent | 3808140460\n2 | Mountrail | 3806140500\n3 | Dickey | 3802140540\n4 | Logan | 3804740620\n5 | Pierce | 3806940700\n6 | Stutsman | 3809340780\n7 | Wells | 3810340820\n8 | Grand Forks | 3803540940\n9 | Pembina | 3806741020",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00233475,
+        "plan_time_sec": 3.8827919999998812,
+        "implementation_cost_usd": 0.004149,
+        "implementation_time_sec": 2.9392554999999447
+      }
+    },
+    "test_951": {
+      "id": "test_951",
+      "question": "the class of undine was withdrawn in years 1884 - 1886",
+      "table": "row_id | class | year_s_withdrawn | year_made\n---|---|---|---\n1 | joseph hamilton beattie (1850 - 1871) | [n.a.] | joseph hamilton beattie (1850 - 1871)\n2 | hercules | 1875 - 1884 | 1851 - 1854\n3 | tartar | 1871 - 1874 | 1852\n4 | sussex | 1871 - 1876 | 1852\n5 | canute | 1875 - 1885 | 1855 - 1859\n6 | saxon | 1877 - 1885 | 1855 - 1857\n7 | chaplin | 1876 - 1877 | 1856\n8 | minerva | 1874 - 1883 | 1856\n9 | nelson | 1882 - 1885 | 1858\n10 | nile | 1882 | 1859\n11 | tweed | 1877 - 1879 | 1858 - 1859\n12 | undine | 1884 - 1886 | 1859 - 60\n13 | clyde | 1883 - 1899 | 1859 - 1868\n14 | gem | 1884 - 1885 | 1862 - 1863\n15 | eagle | 1885 - 1886 | 1862\n16 | falcon | 1882 - 1898 | 1863 - 1867\n17 | 177 | 1886 - 1899 , 1962 | 1863 - 1875\n18 | lion | 1886 - 1900 | 1863 - 1873\n19 | volcano | 1886 - 1897 | 1866 - 1873\n20 | 221 | 1891 - 1924 | 1866 - 1873\n21 | 231 | 1892 - 1899 | 1866\n22 | vesuvius | 1893 - 1899 | 1869 - 1875",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00290325,
+        "plan_time_sec": 2.6111289999998917,
+        "implementation_cost_usd": 0.0039336,
+        "implementation_time_sec": 17.502928800000063
+      }
+    },
+    "test_961": {
+      "id": "test_961",
+      "question": "the exports for the country of sud - vest oltenia is 26557.8",
+      "table": "row_id | county | imports_us_mil\n---|---|---\n1 | bucharest - ilfov | 26557.8\n2 | sud - muntenia | 6785.5\n3 | vest | 6597.6\n4 | sud - est | 7501.9\n5 | centru | [n.a.]\n6 | nord - vest | 6999.1\n7 | sud - vest oltenia | 2007.8",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0029055,
+        "plan_time_sec": 2.872847800000045,
+        "implementation_cost_usd": 0.00132,
+        "implementation_time_sec": 6.080517999999984
+      }
+    },
+    "test_968": {
+      "id": "test_968",
+      "question": "the score for the game where birmingham city was the away team on 10 march 1984 was 1 - 3",
+      "table": "row_id | home_team | away_team | date | score\n---|---|---|---|---\n1 | notts county | everton | 1984-03-10 | 1 - 2\n2 | sheffield wednesday | southampton | 1984-03-11 | 0 - 0\n3 | southampton | sheffield wednesday | 1984-03-20 | 5 - 1\n4 | plymouth argyle | derby county | 1984-03-10 | 0 - 0\n5 | derby county | plymouth argyle | 1984-03-14 | 0 - 1\n6 | birmingham city | watford | 1984-03-10 | 1 - 3",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0029445,
+        "plan_time_sec": 3.5764733999999407,
+        "implementation_cost_usd": 0.003738,
+        "implementation_time_sec": 2.5381717999998727
+      }
+    },
+    "test_969": {
+      "id": "test_969",
+      "question": "plymouth argyle played the away team derby county after 14 march 1984",
+      "table": "row_id | home_team | away_team | date\n---|---|---|---\n1 | notts county | everton | 1984-03-10\n2 | sheffield wednesday | southampton | 1984-03-11\n3 | southampton | sheffield wednesday | 1984-03-20\n4 | plymouth argyle | derby county | 1984-03-10\n5 | derby county | plymouth argyle | 1984-03-14\n6 | birmingham city | watford | 1984-03-10",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0029962499999999998,
+        "plan_time_sec": 4.3544778999998925,
+        "implementation_cost_usd": 0.003702,
+        "implementation_time_sec": 2.2937323999999535
+      }
+    },
+    "test_971": {
+      "id": "test_971",
+      "question": "4 - 1 was the 2nd leg for 2004",
+      "table": "row_id | year | 2nd_leg\n---|---|---\n1 | 1956 | 2 - 1\n2 | 1959 | 4 - 1\n3 | 1963 | 3 - 2\n4 | 1966 | 2 - 1\n5 | 1978 | 3 - 0\n6 | 1980 | 3 - 4\n7 | 1982 | 0 - 1\n8 | 1984 | 3 - 0\n9 | 1988 | 3 - 1\n10 | 1990 | 1 - 1\n11 | 1992 | 4 - 1\n12 | 1994 | 5 - 2\n13 | 1996 | 1 - 1\n14 | 1998 | 3 - 2\n15 | 2000 | 1 - 1\n16 | 2002 | 0 - 0\n17 | 2004 | 4 - 1\n18 | 2006 | 2 - 1\n19 | 2008 | 1 - 1\n20 | 2008 | 2 - 0",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00271725,
+        "plan_time_sec": 3.0101584999999886,
+        "implementation_cost_usd": 0.0027228,
+        "implementation_time_sec": 12.71204130000001
+      }
+    },
+    "test_975": {
+      "id": "test_975",
+      "question": "danny cipriani , born november 2nd 1987 was a fly half",
+      "table": "row_id | player | position | date_of_birth_age\n---|---|---|---\n1 | george chuter | hooker | 9 july 1976\n2 | lee mears | hooker | 5 march 1979\n3 | mark regan | hooker | 28 january 1972\n4 | jason hobson | prop | 10 february 1983\n5 | tim payne | prop | 29 april 1979\n6 | andrew sheridan | prop | 1 november 1979\n7 | matt stevens | prop | 1 october 1982\n8 | phil vickery ( c ) | prop | 14 march 1976\n9 | steve borthwick | lock | 12 october 1979\n10 | louis deacon | lock | 7 october 1980\n11 | ben kay | lock | 14 december 1975\n12 | simon shaw | lock | 1 september 1973\n13 | tom croft | flanker | 7 november 1985\n14 | james haskell | flanker | 2 april 1985\n15 | michael lipman | flanker | 16 january 1980\n16 | magnus lund | flanker | 25 june 1983\n17 | lewis moody | flanker | 12 june 1978\n18 | tom rees | flanker | 11 september 1984\n19 | joe worsley | flanker | 14 june 1977\n20 | nick easter | number 8 | 15 august 1978\n21 | luke narraway | number 8 | 7 september 1983\n22 | danny care | scrum - half | 2 january 1987\n......",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00262425,
+        "plan_time_sec": 3.2261998999999832,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.005610799999885785
+      }
+    },
+    "test_978": {
+      "id": "test_978",
+      "question": "the winner of the miyagi tv cup donlop ladies open ended two point under par ( - 2)",
+      "table": "row_id | tournament | to_par\n---|---|---\n1 | miyagi tv cup dunlop ladies open (as an amateur ) | -5\n2 | daikin orchid ladies | -10\n3 | suntory ladies open | -11\n4 | apita circle k sunkus ladies | -6\n5 | masters gc ladies | -11\n6 | daio paper elleair ladies open | -14\n7 | vernal ladies | -13\n8 | chukyo tv bridgestone ladies open | -7\n9 | new catapillar mitsubishi ladies | -10\n10 | japan women 's open golf championship | -5\n11 | daio paper elleair ladies open | -12\n12 | jlpga championship konica minolta cup | -6\n13 | miyagi tv cup dunlop ladies open | -2",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002931,
+        "plan_time_sec": 2.9207033000000138,
+        "implementation_cost_usd": 0.0016872,
+        "implementation_time_sec": 7.5709366999999475
+      }
+    },
+    "test_988": {
+      "id": "test_988",
+      "question": "collingwood 's home opponent was st kilda",
+      "table": "row_id | home_team | away_team\n---|---|---\n1 | geelong | hawthorn\n2 | collingwood | south melbourne\n3 | carlton | richmond\n4 | st kilda | north melbourne\n5 | melbourne | fitzroy\n6 | footscray | essendon",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0028132499999999998,
+        "plan_time_sec": 4.508452100000113,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.002529299999878276
+      }
+    },
+    "test_1701": {
+      "id": "test_1701",
+      "question": "the title rabid had 2.30 million viewers in us",
+      "table": "row_id | title | us_viewers_million | directed_by | written_by\n---|---|---|---|---\n1 | savior | 2.58 | kevin g fair | kelly souders & brian peterson\n2 | metallo | 2.24 | mairzee almas | don whitehead & holly henderson\n3 | rabid | 2.3 | michael rohl | jordan hawley\n4 | echo | 2.61 | wayne rose | bryan miller\n5 | roulette | 2.52 | kevin g fair | genevieve sparling\n6 | crossfire | 2.57 | michael rohl | don whitehead & holly henderson\n7 | kandor | 2.63 | jeannot szwarc | al septien & turi meyer\n8 | idol | 2.68 | glen winter | anne cofell saunders\n9 | pandora | 2.45 | morgan beggs | drew landis & julia swift\n10 | disciple | 2.52 | mairzee almas | jordan hawley\n11 | absolute justice | 2.77 | glen winter (1st hour) tom welling (2nd hour) | geoff johns\n12 | warrior | 2.48 | allison mack | bryan miller\n13 | persuasion | 2.42 | christopher petry | anne cofell saunders\n14 | conspiracy | 2.53 | turi meyer | al septien & turi meyer\n15 | escape | 2.13 | kevin g fair | genevieve sparling\n16 | checkmate | 2.13 | tim scanlan | john chisholm\n17 | upgrade | 1.84 | michael rohl | drew landis & julia swift\n18 | charade | 2.23 | brian peterson | don whitehead & holly henderson\n19 | sacrifice | 1.89 | kevin g fair | justin hartley , bryan miller & walter wong\n20 | hostage | 1.92 | glen winter | jordan hawley & anne cofell saunders",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002751,
+        "plan_time_sec": 2.912531299999955,
+        "implementation_cost_usd": 0.0027600000000000003,
+        "implementation_time_sec": 12.111977600000046
+      }
+    },
+    "test_3981": {
+      "id": "test_3981",
+      "question": "nelson is not the province for the electorate of collingwood",
+      "table": "row_id | electorate | province\n---|---|---\n1 | avon | canterbury\n2 | cheviot | canterbury\n3 | collingwood | nelson\n4 | kaiapoi | canterbury\n5 | motueka | nelson\n6 | rangitiki | wellington\n7 | waimea | marlborough",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026369999999999996,
+        "plan_time_sec": 2.541465399999879,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0027977999998256564
+      }
+    },
+    "test_4004": {
+      "id": "test_4004",
+      "question": "there is more than one classic rock stations",
+      "table": "row_id | frequency | call_sign | branding | format | owner\n---|---|---|---|---|---\n1 | 1150 am | ckfr | am 1150 | news/talk | astral media\n2 | 00 88.9 fm | cbtk - fm | cbc radio one | public news/talk | canadian broadcasting corporation\n3 | 00 89.7 fm | cbu - fm - 3 | cbc radio 2 | public music | canadian broadcasting corporation\n4 | 00 90.5 fm | cbuf - fm - 2 | premiere chaine | public news/talk | canadian broadcasting corporation\n5 | 00 96.3 fm | ckko - fm | k96.3 | classic rock | sun country cablevision\n6 | 00 99.9 fm | chsu - fm | 99.9 sun fm | contemporary hits | bell media\n7 | 0 101.5 fm | cilk - fm | 101.5 ez rock | adult contemporary | bell media\n8 | 0 103.1 fm | ckqq - fm | q103 | hot adult contemporary | jim pattison group\n9 | 0 103.9 fm | cjui - fm | 103.9 the juice | adult hits | vista broadcast group\n10 | 0 104.7 fm | cklz - fm | power 104 | active rock | jim pattison group",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0025005,
+        "plan_time_sec": 2.471240600000101,
+        "implementation_cost_usd": 0.0014196,
+        "implementation_time_sec": 7.691249399999833
+      }
+    },
+    "test_4005": {
+      "id": "test_4005",
+      "question": "bell media owns three separate radio stations like the cbc",
+      "table": "row_id | owner | branding\n---|---|---\n1 | astral media | am 1150\n2 | canadian broadcasting corporation | cbc radio one\n3 | canadian broadcasting corporation | cbc radio 2\n4 | canadian broadcasting corporation | premiere chaine\n5 | sun country cablevision | k96.3\n6 | bell media | 99.9 sun fm\n7 | bell media | 101.5 ez rock\n8 | jim pattison group | q103\n9 | vista broadcast group | 103.9 the juice\n10 | jim pattison group | power 104",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026152500000000004,
+        "plan_time_sec": 2.773380499999803,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0027737999998862506
+      }
+    },
+    "test_4196": {
+      "id": "test_4196",
+      "question": "the sweet dreams episode happens earlier in the series than the witchfinder",
+      "table": "row_id | title | no_for_series | episode_order\n---|---|---|---\n1 | the curse of cornelius sigan | 1 | 1\n2 | the once and future queen | 2 | 2\n3 | the nightmare begins | 3 | 3\n4 | lancelot and guinevere | 4 | 4\n5 | beauty and the beast (part 1) | 5 | 5\n6 | beauty and the beast (part 2) | 6 | 6\n7 | the witchfinder | 7 | 7\n8 | the sins of the father | 8 | 8\n9 | the lady of the lake | 9 | 9\n10 | sweet dreams | 10 | 10\n11 | the witch 's quickening | 11 | 11\n12 | the fires of idirsholas | 12 | 12",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00294,
+        "plan_time_sec": 4.07046820000005,
+        "implementation_cost_usd": 0.002565,
+        "implementation_time_sec": 2.9221365999999307
+      }
+    },
+    "test_4197": {
+      "id": "test_4197",
+      "question": "david moore directed five episodes of series 2 of merlin",
+      "table": "row_id | no_for_series | directed_by\n---|---|---\n1 | 1 | david moore\n2 | 2 | jeremy webb\n3 | 3 | jeremy webb\n4 | 4 | david moore\n5 | 5 | david moore\n6 | 6 | metin huseyin\n7 | 7 | jeremy webb\n8 | 8 | metin huseyin\n9 | 9 | metin huseyin\n10 | 10 | alice troughton\n11 | 11 | alice troughton\n12 | 12 | jeremy webb",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00277875,
+        "plan_time_sec": 4.2983039000000645,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.002681500000107917
+      }
+    },
+    "test_4198": {
+      "id": "test_4198",
+      "question": "the lady of the lake episode had the least uk viewers",
+      "table": "row_id | title | uk_viewers_million\n---|---|---\n1 | the curse of cornelius sigan | 5.77\n2 | the once and future queen | 5.94\n3 | the nightmare begins | 6.09\n4 | lancelot and guinevere | 5.69\n5 | beauty and the beast (part 1) | 5.53\n6 | beauty and the beast (part 2) | 6.14\n7 | the witchfinder | 5.62\n8 | the sins of the father | 6.16\n9 | the lady of the lake | 6.3\n10 | sweet dreams | 6.02\n11 | the witch 's quickening | 6.01\n12 | the fires of idirsholas | 6.01",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0030555,
+        "plan_time_sec": 2.6112527000000227,
+        "implementation_cost_usd": 0.0017963999999999999,
+        "implementation_time_sec": 8.036817700000029
+      }
+    },
+    "test_4221": {
+      "id": "test_4221",
+      "question": "three of the people tied for ninth place are from the united states",
+      "table": "row_id | place | country\n---|---|---\n1 | 1 | united states\n2 | t2 | united states\n3 | t2 | united states\n4 | t2 | wales\n5 | 5 | united states\n6 | t6 | japan\n7 | t6 | united states\n8 | 8 | united states\n9 | t9 | united states\n10 | t9 | united states\n11 | t9 | united states\n12 | t9 | spain",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00272325,
+        "plan_time_sec": 2.3492065000000366,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0026292000000012195
+      }
+    },
+    "test_4260": {
+      "id": "test_4260",
+      "question": "three of the games at the us airways center had the same attendance",
+      "table": "row_id | game | location_attendance\n---|---|---\n1 | 75 | us airways center 18422\n2 | 76 | us airways center 18422\n3 | 77 | american airlines center 20301\n4 | 78 | new orleans arena 17781\n5 | 79 | fedexforum 15908\n6 | 80 | target center 18478\n7 | 81 | us airways center 18422\n8 | 82 | [n.a.]",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0027660000000000002,
+        "plan_time_sec": 2.5466467000001103,
+        "implementation_cost_usd": 0.0015852,
+        "implementation_time_sec": 7.778435400000035
+      }
+    },
+    "test_4267": {
+      "id": "test_4267",
+      "question": "the game at the fedexforum took place after the game at the target center",
+      "table": "row_id | game | date | location_attendance\n---|---|---|---\n1 | 75 | 2024-04-01 | us airways center 18422\n2 | 76 | 2024-04-03 | us airways center 18422\n3 | 77 | 2024-04-05 | american airlines center 20301\n4 | 78 | 2024-04-08 | new orleans arena 17781\n5 | 79 | 2024-04-10 | fedexforum 15908\n6 | 80 | 2024-04-11 | target center 18478\n7 | 81 | 2024-04-13 | us airways center 18422\n8 | 82 | 2024-04-15 | us airways center",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002835,
+        "plan_time_sec": 5.070952399999896,
+        "implementation_cost_usd": 0.0015888,
+        "implementation_time_sec": 7.274388299999828
+      }
+    },
+    "test_4270": {
+      "id": "test_4270",
+      "question": "emi watanabe was ranked one place higher than dagmar lurz in the 1979 world figure skating championships",
+      "table": "row_id | rank | name | places\n---|---|---|---\n1 | 1 | linda fratianne | 11\n2 | 2 | anett potzsch | 18\n3 | 3 | emi watanabe | 31\n4 | 4 | dagmar lurz | 33\n5 | 5 | denise biellmann | 49\n6 | 6 | lisa - marie allen | 54\n7 | 7 | claudia kristofics - binder | 63\n8 | 8 | susanna driano | 70\n9 | 9 | carola weienberg | 88\n10 | 10 | kristiina wegelius | 98\n11 | 11 | carrie rugh | 97\n12 | 12 | sanda dubravcic | 115\n13 | 13 | natalia strelkova | 134\n14 | 14 | deborah cottrill | 136\n15 | 15 | karin riediger | 142\n16 | 16 | renata baierova | 144\n17 | 17 | petra ernert | 149\n18 | 18 | kira ivanova | 147\n19 | 19 | janet morrissey | 162\n20 | 20 | reiko kobayashi | 170\n21 | 21 | jeanne chapman | 166\n22 | 22 | anita siegfried | 207\n......",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0029595000000000003,
+        "plan_time_sec": 4.525212499999952,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0036857999998574087
+      }
+    },
+    "test_4278": {
+      "id": "test_4278",
+      "question": "natalia strelkova came in last place with 112.28 points",
+      "table": "row_id | rank | name | points | nation\n---|---|---|---|---\n1 | 1 | linda fratianne | 186.92 | united states\n2 | 2 | anett potzsch | 184.36 | east germany\n3 | 3 | emi watanabe | 180.52 | japan\n4 | 4 | dagmar lurz | 179.96 | west germany\n5 | 5 | denise biellmann | 177.28 | switzerland\n6 | 6 | lisa - marie allen | 176.68 | united states\n7 | 7 | claudia kristofics - binder | 175.44 | austria\n8 | 8 | susanna driano | 173.46 | italy\n9 | 9 | carola weienberg | 170.54 | east germany\n10 | 10 | kristiina wegelius | 169.26 | finland\n11 | 11 | carrie rugh | 169.34 | united states\n12 | 12 | sanda dubravcic | 166.96 | yugoslavia\n13 | 13 | natalia strelkova | 164.94 | soviet union\n14 | 14 | deborah cottrill | 164.8 | united kingdom\n15 | 15 | karin riediger | 164.5 | west germany\n16 | 16 | renata baierova | 164.0 | czechoslovakia\n17 | 17 | petra ernert | 163.24 | west germany\n18 | 18 | kira ivanova | 164.02 | soviet union\n19 | 19 | janet morrissey | 162.04 | canada\n20 | 20 | reiko kobayashi | 161.3 | japan\n21 | 21 | jeanne chapman | 161.8 | norway\n22 | 22 | anita siegfried | 150.34 | switzerland\n......",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00273975,
+        "plan_time_sec": 2.632971100000077,
+        "implementation_cost_usd": 0.0044568,
+        "implementation_time_sec": 19.70434309999996
+      }
+    },
+    "test_4293": {
+      "id": "test_4293",
+      "question": "the highest point gap was on january 5 , with a spread of 6 points",
+      "table": "row_id | date | score | point_gap\n---|---|---|---\n1 | january 2 | 4 - 1 | 3\n2 | january 3 | 1 - 3 | 2\n3 | january 5 | 0 - 6 | 6\n4 | january 7 | 3 - 0 | 3\n5 | january 10 | 1 - 2 | 1\n6 | january 14 | 2 - 4 | 2\n7 | january 16 | 3 - 3 | 0\n8 | january 19 | 1 - 2 | 1\n9 | january 21 | 2 - 2 | 0\n10 | january 22 | 5 - 4 | 1\n11 | january 24 | 2 - 5 | 3\n12 | january 26 | 2 - 2 | 0\n13 | january 29 | 2 - 5 | 3\n14 | january 31 | 4 - 4 | 0",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0031365,
+        "plan_time_sec": 4.544243400000141,
+        "implementation_cost_usd": 0.004964,
+        "implementation_time_sec": 11.326166999999941
+      }
+    },
+    "test_4302": {
+      "id": "test_4302",
+      "question": "sali berisha was the first person since aleksandër meksi , to be elected as a member of the democratic party of albania political party",
+      "table": "row_id | name | political_party | term_start\n---|---|---|---\n1 | prime ministers 1991 onwards | prime ministers 1991 onwards | prime ministers 1991 onwards\n2 | fatos nano (1st time) | party of labour of albania | 22 february 1991\n3 | ylli bufi | socialist party of albania | 5 june 1991\n4 | vilson ahmeti | non - party | 10 december 1991\n5 | aleksander meksi | democratic party of albania | 13 april 1992\n6 | bashkim fino | socialist party of albania | 11 march 1997\n7 | fatos nano (2nd time) | socialist party of albania | 24 july 1997\n8 | pandeli majko (1st time) | socialist party of albania | 2 october 1998\n9 | ilir meta | socialist party of albania | 29 october 1999\n10 | pandeli majko (2nd time) | socialist party of albania | 22 february 2002\n11 | fatos nano (3rd time) | socialist party of albania | 31 july 2002\n12 | sali berisha | democratic party of albania | 11 september 2005\n13 | edi rama | socialist party of albania | 15 september 2013",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.003066,
+        "plan_time_sec": 3.1499648999999863,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.003888299999971423
+      }
+    },
+    "test_4305": {
+      "id": "test_4305",
+      "question": "ilir meta , bashkim fino , ylli bufi and pandeli majko (1st time) were all members of the democratic party of albania",
+      "table": "row_id | name | political_party | term_start\n---|---|---|---\n1 | prime ministers 1991 onwards | [n.a.] | prime ministers 1991 onwards\n2 | fatos nano (1st time) | Party of Labour of Albania | 22 february 1991\n3 | ylli bufi | Socialist Party of Albania | 5 june 1991\n4 | vilson ahmeti | [n.a.] | 10 december 1991\n5 | aleksander meksi | Democratic Party of Albania | 13 april 1992\n6 | bashkim fino | Socialist Party of Albania | 11 march 1997\n7 | fatos nano (2nd time) | Socialist Party of Albania | 24 july 1997\n8 | pandeli majko (1st time) | Socialist Party of Albania | 2 october 1998\n9 | ilir meta | Socialist Party of Albania | 29 october 1999\n10 | pandeli majko (2nd time) | Socialist Party of Albania | 22 february 2002\n11 | fatos nano (3rd time) | Socialist Party of Albania | 31 july 2002\n12 | sali berisha | Democratic Party of Albania | 11 september 2005\n13 | edi rama | Socialist Party of Albania | 15 september 2013",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0030974999999999996,
+        "plan_time_sec": 3.6820798999999624,
+        "implementation_cost_usd": 0.0019992,
+        "implementation_time_sec": 8.708361100000047
+      }
+    },
+    "test_4307": {
+      "id": "test_4307",
+      "question": "ilir meta was the first person since aleksandër meksi , to be elected as a member of the democratic party of albania political party",
+      "table": "row_id | name | term_start | political_party\n---|---|---|---\n1 | prime ministers 1991 onwards | [n.a.] | prime ministers 1991 onwards\n2 | fatos nano (1st time) | 1991-02-22 | party of labour of albania\n3 | ylli bufi | 1991-06-05 | socialist party of albania\n4 | vilson ahmeti | 1991-12-10 | non - party\n5 | aleksander meksi | 1992-04-13 | democratic party of albania\n6 | bashkim fino | 1997-03-11 | socialist party of albania\n7 | fatos nano (2nd time) | 1997-07-24 | socialist party of albania\n8 | pandeli majko (1st time) | 1998-10-02 | socialist party of albania\n9 | ilir meta | 1999-10-29 | socialist party of albania\n10 | pandeli majko (2nd time) | 2002-02-22 | socialist party of albania\n11 | fatos nano (3rd time) | 2002-07-31 | socialist party of albania\n12 | sali berisha | 2005-09-11 | democratic party of albania\n13 | edi rama | 2013-09-15 | socialist party of albania",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.003159,
+        "plan_time_sec": 4.566504299999906,
+        "implementation_cost_usd": 0.002406,
+        "implementation_time_sec": 10.565203299999894
+      }
+    },
+    "test_4321": {
+      "id": "test_4321",
+      "question": "the pga championship had three more cuts made than the us open",
+      "table": "row_id | tournament | cuts_made\n---|---|---\n1 | masters tournament | 1\n2 | us open | 1\n3 | the open championship | 4\n4 | pga championship | 4\n5 | totals | 10",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0030869999999999995,
+        "plan_time_sec": 2.7645654000000377,
+        "implementation_cost_usd": 0.0029100000000000003,
+        "implementation_time_sec": 1.979964900000141
+      }
+    },
+    "test_4326": {
+      "id": "test_4326",
+      "question": "the pga championship , brian watts had three fewer cuts made than in the us open",
+      "table": "row_id | tournament | cuts_made\n---|---|---\n1 | masters tournament | 1\n2 | us open | 1\n3 | the open championship | 4\n4 | pga championship | 4\n5 | totals | 10",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.003153,
+        "plan_time_sec": 5.279142900000124,
+        "implementation_cost_usd": 0.002922,
+        "implementation_time_sec": 2.0056260000001203
+      }
+    },
+    "test_4334": {
+      "id": "test_4334",
+      "question": "only one of the viral diseases has a spherical virion shape",
+      "table": "row_id | family | virion_shape\n---|---|---\n1 | adenoviridae | icosahedral\n2 | herpesviridae | complex\n3 | papillomaviridae | icosahedral\n4 | polyomaviridae | icosahedral\n5 | poxviridae | complex\n6 | hepadnaviridae | icosahedral\n7 | parvoviridae | icosahedral\n8 | astroviridae | icosahedral\n9 | caliciviridae | icosahedral\n10 | picornaviridae | icosahedral\n11 | coronaviridae | helical\n12 | flaviviridae | icosahedral\n13 | togaviridae | icosahedral\n14 | hepeviridae | icosahedral\n15 | retroviridae | icosahedral\n16 | orthomyxoviridae | helical\n17 | arenaviridae | helical\n18 | bunyaviridae | helical\n19 | filoviridae | helical\n20 | paramyxoviridae | helical\n21 | rhabdoviridae | helical , bullet shaped\n22 | unassigned | spherical\n......",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0025320000000000004,
+        "plan_time_sec": 4.02750049999986,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.002715899999884641
+      }
+    },
+    "test_4357": {
+      "id": "test_4357",
+      "question": "on average , galina voskoboeva loses with only four points against oleksandra kravets and alice canepa",
+      "table": "row_id | opponent | score | points_lost\n---|---|---|---\n1 | matea mezak | 6 - 4 , 4 - 6 , 4 - 6 | 16\n2 | oleksandra kravets | 6 - 4 , 6 - 2 | 6\n3 | roberta vinci | 3 - 6 , 4 - 6 | 12\n4 | lilia osterloh | 6 - 7 , 4 - 6 | 13\n5 | alice canepa | 6 - 1 , 6 - 2 | 3",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00318,
+        "plan_time_sec": 3.6166335000000345,
+        "implementation_cost_usd": 0.0016675000000000001,
+        "implementation_time_sec": 1.6032118000000537
+      }
+    },
+    "test_4359": {
+      "id": "test_4359",
+      "question": "alfredo binda won six races of the 1933 giro d'italia , but he was the race leader for 13 races",
+      "table": "row_id | race_leader | date\n---|---|---\n1 | learco guerra ( ita ) | 6 may\n2 | alfredo binda ( ita ) | 7 may\n3 | alfredo binda ( ita ) | 8 may\n4 | rest day | 9 may\n5 | alfredo binda ( ita ) | 10 may\n6 | jef demuysere ( bel ) | 11 may\n7 | jef demuysere ( bel ) | 12 may\n8 | rest day | 13 may\n9 | jef demuysere ( bel ) | 14 may\n10 | alfredo binda ( ita ) | 15 may\n11 | rest day | 16 may\n12 | alfredo binda ( ita ) | 17 may\n13 | alfredo binda ( ita ) | 18 may\n14 | rest day | 19 may\n15 | alfredo binda ( ita ) | 20 may\n16 | alfredo binda ( ita ) | 21 may\n17 | alfredo binda ( ita ) | 22 may\n18 | rest day | 23 may\n19 | alfredo binda ( ita ) | 24 may\n20 | alfredo binda ( ita ) | 25 may\n21 | alfredo binda ( ita ) | 26 may\n22 | rest day | 27 may\n......",
+      "label": "1",
+      "answer": "'NoneType' object is not iterable",
+      "cost_time": {
+        "plan_cost_usd": 0.00278625,
+        "plan_time_sec": 4.8760187000000315,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.003703399999949397
+      }
+    },
+    "test_4378": {
+      "id": "test_4378",
+      "question": "italy received two more gold medals than canada did but tied with the united states and west germany",
+      "table": "row_id | nation | gold\n---|---|---\n1 | soviet union (urs) | 11\n2 | east germany (gdr) | 9\n3 | switzerland (sui) | 5\n4 | finland (fin) | 4\n5 | sweden (swe) | 4\n6 | austria (aut) | 3\n7 | netherlands (ned) | 3\n8 | west germany (frg) | 2\n9 | united states (usa) | 2\n10 | italy (ita) | 2\n11 | canada (can) | 0",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002868,
+        "plan_time_sec": 4.88529010000002,
+        "implementation_cost_usd": 0.011637000000000002,
+        "implementation_time_sec": 11.422065499999917
+      }
+    },
+    "test_4379": {
+      "id": "test_4379",
+      "question": "sweden placed higher than austria in the total medal count for the 1988 olympics",
+      "table": "row_id | nation | total | rank\n---|---|---|---\n1 | soviet union (urs) | 29 | 1\n2 | east germany (gdr) | 25 | 2\n3 | switzerland (sui) | 15 | 3\n4 | finland (fin) | 7 | 4\n5 | sweden (swe) | 6 | 5\n6 | austria (aut) | 10 | 6\n7 | netherlands (ned) | 7 | 7\n8 | west germany (frg) | 8 | 8\n9 | united states (usa) | 6 | 9\n10 | italy (ita) | 5 | 10\n11 | canada (can) | 5 | 13",
+      "label": "0",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0029265,
+        "plan_time_sec": 2.8809653999999227,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.003537800000003699
+      }
+    },
+    "test_4396": {
+      "id": "test_4396",
+      "question": "ngc 2082 has a deeper declination (or dec) of °59′28″ , than any other galaxy in the dorado group",
+      "table": "row_id | dec_j_2000 | name\n---|---|---\n1 | degree1804 | ngc 2082\n2 | degree4536 | ngc 1947\n3 | degree0824 | ngc 1796\n4 | degree4801 | ngc 1688\n5 | degree1450 | ngc 1672\n6 | degree1225 | ic 2056\n7 | degree4701 | ngc 1559\n8 | degree4417 | ngc 1543\n9 | degree5829 | ngc 1574\n10 | degree0706 | ngc 1533\n11 | degree0339 | ngc 1546\n12 | degree4649 | ngc 1553\n13 | degree3532 | ngc 1549\n14 | degree5616 | ngc 1566\n15 | degree3608 | ngc 1617\n16 | degree0600 | ngc 1515\n17 | degree2140 | ngc 1705\n18 | degree0140 | ngc 1596",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00325275,
+        "plan_time_sec": 5.539451199999803,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.00336010000000897
+      }
+    },
+    "test_4402": {
+      "id": "test_4402",
+      "question": "wrestling is the sport with the latest date in 2007",
+      "table": "row_id | date | sport\n---|---|---\n1 | 2007-09-04 | m golf\n2 | 2007-09-08 | volleyball\n3 | 2007-09-09 | w soccer\n4 | 2007-09-15 | football\n5 | 2007-11-10 | m cross country\n6 | 2007-11-10 | w cross country\n7 | 2007-12-05 | w basketball\n8 | 2007-12-07 | w swimming\n9 | 2007-12-08 | m basketball\n10 | 2007-12-09 | wrestling\n11 | 2008-02-22 | w gymnastics\n12 | 2008-03-07 | w gymnastics\n13 | 2008-04-01 | softball",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00230475,
+        "plan_time_sec": 3.4517875999999887,
+        "implementation_cost_usd": 0.0024504,
+        "implementation_time_sec": 11.177543900000046
+      }
+    },
+    "test_4410": {
+      "id": "test_4410",
+      "question": "jerry mitchell is one of two winners of a tony award",
+      "table": "row_id | award | nominee | result\n---|---|---|---\n1 | tony award | best revival of a musical | won\n2 | tony award | gary beach | nominated\n3 | tony award | jerry mitchell | won\n4 | tony award | william ivey long | nominated\n5 | drama desk award | outstanding revival of a musical | won\n6 | drama desk award | jerry mitchell | won\n7 | drama desk award | william ivey long | nominated",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026775,
+        "plan_time_sec": 2.502121399999851,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.003434500000139451
+      }
+    },
+    "test_4423": {
+      "id": "test_4423",
+      "question": "ileyton hewitt has won the masters series two times , in 2004 and 2005",
+      "table": "row_id | year | championship | outcome\n---|---|---|---\n1 | 2000 | stuttgart | runner - up\n2 | 2002 | indian wells | winner\n3 | 2002 | cincinnati | runner - up\n4 | 2002 | paris | runner - up\n5 | 2003 | indian wells (2) | winner\n6 | 2004 | cincinnati (2) | runner - up\n7 | 2005 | indian wells | runner - up",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0030375,
+        "plan_time_sec": 4.353377899999941,
+        "implementation_cost_usd": 0.0034530000000000003,
+        "implementation_time_sec": 3.479809400000022
+      }
+    },
+    "test_4434": {
+      "id": "test_4434",
+      "question": "the world cup had three games throughout july 1998 , all of which were in japan",
+      "table": "row_id | date | venue | comp\n---|---|---|---\n1 | 1998-02-08 | [n.a.] | f\n2 | 1998-03-14 | [n.a.] | f\n3 | 1998-03-18 | [n.a.] | f\n4 | 1998-03-28 | [n.a.] | f\n5 | 1998-04-22 | [n.a.] | f\n6 | 1998-05-17 | Tokyo, Japan | kirin cup\n7 | 1998-05-21 | Kobe, Japan | kirin cup\n8 | 1998-06-01 | [n.a.] | f\n9 | 1998-06-03 | [n.a.] | f\n10 | 1998-06-06 | [n.a.] | f\n11 | 1998-06-12 | [n.a.] | world cup\n12 | 1998-06-19 | [n.a.] | world cup\n13 | 1998-06-24 | [n.a.] | world cup\n14 | 1998-06-28 | [n.a.] | world cup",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0028005,
+        "plan_time_sec": 2.7732903999999508,
+        "implementation_cost_usd": 0.0071604,
+        "implementation_time_sec": 27.979790000000094
+      }
+    },
+    "test_4444": {
+      "id": "test_4444",
+      "question": "the us last won the solheim cup in 2009 , which was one of seven titles since 1990",
+      "table": "row_id | year | winning_team | score | score_margin\n---|---|---|---|---\n1 | 2013 | europe | 18 - 10 | 8\n2 | 2011 | europe | 15 - 13 | 2\n3 | 2009 | united states | 16 - 12 | 4\n4 | 2007 | united states | 16 - 12 | 4\n5 | 2005 | united states | 15 - 12 | 3\n6 | 2003 | europe | 17 - 10 | 7\n7 | 2002 | united states | 15 - 12 | 3\n8 | 2000 | europe | 14 - 11 | 3\n9 | 1998 | united states | 16 - 12 | 4\n10 | 1996 | united states | 17 - 11 | 6\n11 | 1994 | united states | 13 - 7 | 6\n12 | 1992 | europe | 11 - 6 | 5\n13 | 1990 | united states | 11 - 4 | 7",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0029212500000000002,
+        "plan_time_sec": 2.859057299999904,
+        "implementation_cost_usd": 0.0028175,
+        "implementation_time_sec": 2.4482481000000007
+      }
+    },
+    "test_4458": {
+      "id": "test_4458",
+      "question": "there are two games that took place in the month of december",
+      "table": "row_id | date | week | month\n---|---|---|---\n1 | 1976-09-13 | 1 | September\n2 | 1976-09-19 | 2 | September\n3 | 1976-09-26 | 3 | September\n4 | 1976-10-03 | 4 | October\n5 | 1976-10-10 | 5 | October\n6 | 1976-10-17 | 6 | October\n7 | 1976-10-24 | 7 | October\n8 | 1976-10-31 | 8 | October\n9 | 1976-11-07 | 9 | November\n10 | 1976-11-15 | 10 | November\n11 | 1976-11-21 | 11 | November\n12 | 1976-11-25 | 12 | November\n13 | 1976-12-05 | 13 | December\n14 | 1976-12-12 | 14 | December",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0028244999999999998,
+        "plan_time_sec": 2.52974469999981,
+        "implementation_cost_usd": 0.0056159,
+        "implementation_time_sec": 15.315804099999923
+      }
+    },
+    "test_4465": {
+      "id": "test_4465",
+      "question": "the smallest attendance was not at the game against the new england patriots but against baltimore colts",
+      "table": "row_id | opponent | attendance\n---|---|---\n1 | miami dolphins | 77683\n2 | houston oilers | 61384\n3 | tampa bay buccaneers | 44505\n4 | kansas city chiefs | 51909\n5 | new york jets | 59110\n6 | baltimore colts | 71009\n7 | new england patriots | 45144\n8 | new york jets | 41285\n9 | new england patriots | 61157\n10 | dallas cowboys | 51799\n11 | san diego chargers | 36539\n12 | detroit lions | 66875\n13 | miami dolphins | 43475\n14 | baltimore colts | 50451",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0027854999999999998,
+        "plan_time_sec": 2.657176900000195,
+        "implementation_cost_usd": 0.0021084,
+        "implementation_time_sec": 9.448471599999948
+      }
+    },
+    "test_4470": {
+      "id": "test_4470",
+      "question": "the yugoslavian national team lost the balkan cup against romania with a aggregate score of 3:4",
+      "table": "row_id | opponent | results | type_of_game | romania_score | yugoslavia_score\n---|---|---|---|---|---\n1 | uruguay | 2:1 | friendly | 1 | [n.a.]\n2 | romania | 2:0 | balkan cup | 0 | [n.a.]\n3 | poland | 2:1 | friendly | 1 | [n.a.]\n4 | romania | 1:4 | balkan cup | 4 | [n.a.]\n5 | luxembourg | 5:0 | 1982 wcq | 0 | [n.a.]\n6 | denmark | 2:1 | 1982 wcq | 1 | [n.a.]\n7 | italy | 0:2 | 1982 wcq | 2 | [n.a.]",
+      "label": "1",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00320775,
+        "plan_time_sec": 3.258002000000033,
+        "implementation_cost_usd": 0.004105,
+        "implementation_time_sec": 3.4628465000000688
+      }
+    },
+    "test_4472": {
+      "id": "test_4472",
+      "question": "the yugoslavian national team scored 7 goals and allowed 3 against in the three 1982 world cup qualifying matches",
+      "table": "goals_scored_allowed | type_of_game | results | row_id\n---|---|---|---\n2:1 | friendly | 2:1 | 1\n2:0 | balkan cup | 2:0 | 2\n2:1 | friendly | 2:1 | 3\n1:4 | balkan cup | 1:4 | 4\n5:0 | 1982 wcq | 5:0 | 5\n2:1 | 1982 wcq | 2:1 | 6\n0:2 | 1982 wcq | 0:2 | 7",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0032812500000000003,
+        "plan_time_sec": 3.2483735999999226,
+        "implementation_cost_usd": 0.0011328,
+        "implementation_time_sec": 4.956393799999887
+      }
+    },
+    "test_4483": {
+      "id": "test_4483",
+      "question": "march is featured more often as a month in the date than any other month , followed by the 4 games in april",
+      "table": "row_id | date | month\n---|---|---\n1 | 9 august 2008 | august\n2 | 16 august 2008 | august\n3 | 23 august 2008 | august\n4 | 30 august 2008 | august\n5 | 6 september 2008 | september\n6 | 13 september 2008 | september\n7 | 20 september 2008 | september\n8 | 27 september 2008 | september\n9 | 4 october 2008 | october\n10 | 11 october 2008 | october\n11 | 18 october 2008 | october\n12 | 21 october 2008 | october\n13 | 24 october 2008 | october\n14 | 28 october 2008 | october\n15 | 1 november 2008 | november\n16 | 15 november 2008 | november\n17 | 22 november 2008 | november\n18 | 25 november 2008 | november\n19 | 6 december 2008 | december\n20 | 13 december 2008 | december\n21 | 20 december 2008 | december\n22 | 26 december 2008 | december\n......",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0032115,
+        "plan_time_sec": 3.293481500000098,
+        "implementation_cost_usd": 0.005173199999999999,
+        "implementation_time_sec": 22.567480199999864
+      }
+    },
+    "test_4484": {
+      "id": "test_4484",
+      "question": "five of the games listed ended with 0 - 0 result and 3 with a result of 5 - 0",
+      "table": "row_id | game | result | result_count\n---|---|---|---\n1 | 1 | 2 - 1 | [n.a.]\n2 | 2 | 2 - 0 | [n.a.]\n3 | 3 | 2 - 0 | [n.a.]\n4 | 4 | 2 - 3 | [n.a.]\n5 | 5 | 2 - 0 | [n.a.]\n6 | 6 | 4 - 1 | [n.a.]\n7 | 7 | 1 - 3 | [n.a.]\n8 | 8 | 0 - 2 | [n.a.]\n9 | 9 | 1 - 1 | [n.a.]\n10 | 10 | 3 - 2 | [n.a.]\n11 | 11 | 2 - 2 | [n.a.]\n12 | 12 | 1 - 2 | [n.a.]\n13 | 13 | 3 - 1 | [n.a.]\n14 | 14 | 1 - 0 | [n.a.]\n15 | 15 | 3 - 3 | [n.a.]\n16 | 16 | 0 - 1 | [n.a.]\n17 | 17 | 2 - 0 | [n.a.]\n18 | 18 | 3 - 2 | [n.a.]\n19 | 19 | 1 - 1 | [n.a.]\n20 | 20 | 1 - 2 | [n.a.]\n21 | 21 | 0 - 0 | 5\n22 | 22 | 0 - 0 | 5\n......",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0025552500000000002,
+        "plan_time_sec": 2.6521450000000186,
+        "implementation_cost_usd": 0.005131200000000001,
+        "implementation_time_sec": 23.237119099999973
+      }
+    },
+    "test_4520": {
+      "id": "test_4520",
+      "question": "the match between south melbourne and richmond drew a bigger crowd than the game between hawthorn and north melbourne",
+      "table": "row_id | home_team | away_team | crowd | date\n---|---|---|---|---\n1 | melbourne | st kilda | 48952 | 23 june 1962\n2 | essendon | geelong | 35000 | 23 june 1962\n3 | collingwood | fitzroy | 26488 | 23 june 1962\n4 | carlton | footscray | 32400 | 23 june 1962\n5 | south melbourne | richmond | 17000 | 23 june 1962\n6 | north melbourne | hawthorn | 8470 | 23 june 1962",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0032715,
+        "plan_time_sec": 6.244732600000134,
+        "implementation_cost_usd": 0.003204,
+        "implementation_time_sec": 2.196604200000138
+      }
+    },
+    "test_4526": {
+      "id": "test_4526",
+      "question": "collingwood scored more points than hawthorn in the 1962 vfl match",
+      "table": "row_id | home_team | home_team_score | away_team | away_team_score | away_points | home_points\n---|---|---|---|---|---|---\n1 | melbourne | 11.18 (84) | st kilda | 11.6 (72) | 72 | 84\n2 | essendon | 15.17 (107) | geelong | 10.7 (67) | 67 | 107\n3 | collingwood | 10.14 (74) | fitzroy | 9.11 (65) | 65 | 74\n4 | carlton | 12.9 (81) | footscray | 9.10 (64) | 64 | 81\n5 | south melbourne | 10.13 (73) | richmond | 11.13 (79) | 79 | 73\n6 | north melbourne | 10.8 (68) | hawthorn | 10.7 (67) | 67 | 68",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00396,
+        "plan_time_sec": 5.36015610000004,
+        "implementation_cost_usd": 0.0020244,
+        "implementation_time_sec": 8.766543499999898
+      }
+    },
+    "test_4531": {
+      "id": "test_4531",
+      "question": "when the engine was ferrari v12s and the driver was peter whitehead the tyres were p and when the engine was ferrari v12s and the driver was luigi villoresi the tyres were p",
+      "table": "row_id | engine | driver | tyre\n---|---|---|---\n1 | Maserati L4S | nello pagani | p\n2 | Talbot L6 | johnny claes | d\n3 | Talbot L6 | yves giraud - cabantous | d\n4 | Talbot L6 | eugene martin | d\n5 | Talbot L6 | louis rosier | d\n6 | Alfa Romeo L8S | luigi fagioli | p\n7 | Alfa Romeo L8S | juan manuel fangio | p\n8 | Alfa Romeo L8S | nino farina | p\n9 | Ferrari V12S | alberto ascari | p\n10 | Ferrari V12S | raymond sommer | p\n11 | Ferrari V12S | luigi villoresi | p\n12 | Ferrari V12S | peter whitehead | p\n13 | Maserati L4S | louis chiron | p\n14 | Maserati L4S | franco rol | p\n15 | Maserati L4S | prince bira | p\n16 | Maserati L4S | toulo de graffenried | p\n17 | Maserati L4S | felice bonetto | p\n18 | Maserati L4S | reg parnell | d\n19 | Fiat L4S | rudi fischer | p\n20 | Maserati L4S | toni branca | p\n21 | Talbot L6 | philippe etancelin | d\n22 | Talbot L6 | harry schell | d",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0031845,
+        "plan_time_sec": 7.183359800000062,
+        "implementation_cost_usd": 0.0032892,
+        "implementation_time_sec": 14.88175080000019
+      }
+    },
+    "test_4538": {
+      "id": "test_4538",
+      "question": "erick walder and bob beamon had the same wind",
+      "table": "row_id | athlete | wind\n---|---|---\n1 | mike powell | 0.3\n2 | bob beamon | 2.0\n3 | carl lewis | 0.2\n4 | robert emmiyan | 1.9\n5 | larry myricks | 1.4\n6 | erick walder | 2.0\n7 | dwight phillips | 1.2\n8 | irving saladino | 1.2\n9 | ivan pedroso | 1.9\n10 | louis tsatoumas | 1.6",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00282525,
+        "plan_time_sec": 3.3655315999999402,
+        "implementation_cost_usd": 0.0014448,
+        "implementation_time_sec": 6.39379289999988
+      }
+    },
+    "test_4550": {
+      "id": "test_4550",
+      "question": "jim laker played in fewer matches than any of the australian players",
+      "table": "row_id | player | team | matches\n---|---|---|---\n1 | ray lindwall | australia | 5\n2 | bill johnston | australia | 5\n3 | alec bedser | england | 5\n4 | keith miller | australia | 5\n5 | ernie toshack | australia | 4\n6 | norman yardley | england | 5\n7 | jim laker | england | 3",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00280425,
+        "plan_time_sec": 3.2560116000001926,
+        "implementation_cost_usd": 0.0010295999999999999,
+        "implementation_time_sec": 4.5054079999999885
+      }
+    },
+    "test_4561": {
+      "id": "test_4561",
+      "question": "dave sutton has the list league goals in df positions",
+      "table": "row_id | name | position | league_goals\n---|---|---|---\n1 | jim branagan | df | 0\n2 | malcolm brown | df | 2\n3 | david cowling | mf | 10\n4 | peter fletcher | fw | 17\n5 | keith hanvey | df | 2\n6 | peter hart | mf | 4\n7 | ian holmes | mf | 3\n8 | steve kindon | fw | 14\n9 | mick laverick | mf | 4\n10 | bernard purdie | df | 0\n11 | andy rankin | gk | 0\n12 | ian robins | fw | 25\n13 | fred robinson | df | 1\n14 | tommy smith | fw | 0\n15 | brian stanton | mf | 9\n16 | alan starling | gk | 0\n17 | dave sutton | df | 6\n18 | chris topping | df | 0",
+      "label": "0",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0023924999999999997,
+        "plan_time_sec": 3.158938699999908,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0036436000000321656
+      }
+    },
+    "test_4575": {
+      "id": "test_4575",
+      "question": "the toronto blue jays lost one consecutive games between the 25th and the 28th may 1991",
+      "table": "row_id | date | loss\n---|---|---\n1 | 1991-05-01 | key (4 - 1)\n2 | 1991-05-02 | appier (1 - 4)\n3 | 1991-05-03 | davis (2 - 2)\n4 | 1991-05-04 | boucher (0 - 2)\n5 | 1991-05-05 | gordon (1 - 2)\n6 | 1991-05-07 | key (4 - 2)\n7 | 1991-05-08 | ryan (3 - 3)\n8 | 1991-05-09 | parez (1 - 2)\n9 | 1991-05-10 | fraser (0 - 1)\n10 | 1991-05-11 | hough (0 - 2)\n11 | 1991-05-12 | hibbard (2 - 1)\n12 | 1991-05-13 | davis (2 - 4)\n13 | 1991-05-14 | gubicza (0 - 1)\n14 | 1991-05-15 | boucher (0 - 3)\n15 | 1991-05-17 | timlin (3 - 1)\n16 | 1991-05-18 | hibbard (2 - 2)\n17 | 1991-05-19 | timlin (3 - 2)\n18 | 1991-05-20 | welch (4 - 3)\n19 | 1991-05-21 | dressendorfer (3 - 3)\n20 | 1991-05-22 | stieb (4 - 3)\n21 | 1991-05-24 | finley (7 - 2)\n22 | 1991-05-25 | stottlemyre (5 - 1)\n......",
+      "label": "0",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00297225,
+        "plan_time_sec": 2.9452093999998397,
+        "implementation_cost_usd": 0.004538400000000001,
+        "implementation_time_sec": 20.72449850000021
+      }
+    },
+    "test_4584": {
+      "id": "test_4584",
+      "question": "the tournament that took place on april 26 , 2004 was on grass",
+      "table": "row_id | date | tournament | surface\n---|---|---|---\n1 | 2 june 2003 | surbiton , great britain | grass\n2 | 26 april 2004 | glasgow , great britain f1 | carpet\n3 | 5 july 2004 | nottingham , great britain | grass\n4 | 2 october 2006 | mons , belgium | hard\n5 | 16 april 2007 | cardiff , great britain | hard\n6 | 4 april 2011 | little rock , ar , usa f9 | hard\n7 | 24 september 2012 | irvine , ca , usa f26 | hard\n8 | 8 april 2013 | oklahoma city , usa f9 | hard",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00278925,
+        "plan_time_sec": 4.271431900000152,
+        "implementation_cost_usd": 0.0042265,
+        "implementation_time_sec": 12.850203800000145
+      }
+    },
+    "test_4587": {
+      "id": "test_4587",
+      "question": "henrik stenson is from sweden , aaron baddeley is from australia , and charlie wi is from south korea",
+      "table": "row_id | player | country\n---|---|---\n1 | ben curtis | united states\n2 | j b holmes | united states\n3 | henrik stenson | sweden\n4 | sergio garcia | spain\n5 | padraig harrington | ireland\n6 | charlie wi | south korea\n7 | andres romero | argentina\n8 | jeev milkha singh | india\n9 | aaron baddeley | australia\n10 | steve flesch | united states\n11 | david toms | united states\n12 | camilo villegas | colombia",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0027255,
+        "plan_time_sec": 2.4908003000000463,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.002588899999864225
+      }
+    },
+    "test_4609": {
+      "id": "test_4609",
+      "question": "amy sherman - palladino and daniel palladino directed two episodes together",
+      "table": "row_id | title | director\n---|---|---\n1 | ballrooms and biscotti | amy sherman - palladino\n2 | the lorelais' first day at yale | chris long\n3 | the hobbit , the sofa and digger stiles | matthew diamond\n4 | chicken or beef | chris long\n5 | the fundamental things apply | neema barnette\n6 | an affair to remember | matthew diamond\n7 | the festival of living art | chris long\n8 | die , jerk | tom moore\n9 | ted koppel 's big night out | jamie babbit\n10 | the nanny and the professor | peter lauer\n11 | in the clamor and the clangor | michael grossman\n12 | a family matter | kenny ortega\n13 | the incredible sinking lorelais | stephen clancy\n14 | scene in a mall | chris long\n15 | the reigning lorelai | marita grabiak\n16 | girls in bikinis , boys doin' the twist | jamie babbit\n17 | tick , tick , tick , boom! | daniel palladino\n18 | afterboom | michael zinberg\n19 | luke can see her face | matthew diamond\n20 | last week fights , this week tights | chris long",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002814,
+        "plan_time_sec": 6.232334099999662,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0033103000000664906
+      }
+    },
+    "test_4618": {
+      "id": "test_4618",
+      "question": "the city of license for w282ae is macon , georgia and the city of license for w290ag is griffin , georgia",
+      "table": "row_id | call_sign | city_of_license\n---|---|---\n1 | w230av | gadsden , alabama\n2 | w269ax | anniston , alabama\n3 | w273ae | albany , georgia\n4 | w282ae | macon , georgia\n5 | w290ag | griffin , georgia",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026925,
+        "plan_time_sec": 3.797964800000045,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0029638999999406224
+      }
+    },
+    "test_4643": {
+      "id": "test_4643",
+      "question": "the detroit pistons won by over ten points in four games during this period of their 2010 - 2011 season",
+      "table": "row_id | score | score_margin\n---|---|---\n1 | 90 | [n.a.]\n2 | 105 | [n.a.]\n3 | 113 | [n.a.]\n4 | 104 | [n.a.]\n5 | 94 | [n.a.]\n6 | 101 | [n.a.]\n7 | 107 | [n.a.]\n8 | 99 | [n.a.]\n9 | 96 | [n.a.]\n10 | 94 | [n.a.]\n11 | 91 | [n.a.]\n12 | 100 | [n.a.]",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00363,
+        "plan_time_sec": 8.526195299999927,
+        "implementation_cost_usd": 0.011967,
+        "implementation_time_sec": 19.74217630000021
+      }
+    },
+    "test_4644": {
+      "id": "test_4644",
+      "question": "the detroit pistons had their lowest game attendance during this period of the 2010 - 2011 season on march 20th against atlanta at the phillips arena",
+      "table": "row_id | location_attendance | date | game | team\n---|---|---|---|---\n1 | bradley center 11364 | march 1 | 62 | milwaukee\n2 | the palace of auburn hills 13122 | march 2 | 63 | minnesota\n3 | the palace of auburn hills 17506 | march 6 | 64 | washington\n4 | at&t center 18581 | march 9 | 65 | san antonio\n5 | oklahoma city arena 18203 | march 11 | 66 | oklahoma city\n6 | pepsi center 19155 | march 12 | 67 | denver\n7 | the palace of auburn hills 15166 | march 16 | 68 | toronto\n8 | the palace of auburn hills 22076 | march 18 | 69 | new york\n9 | philips arena 17580 | march 20 | 70 | atlanta\n10 | the palace of auburn hills 22076 | march 23 | 71 | miami\n11 | quicken loans arena 19907 | march 25 | 72 | cleveland\n12 | the palace of auburn hills 19216 | march 26 | 73 | indiana",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00326925,
+        "plan_time_sec": 3.5227452999997695,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0039038999998410873
+      }
+    },
+    "test_4651": {
+      "id": "test_4651",
+      "question": "more viewers in the us watched the second episode of dexter 's third season than the fourth episode",
+      "table": "row_id | no_in_season | us_viewers_millions\n---|---|---\n1 | 1 | n / a\n2 | 2 | 0.79\n3 | 3 | n / a\n4 | 4 | 0.86\n5 | 5 | n / a\n6 | 6 | n / a\n7 | 7 | n / a\n8 | 8 | n / a\n9 | 10 | n / a\n10 | 11 | n / a",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.003249,
+        "plan_time_sec": 2.713478099999975,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.002593300000171439
+      }
+    },
+    "test_4672": {
+      "id": "test_4672",
+      "question": "the only invitational event type was in the 2002 season in los angeles",
+      "table": "row_id | season | event_type | location | rank\n---|---|---|---|---\n1 | 1997 | nationals | tokyo | 4\n2 | 1998 | grand prix | kyoto | 4\n3 | 1998 | apac region championship | singapore | 3\n4 | 1999 | grand prix | taipei | 2\n5 | 2000 | grand prix | kyoto | 1\n6 | 2000 | grand prix | hiroshima | 6\n7 | 2000 | pro tour | tokyo | 2\n8 | 2001 | grand prix | hong kong | 3\n9 | 2001 | masters | san diego | 7\n10 | 2001 | grand prix | fukuoka | 6\n11 | 2001 | grand prix | nagoya | 4\n12 | 2002 | grand prix | utsunomiya | 3\n13 | 2002 | grand prix | hiroshima | 7\n14 | 2002 | grand prix | bangkok | 1\n15 | 2003 | nationals | osaka | 1\n16 | 2003 | grand prix | kuala lumpur | 4\n17 | 2005 | grand prix | seattle | 7\n18 | 2005 | invitational | los angeles | 2\n19 | 2005 | pro tour | london | 2\n20 | 2005 | pro tour | los angeles | 5\n21 | 2011 | pro tour | nagoya | 5",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00287625,
+        "plan_time_sec": 3.7504119999998693,
+        "implementation_cost_usd": 0.0021045,
+        "implementation_time_sec": 8.692987499999617
+      }
+    },
+    "test_4676": {
+      "id": "test_4676",
+      "question": "there were three episodes that aired in january , while only two aired in february",
+      "table": "row_id | title | original_airdate\n---|---|---\n1 | fathers and sons | 2026-01-06\n2 | the return of the grievous angel | 2026-01-13\n3 | duchess of george | 2026-01-20\n4 | hit and rum | 2026-02-03\n5 | the one who got away | 2026-02-10\n6 | the woman who knew too little | 2026-03-03\n7 | the tell - tale safe | 2026-03-10\n8 | he sleeps with the chips | 2026-03-17\n9 | the pen is mightier than the doyle | 2026-03-24\n10 | a horse divided | 2026-03-31",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.003,
+        "plan_time_sec": 2.849426599999788,
+        "implementation_cost_usd": 0.0008335,
+        "implementation_time_sec": 4.951709899999969
+      }
+    },
+    "test_4720": {
+      "id": "test_4720",
+      "question": "canon yaoundé scored five more points than their opponent",
+      "table": "row_id | team_1 | team_2 | 1st_leg | 2nd_leg | aggregate_score_difference\n---|---|---|---|---|---\n1 | al - merrikh | tele sc asmara | 2 - 1 | 0 - 1 | 0\n2 | abaluhya united | great olympics | 0 - 0 | 1 - 3 | -2\n3 | asc diaraf | stade malien | 3 - 0 | 0 - 4 | -1\n4 | maseru united | mmm tamatave | 1 - 2 | 2 - 3 | -2\n5 | as porto novo | victoria club mokanda | 0 - 1 | 0 - 2 | -3\n6 | canon yaounde | as solidarite | 7 - 3 | 2 - 1 | 5\n7 | esperance | al - ahly (benghazi) | 0 - 0 | 1 - 0 | 1\n8 | secteur 6 | enugu rangers | 1 - 1 | 0 - 1 | -1\n9 | young africans | lavori publici | 2 - 0 | 0 - 0 | 2",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0032085,
+        "plan_time_sec": 5.7959085999996205,
+        "implementation_cost_usd": 0.011292,
+        "implementation_time_sec": 6.9065316999999595
+      }
+    },
+    "test_4727": {
+      "id": "test_4727",
+      "question": "the giants played 7 games within the month of september",
+      "table": "row_id | date | opponent\n---|---|---\n1 | september 1 | cardinals\n2 | september 2 | cardinals\n3 | september 3 | cardinals\n4 | september 5 | dodgers\n5 | september 6 | dodgers\n6 | september 7 | dodgers\n7 | september 8 | giants\n8 | september 9 | giants\n9 | september 10 | giants\n10 | september 12 | reds\n11 | september 13 | reds\n12 | september 14 | reds\n13 | september 15 | giants\n14 | september 16 | giants\n15 | september 17 | giants\n16 | september 18 | giants\n17 | september 19 | rockies\n18 | september 20 | rockies\n19 | september 21 | rockies\n20 | september 22 | cardinals\n21 | september 23 | cardinals\n22 | september 24 | cardinals\n......",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002688,
+        "plan_time_sec": 2.60295589999987,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.002714300000207004
+      }
+    },
+    "test_4731": {
+      "id": "test_4731",
+      "question": "the average number of people in the game is 31 521 during the 2008 arizona diamondbacks season",
+      "table": "row_id | date | attendance\n---|---|---\n1 | september 1 | 35075\n2 | september 2 | 27568\n3 | september 3 | 24350\n4 | september 5 | 52270\n5 | september 6 | 47543\n6 | september 7 | 54137\n7 | september 8 | 30252\n8 | september 9 | 30518\n9 | september 10 | 30992\n10 | september 12 | 29046\n11 | september 13 | 45075\n12 | september 14 | 27297\n13 | september 15 | 25969\n14 | september 16 | 33195\n15 | september 17 | 22616\n16 | september 18 | 34323\n17 | september 19 | 43137\n18 | september 20 | 38283\n19 | september 21 | 32915\n20 | september 22 | 40349\n21 | september 23 | 40013\n22 | september 24 | 40029\n......",
+      "label": "1",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00285,
+        "plan_time_sec": 4.822150399999828,
+        "implementation_cost_usd": 0.0007425,
+        "implementation_time_sec": 6.669197799999893
+      }
+    },
+    "test_4752": {
+      "id": "test_4752",
+      "question": "lukáš melich 's best finish was second",
+      "table": "row_id | year | competition | venue | position\n---|---|---|---|---\n1 | 1998 | world junior championships | annecy , france | 10\n2 | 1999 | european junior championships | riga , latvia | 5\n3 | 2001 | european u23 championships | amsterdam , netherlands | 11\n4 | 2003 | universiade | daegu , south korea | 4\n5 | 2005 | world championships | helsinki , finland | 14\n6 | 2006 | european championships | gothenburg , sweden | 15\n7 | 2008 | olympic games | beijing , pr china | 29\n8 | 2009 | world championships | berlin , germany | 14\n9 | 2012 | olympic games | london , great britain | 6\n10 | 2013 | world championships | moscow , russia | 3",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0024405,
+        "plan_time_sec": 2.241978900000049,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0032063999997262727
+      }
+    },
+    "test_4765": {
+      "id": "test_4765",
+      "question": "two home teams had the same scores as the away teams that they were playing",
+      "table": "row_id | home_team | home_team_score | away_team | away_team_score | score_match\n---|---|---|---|---|---\n1 | geelong | 11.23 (89) | hawthorn | 6.13 (49) | No\n2 | fitzroy | 16.12 (108) | south melbourne | 8.8 (56) | No\n3 | st kilda | 14.12 (96) | melbourne | 16.16 (112) | No\n4 | richmond | 15.14 (104) | essendon | 15.9 (99) | Yes\n5 | footscray | 13.9 (87) | collingwood | 10.5 (65) | No\n6 | north melbourne | 11.5 (71) | carlton | 16.25 (121) | No",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00327525,
+        "plan_time_sec": 3.332458200000019,
+        "implementation_cost_usd": 0.002862,
+        "implementation_time_sec": 2.1104913999997734
+      }
+    },
+    "test_4766": {
+      "id": "test_4766",
+      "question": "alberto pagani has only won with two teams : linto and mv agusta",
+      "table": "row_id | team | wins\n---|---|---\n1 | ducati | 0\n2 | mv agusta | 0\n3 | aermacchi | 0\n4 | norton | 0\n5 | norton | 0\n6 | aermacchi | 0\n7 | norton | 0\n8 | honda | 0\n9 | honda | 0\n10 | kreidler | 0\n11 | norton | 0\n12 | paton | 0\n13 | aermacchi | 0\n14 | aermacchi | 0\n15 | aermacchi | 0\n16 | aermacchi | 0\n17 | aermacchi | 0\n18 | aermacchi | 0\n19 | linto | 0\n20 | aermacchi | 0\n21 | linto | 1\n22 | aermacchi | 0\n......",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026804999999999997,
+        "plan_time_sec": 2.3979816000000937,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0031159000000116066
+      }
+    },
+    "test_4781": {
+      "id": "test_4781",
+      "question": "during the 1993 new york jets season , the new york jets played eight games at the game site name the robert f kennedy memorial stadium",
+      "table": "row_id | game_site | attendance\n---|---|---\n1 | the meadowlands | 68130\n2 | joe robbie stadium | 70314\n3 | the meadowlands | 64836\n4 | the meadowlands | 72593\n5 | los angeles memorial coliseum | 41627\n6 | the meadowlands | 71541\n7 | giants stadium | 71659\n8 | the meadowlands | 71306\n9 | rca dome | 47351\n10 | the meadowlands | 64264\n11 | foxboro stadium | 42810\n12 | the meadowlands | 45799\n13 | robert f kennedy memorial stadium | 47970\n14 | the meadowlands | 73233\n15 | rich stadium | 70817\n16 | houston astrodome | 61040",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00293325,
+        "plan_time_sec": 4.7919770000003155,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0026530000000093423
+      }
+    },
+    "test_4790": {
+      "id": "test_4790",
+      "question": "otto graham has won 44 more games than he lost",
+      "table": "row_id | quarterback | wins | losses | win_loss_difference\n---|---|---|---|---\n1 | sipe , brian | 57 | 55 | 2\n2 | kosar , bernie | 53 | 51 | 2\n3 | ryan , frank | 52 | 22 | 30\n4 | graham , otto | 57 | 13 | 44\n5 | couch , tim | 22 | 37 | -15\n6 | nelsen , bill | 34 | 16 | 18\n7 | phipps , mike | 24 | 25 | -1\n8 | plum , milt | 33 | 16 | 17\n9 | anderson , derek | 16 | 18 | -2\n10 | testaverde , vinny | 16 | 15 | 1\n11 | mcdonald , paul | 8 | 13 | -5\n12 | mccoy , colt | 6 | 15 | -9\n13 | frye , charlie | 6 | 13 | -7\n14 | weeden , brandon | 5 | 14 | -9\n15 | o'connell , tommy | 10 | 3 | 7\n16 | holcomb , kelly | 4 | 8 | -4\n17 | quinn , brady | 3 | 9 | -6\n18 | ninowski , jim | 5 | 6 | -1\n19 | dilfer , trent | 4 | 7 | -3\n20 | garcia , jeff | 3 | 7 | -4\n21 | danielson , gary | 5 | 3 | 2\n22 | tomczak , mike | 4 | 4 | 0\n......",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00345975,
+        "plan_time_sec": 5.278237099999842,
+        "implementation_cost_usd": 0.012254999999999999,
+        "implementation_time_sec": 7.290123499999936
+      }
+    },
+    "test_4796": {
+      "id": "test_4796",
+      "question": "in the 1981 open championship no player finished under par",
+      "table": "row_id | player | score | par_relation\n---|---|---|---\n1 | vicente fernandez | 70 | E\n2 | nick job | 70 | E\n3 | isao aoki | 71 | +1\n4 | david graham | 71 | +1\n5 | tony jacklin | 71 | +1\n6 | johnny miller | 71 | +1\n7 | simon owen | 71 | +1\n8 | hal sutton (a) | 71 | +1\n9 | howard clark | 72 | +2\n10 | ben crenshaw | 72 | +2\n11 | david jagger | 72 | +2\n12 | mark james | 72 | +2\n13 | greg norman | 72 | +2\n14 | arnold palmer | 72 | +2\n15 | bill rogers | 72 | +2\n16 | sam torrance | 72 | +2",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00293325,
+        "plan_time_sec": 2.8908888000000843,
+        "implementation_cost_usd": 0.004914,
+        "implementation_time_sec": 3.4910806000002594
+      }
+    },
+    "test_4802": {
+      "id": "test_4802",
+      "question": "in the 1981 open championship there were eight players that tied for 9th and 2 that tied for 3",
+      "table": "row_id | place | player\n---|---|---\n1 | t1 | vicente fernandez\n2 | t1 | nick job\n3 | t3 | isao aoki\n4 | t3 | david graham\n5 | t3 | tony jacklin\n6 | t3 | johnny miller\n7 | t3 | simon owen\n8 | t3 | hal sutton (a)\n9 | t9 | howard clark\n10 | t9 | ben crenshaw\n11 | t9 | david jagger\n12 | t9 | mark james\n13 | t9 | greg norman\n14 | t9 | arnold palmer\n15 | t9 | bill rogers\n16 | t9 | sam torrance",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0025919999999999997,
+        "plan_time_sec": 2.601755200000298,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0026294000003872497
+      }
+    },
+    "test_4803": {
+      "id": "test_4803",
+      "question": "england , australia and the united states had the same number of players in the 1981 open championship with five each",
+      "table": "row_id | player | country\n---|---|---\n1 | vicente fernandez | argentina\n2 | nick job | england\n3 | isao aoki | japan\n4 | david graham | australia\n5 | tony jacklin | england\n6 | johnny miller | united states\n7 | simon owen | new zealand\n8 | hal sutton (a) | united states\n9 | howard clark | england\n10 | ben crenshaw | united states\n11 | david jagger | england\n12 | mark james | england\n13 | greg norman | australia\n14 | arnold palmer | united states\n15 | bill rogers | united states\n16 | sam torrance | scotland",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00269475,
+        "plan_time_sec": 4.553250800000114,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.002699099999972532
+      }
+    },
+    "test_4818": {
+      "id": "test_4818",
+      "question": "the nets' only win came at the prudential center",
+      "table": "row_id | team | score | location_attendance | win_flag\n---|---|---|---|---\n1 | philadelphia | l 90 - 115 (ot) | wells fargo center 16695 | 0\n2 | miami | l 94 - 108 (ot) | prudential center 18711 | 0\n3 | minnesota | w 107 - 105 (ot) | prudential center 13461 | 1\n4 | detroit | l 109 - 116 (ot) | the palace of auburn hills 14554 | 0\n5 | new york | l 93 - 116 (ot) | prudential center 18023 | 0\n6 | toronto | l 92 - 99 (ot) | air canada centre 17755 | 0\n7 | charlotte | l 103 - 105 (ot) | prudential center 13853 | 0",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.003138,
+        "plan_time_sec": 5.689462999999705,
+        "implementation_cost_usd": 0.002844,
+        "implementation_time_sec": 2.192972899999859
+      }
+    },
+    "test_4823": {
+      "id": "test_4823",
+      "question": "the nets' only win came at the air canada centre",
+      "table": "row_id | location_attendance\n---|---\n1 | wells fargo center 16695\n2 | prudential center 18711\n3 | prudential center 13461\n4 | the palace of auburn hills 14554\n5 | prudential center 18023\n6 | air canada centre 17755\n7 | prudential center 13853",
+      "label": "0",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0027285,
+        "plan_time_sec": 3.2416395000000193,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.002347299999655661
+      }
+    },
+    "test_4831": {
+      "id": "test_4831",
+      "question": "kenny perry is the player who earned the most money",
+      "table": "row_id | player | money\n---|---|---\n1 | mark brooks | 430000\n2 | kenny perry | 260000\n3 | steve elkington | 140000\n4 | tommy tolles | 140000\n5 | justin leonard | 86667\n6 | jesper parnevik | 86667\n7 | vijay singh | 86667\n8 | lee janzen | 57500\n9 | per - ulrik johansson | 57500\n10 | phil mickelson | 57500\n11 | larry mize | 57500\n12 | frank nobilo | 57500\n13 | nick price | 57500",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0028335,
+        "plan_time_sec": 4.2023283000003175,
+        "implementation_cost_usd": 0.0019968,
+        "implementation_time_sec": 8.653099900000143
+      }
+    },
+    "test_4842": {
+      "id": "test_4842",
+      "question": "the zakspeed 841 chassis was the only chassis from the year 1985",
+      "table": "row_id | year | chassis | tyres\n---|---|---|---\n1 | 1985 | zakspeed 841 | g\n2 | 1986 | zakspeed 861 | g\n3 | 1987 | zakspeed 861 zakspeed 871 | g\n4 | 1988 | zakspeed 881 | g\n5 | 1989 | zakspeed 891 | p",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00276375,
+        "plan_time_sec": 2.563863400000173,
+        "implementation_cost_usd": 0.006199,
+        "implementation_time_sec": 41.24889710000025
+      }
+    },
+    "test_4853": {
+      "id": "test_4853",
+      "question": "over three teams have the same number of goals scored against them",
+      "table": "row_id | position | team | points | played | against | difference\n---|---|---|---|---|---|---\n1 | 1 | flamengo | 13 | 8 | 12 | 8\n2 | 2 | fluminense | 13 | 8 | 15 | 10\n3 | 3 | corinthians | 9 | 8 | 15 | 4\n4 | 4 | palestra italia | 8 | 8 | 19 | 3\n5 | 5 | portuguesa | 7 | 8 | 23 | - 10\n6 | 6 | botafogo | 6 | 8 | 25 | 0\n7 | 7 | vasco da gama | 6 | 8 | 19 | - 2\n8 | 8 | america | 6 | 8 | 25 | - 10\n9 | 9 | sao paulo | 4 | 8 | 24 | - 13",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00242325,
+        "plan_time_sec": 2.50446570000031,
+        "implementation_cost_usd": 0.001272,
+        "implementation_time_sec": 6.593183999999837
+      }
+    },
+    "test_4857": {
+      "id": "test_4857",
+      "question": "the home team score equals the away team score at the game taking place at arden street oval",
+      "table": "row_id | venue | home_team_score | away_team_score\n---|---|---|---\n1 | kardinia park | 90 | 7.6 (48)\n2 | victoria park | 88 | 13.12 (90)\n3 | princes park | 76 | 11.14 (80)\n4 | punt road oval | 78 | 15.4 (94)\n5 | arden street oval | 68 | 9.14 (68)\n6 | junction oval | 92 | 9.15 (69)",
+      "label": "1",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0036787499999999997,
+        "plan_time_sec": 5.286429000000226,
+        "implementation_cost_usd": 0.0085451,
+        "implementation_time_sec": 54.7754488999999
+      }
+    },
+    "test_4866": {
+      "id": "test_4866",
+      "question": "the relative value for both 厘 and 分 is 1 / 1600",
+      "table": "row_id | character | relative_value\n---|---|---\n1 |  | 1 / 1600\n2 |  | 1 / 1600\n3 |  | 1 / 160\n4 |  | 1 / 16\n5 |  | 1\n6 | / | 100",
+      "label": "1",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0025665,
+        "plan_time_sec": 2.347508199999993,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0031355999999505
+      }
+    },
+    "test_4887": {
+      "id": "test_4887",
+      "question": "the texas rangers played the tigers two times in the 2006 season",
+      "table": "row_id | opponent | score\n---|---|---\n1 | indians | 7 - 2\n2 | indians | 6 - 5\n3 | indians | 5 - 2\n4 | athletics | 8 - 1\n5 | athletics | 5 - 4\n6 | athletics | 9 - 6\n7 | mariners | 7 - 2\n8 | mariners | 3 - 2\n9 | mariners | 4 - 2\n10 | tigers | 3 - 2\n11 | tigers | 11 - 3\n12 | angels | 2 - 1\n13 | angels | 2 - 1\n14 | angels | 12 - 6\n15 | angels | 8 - 1\n16 | mariners | 8 - 1\n17 | mariners | 9 - 7\n18 | mariners | 6 - 3\n19 | indians | 12 - 4\n20 | indians | 6 - 3\n21 | indians | 11 - 6\n22 | angels | 8 - 3\n......",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0027285,
+        "plan_time_sec": 4.103734100000111,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.003621800000018993
+      }
+    },
+    "test_4897": {
+      "id": "test_4897",
+      "question": "four episode titles of gary unmarried feature the names of both gary and allison in season 1",
+      "table": "row_id | episode | gary_allison_mentions\n---|---|---\n1 | pilot | False\n2 | gary gets boundaries | False\n3 | gary marries off his ex | False\n4 | gary gets his stuff back | False\n5 | gary breaks up his ex - wife and girlfriend | False\n6 | gary meets the gang | False\n7 | gary and allison 's restaurant | True\n8 | gary and allison brooks | True\n9 | gary gives thanks | False\n10 | gary goes first | False\n11 | gary toughens up tom | False\n12 | gary dates louise 's teacher | False\n13 | gary moves back in | False\n14 | gary and dennis' sister | False\n15 | gary 's ex - brother - in - law | False\n16 | gary uses his veto | False\n17 | gary hooks up allison | True\n18 | gary and the trophy | False\n19 | gary and his half brother | False\n20 | gary fixes allison 's garbage disposal | True",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002979,
+        "plan_time_sec": 3.6384225000001607,
+        "implementation_cost_usd": 0.00564,
+        "implementation_time_sec": 4.592322599999989
+      }
+    },
+    "test_4903": {
+      "id": "test_4903",
+      "question": "no episodes of gary unmarried aired in december 2009",
+      "table": "row_id | episode | air_date\n---|---|---\n1 | pilot | september 24 , 2008\n2 | gary gets boundaries | october 1 , 2008\n3 | gary marries off his ex | october 8 , 2008\n4 | gary gets his stuff back | october 15 , 2008\n5 | gary breaks up his ex - wife and girlfriend | october 22 , 2008\n6 | gary meets the gang | november 5 , 2008\n7 | gary and allison 's restaurant | november 12 , 2008\n8 | gary and allison brooks | november 19 , 2008\n9 | gary gives thanks | november 26 , 2008\n10 | gary goes first | december 10 , 2008\n11 | gary toughens up tom | december 17 , 2008\n12 | gary dates louise 's teacher | january 14 , 2009\n13 | gary moves back in | january 21 , 2009\n14 | gary and dennis' sister | february 11 , 2009\n15 | gary 's ex - brother - in - law | february 18 , 2009\n16 | gary uses his veto | march 11 , 2009\n17 | gary hooks up allison | march 18 , 2009\n18 | gary and the trophy | april 8 , 2009\n19 | gary and his half brother | may 6 , 2009\n20 | gary fixes allison 's garbage disposal | may 20 , 2009",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00286425,
+        "plan_time_sec": 4.808571800000209,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0029249999997773557
+      }
+    },
+    "test_4907": {
+      "id": "test_4907",
+      "question": "the boston celtics achieved their highest score against the detroit pistons in the 1984 - 85 season",
+      "table": "row_id | opponent | location | score\n---|---|---|---\n1 | new jersey nets | brendan byrne arena | 110 - 95\n2 | new york knicks | boston garden | 105 - 94\n3 | new york knicks | madison square garden | 108 - 97\n4 | chicago bulls | boston garden | 111 - 108\n5 | washington bullets | boston garden | 103 - 101\n6 | atlanta hawks | the omni | 119 - 111\n7 | los angeles lakers | boston garden | 104 - 102\n8 | indiana pacers | market square arena | 86 - 91\n9 | philadelphia 76ers | boston garden | 113 - 97\n10 | seattle supersonics | boston garden | 97 - 107\n11 | indiana pacers | boston garden | 125 - 94\n12 | portland trail blazers | boston garden | 128 - 127\n13 | detroit pistons | hartford civic center | 131 - 130\n14 | philadelphia 76ers | the spectrum | 104 - 122",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00283425,
+        "plan_time_sec": 3.041110199999821,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0029201000002103683
+      }
+    },
+    "test_4910": {
+      "id": "test_4910",
+      "question": "the new york knicks won all home games played against the boston celtics in the 1984 - 1985 season",
+      "table": "row_id | opponent | location | score\n---|---|---|---\n1 | new jersey nets | brendan byrne arena | 110 - 95\n2 | new york knicks | boston garden | 105 - 94\n3 | new york knicks | madison square garden | 108 - 97\n4 | chicago bulls | boston garden | 111 - 108\n5 | washington bullets | boston garden | 103 - 101\n6 | atlanta hawks | the omni | 119 - 111\n7 | los angeles lakers | boston garden | 104 - 102\n8 | indiana pacers | market square arena | 86 - 91\n9 | philadelphia 76ers | boston garden | 113 - 97\n10 | seattle supersonics | boston garden | 97 - 107\n11 | indiana pacers | boston garden | 125 - 94\n12 | portland trail blazers | boston garden | 128 - 127\n13 | detroit pistons | hartford civic center | 131 - 130\n14 | philadelphia 76ers | the spectrum | 104 - 122",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00297075,
+        "plan_time_sec": 5.841787899999872,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0035233999997217325
+      }
+    },
+    "test_4916": {
+      "id": "test_4916",
+      "question": "after 2000 england , the united states , brazil , and and puerto rico each contributed one player",
+      "table": "row_id | player | nationality | years_for_jazz\n---|---|---|---\n1 | rick adelman | united states | 1974\n2 | john amaechi | england | 2001\n3 | louis amundson | united states | 2007\n4 | j j anderson | united states | 1982\n5 | shandon anderson | united states | 1996\n6 | rafael araajo | brazil | 2006\n7 | carlos arroyo | puerto rico | 2002\n8 | isaac austin | united states | 1991\n9 | anthony avent | united states | 1998",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0033472500000000004,
+        "plan_time_sec": 4.401318899999751,
+        "implementation_cost_usd": 0.004065,
+        "implementation_time_sec": 2.0819014999997307
+      }
+    },
+    "test_4951": {
+      "id": "test_4951",
+      "question": "there were four differnt games where no goals were scored by either side",
+      "table": "venue | attendance | goals_scored_by_either_side | result | opponent | row_id | date\n---|---|---|---|---|---|---\na | 19086 | Yes | 1 - 1 | wolverhampton wanderers | 1 | 13 august 2000\nh | 22704 | Yes | 2 - 3 | huddersfield town | 2 | 19 august 2000\na | 7755 | Yes | 1 - 0 | grimsby town | 3 | 26 august 2000\nh | 15646 | Yes | 1 - 1 | blackburn rovers | 4 | 28 august 2000\nh | 15856 | Yes | 0 - 5 | wimbledon | 5 | 9 september 2000\nh | 15700 | Yes | 0 - 1 | nottingham forest | 6 | 13 september 2000\na | 9352 | Yes | 0 - 2 | tranmere rovers | 7 | 16 september 2000\nh | 17379 | Yes | 1 - 3 | preston north end | 8 | 23 september 2000\na | 9099 | Yes | 0 - 2 | gillingham | 9 | 30 september 2000\nh | 15338 | Yes | 1 - 2 | west bromwich albion | 10 | 8 october 2000\na | 13376 | Yes | 1 - 2 | portsmouth | 11 | 14 october 2000\na | 16372 | Yes | 0 - 1 | burnley | 12 | 17 october 2000\nh | 14695 | Yes | 1 - 0 | birmingham city | 13 | 22 october 2000\na | 10353 | Yes | 2 - 1 | queens park rangers | 14 | 25 october 2000\nh | 17559 | Yes | 3 - 3 | fulham | 15 | 28 october 2000\na | 15333 | Yes | 1 - 4 | crystal palace | 16 | 4 november 2000\na | 11166 | Yes | 3 - 1 | watford | 17 | 7 november 2000\nh | 16956 | Yes | 3 - 2 | norwich city | 18 | 11 november 2000\na | 19989 | Yes | 0 - 1 | barnsley | 19 | 18 november 2000\na | 7103 | Yes | 0 - 1 | crewe alexandra | 20 | 25 november 2000\nh | 21782 | Yes | 5 - 2 | queens park rangers | 21 | 2 december 2000\nh | 16337 | Yes | 2 - 4 | stockport county | 22 | 9 december 2000\n......",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.003045,
+        "plan_time_sec": 2.6002880000000914,
+        "implementation_cost_usd": 0.013727999999999999,
+        "implementation_time_sec": 5.941905700000007
+      }
+    },
+    "test_4975": {
+      "id": "test_4975",
+      "question": "the nuggets won all six games played at the pepsi center during this span",
+      "table": "row_id | location_attendance | home_games\n---|---|---\n1 | pepsi center 15823 | yes\n2 | conseco fieldhouse 10627 | no\n3 | izod center 15319 | no\n4 | philips arena 17801 | no\n5 | united center 21409 | no\n6 | bradley center 12987 | no\n7 | pepsi center 19141 | yes\n8 | pepsi center 16446 | yes\n9 | staples center 18155 | no\n10 | pepsi center 19359 | yes\n11 | pepsi center 16307 | yes\n12 | target center 13101 | no\n13 | pepsi center 19155 | yes",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0030540000000000003,
+        "plan_time_sec": 5.193571100000099,
+        "implementation_cost_usd": 0.0047550000000000005,
+        "implementation_time_sec": 3.314385399999992
+      }
+    },
+    "test_4993": {
+      "id": "test_4993",
+      "question": "the bobcats had a record of more wins than losses",
+      "table": "row_id | team | record | wins_losses\n---|---|---|---\n1 | portland | 24 - 23 | more wins\n2 | la lakers | 24 - 24 | equal\n3 | new orleans | 24 - 25 | more losses\n4 | washington | 25 - 25 | equal\n5 | minnesota | 26 - 25 | more wins\n6 | new jersey | 26 - 26 | equal\n7 | cleveland | 27 - 26 | more wins\n8 | milwaukee | 27 - 27 | equal\n9 | la clippers | 27 - 28 | more losses\n10 | utah | 27 - 29 | more losses",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0029414999999999997,
+        "plan_time_sec": 2.8693387999996958,
+        "implementation_cost_usd": 0.003666,
+        "implementation_time_sec": 2.7751453000000765
+      }
+    },
+    "test_5001": {
+      "id": "test_5001",
+      "question": "the highest number of ties in a season by the hurricanes was in 2003",
+      "table": "row_id | season | ties\n---|---|---\n1 | 2003 | 0\n2 | [n.a.] | 1\n3 | [n.a.] | 0\n4 | [n.a.] | 0\n5 | [n.a.] | 0\n6 | [n.a.] | 3\n7 | [n.a.] | 1",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0026655,
+        "plan_time_sec": 3.575434600000335,
+        "implementation_cost_usd": 0.00245,
+        "implementation_time_sec": 2.2414131000000452
+      }
+    },
+    "test_5015": {
+      "id": "test_5015",
+      "question": "there were four teams that scored exactly 12 against cambridge university",
+      "table": "opposing_team | against | row_id\n---|---|---\ncambridge university | 12 | 1\ncardiff | 7 | 2\nwest wales xv | 7 | 3\nlondon counties | 12 | 4\nmunster | 12 | 5\nireland | 6 | 6\nulster | 7 | 7\nwales | 12 | 8\nsouth and south - west counties | 0 | 9\nmidland counties | 15 | 10\ncombined services | 6 | 11\nengland | 6 | 12\nmonmouthshire | 9 | 13\nnorth of england | 6 | 14\nnorth and midland of scotland | 3 | 15\nscotland | 9 | 16\nbridgend | 6 | 17\nbarbarians | 16 | 18",
+      "label": "0",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00253125,
+        "plan_time_sec": 3.764184799999839,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.004696999999850959
+      }
+    },
+    "test_5036": {
+      "id": "test_5036",
+      "question": "dundee west has higher swing to gain points than western isles",
+      "table": "row_id | constituency | swing_to_gain\n---|---|---\n1 | galloway & upper nithsdale | 0.17[n.a.]\n2 | tweeddale , ettrick & lauderdale | 1.01[n.a.]\n3 | cumbernauld & kilsyth | 1.07[n.a.]\n4 | kilmarnock & loudoun | 1.92[n.a.]\n5 | dundee west | 2.13[n.a.]\n6 | western isles | 2.91[n.a.]\n7 | glasgow govan | 2.92[n.a.]\n8 | aberdeen central | 2.96[n.a.]\n9 | linlithgow | 3.56[n.a.]\n10 | west renfrewshire | 4.41[n.a.]\n11 | paisley south | 4.91[n.a.]",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0029655,
+        "plan_time_sec": 5.465775599999688,
+        "implementation_cost_usd": 0.004626,
+        "implementation_time_sec": 2.359629099999893
+      }
+    },
+    "test_5052": {
+      "id": "test_5052",
+      "question": "north melbourne had the highest score out all the way team",
+      "table": "row_id | home_team | home_team_score | away_team | away_team_score\n---|---|---|---|---\n1 | geelong | 104 | melbourne | 98\n2 | st kilda | 99 | north melbourne | 121\n3 | richmond | 128 | essendon | 81\n4 | hawthorn | 138 | collingwood | 89\n5 | fitzroy | 97 | carlton | 106\n6 | footscray | 89 | south melbourne | 87",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.003189,
+        "plan_time_sec": 4.8496101999999155,
+        "implementation_cost_usd": 0.00422,
+        "implementation_time_sec": 3.877357700000175
+      }
+    },
+    "test_5053": {
+      "id": "test_5053",
+      "question": "fitzroy has a higher score than footscray",
+      "table": "row_id | home_team | home_team_score | away_team | away_team_score\n---|---|---|---|---\n1 | geelong | 104 | melbourne | 98\n2 | st kilda | 99 | north melbourne | 121\n3 | richmond | 128 | essendon | 81\n4 | hawthorn | 138 | collingwood | 89\n5 | fitzroy | 97 | carlton | 106\n6 | footscray | 89 | south melbourne | 87",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0035077499999999996,
+        "plan_time_sec": 4.7544238000000405,
+        "implementation_cost_usd": 0.004215,
+        "implementation_time_sec": 4.018409199999951
+      }
+    },
+    "test_5056": {
+      "id": "test_5056",
+      "question": "the princes park venue had just as much crowd as the junction oval menu",
+      "table": "row_id | venue | crowd\n---|---|---\n1 | kardinia park | 13328\n2 | moorabbin oval | 17811\n3 | mcg | 49469\n4 | princes park | 23830\n5 | junction oval | 16249\n6 | vfl park | 14056",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002592,
+        "plan_time_sec": 2.338796900000034,
+        "implementation_cost_usd": 0.0073955,
+        "implementation_time_sec": 44.37230929999987
+      }
+    },
+    "test_5063": {
+      "id": "test_5063",
+      "question": "shane hall ran more races on the stegell motorsports team than any of his other teams",
+      "table": "row_id | year | races | team_s\n---|---|---|---\n1 | 1995 | 2 | stegell motorsports\n2 | 1996 | 14 | stegell motorsports\n3 | 1997 | 28 | stegell motorsports\n4 | 1998 | 31 | stegell motorsports\n5 | 1999 | 25 | curb - agajanian performance group\n6 | 2000 | 2 | alumni motorsports\n7 | 2001 | 33 | hensley racing\n8 | 2002 | 24 | hensley racing\n9 | 2003 | 5 | jay robinson racing\n10 | 2004 | 9 | moy racing / jay robinson racing\n11 | 2005 | 7 | jay robinson racing\n12 | 2006 | 9 | jay robinson racing\n13 | 2008 | 1 | jay robinson racing",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002994,
+        "plan_time_sec": 2.7246728000000076,
+        "implementation_cost_usd": 0.003085,
+        "implementation_time_sec": 2.529019000000062
+      }
+    },
+    "test_5071": {
+      "id": "test_5071",
+      "question": "irregular galaxy is the object type having 2.1 more apparent magnitude than spiral galaxy",
+      "table": "row_id | object_type | apparent_magnitude\n---|---|---\n1 | irregular galaxy | 14.0\n2 | spiral galaxy | 8.7\n3 | globular cluster | 10.5\n4 | spiral galaxy | 11.9\n5 | irregular galaxy | 14.5",
+      "label": "1",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.003087,
+        "plan_time_sec": 5.675763800000368,
+        "implementation_cost_usd": 0.008852,
+        "implementation_time_sec": 53.618751299999985
+      }
+    },
+    "test_5078": {
+      "id": "test_5078",
+      "question": "spiral galaxy has two ngc numbers in the list",
+      "table": "row_id | ngc_number | object_type | apparent_magnitude\n---|---|---|---\n1 | 5408 | irregular galaxy | 14.0\n2 | 5457 | spiral galaxy | 8.7\n3 | 5466 | globular cluster | 10.5\n4 | 5474 | spiral galaxy | 11.9\n5 | 5477 | irregular galaxy | 14.5",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00278925,
+        "plan_time_sec": 4.311700199999905,
+        "implementation_cost_usd": 0.0020375,
+        "implementation_time_sec": 2.0587138999999297
+      }
+    },
+    "test_5091": {
+      "id": "test_5091",
+      "question": "there are only two highest ranks listed in the table",
+      "table": "row_id | name | total | first | last | highest_rank\n---|---|---|---|---|---\n1 | kotonishiki | 34 | september 1990 | september 1999 | 3\n2 | kaio | 32 | may 1994 | july 2000 | 2\n3 | musoyama | 31 | march 1994 | september 2000 | 2\n4 | hasegawa | 30 | november 1965 | september 1974 | 3\n5 | kotomitsuki | 30 | january 2001 | july 2007 | 2\n6 | akinoshima | 27 | november 1988 | september 2000 | 3\n7 | takamiyama | 27 | november 1969 | september 1982 | 3\n8 | takatoriki | 26 | may 1991 | may 2000 | 3\n9 | wakanosato | 26 | november 2000 | september 2005 | 3\n10 | daikirin | 22 | november 1966 | september 1970 | 2\n11 | tochiazuma ii | 22 | july 1997 | january 2005 | 2\n12 | kisenosato | 22 | july 2006 | september 2011 | 2",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002706,
+        "plan_time_sec": 2.655597499999658,
+        "implementation_cost_usd": 0.0042510000000000004,
+        "implementation_time_sec": 2.193667800000185
+      }
+    },
+    "test_6260": {
+      "id": "test_6260",
+      "question": "august 31st 1947 was the date of the first game of the season",
+      "table": "row_id | week | date | opponent\n---|---|---|---\n1 | 1 | 2026-08-31 | brooklyn dodgers\n2 | 2 | 2026-09-07 | los angeles dons\n3 | 3 | 2026-09-14 | baltimore colts\n4 | 4 | 2026-09-21 | new york yankees\n5 | 5 | 2026-09-28 | buffalo bills\n6 | 6 | 2026-10-05 | baltimore colts\n7 | 7 | 2026-10-12 | chicago rockets\n8 | 8 | 2026-10-26 | cleveland browns\n9 | 9 | 2026-11-02 | los angeles dons\n10 | 10 | 2026-11-09 | new york yankees\n11 | 11 | 2026-11-16 | cleveland browns\n12 | 12 | 2026-11-21 | chicago rockets\n13 | 13 | 2026-11-27 | brooklyn dodgers\n14 | 14 | 2026-12-07 | buffalo bills",
+      "label": "1",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0027547500000000003,
+        "plan_time_sec": 3.5886327999996865,
+        "implementation_cost_usd": 0.003672,
+        "implementation_time_sec": 3.200406699999803
+      }
+    },
+    "test_6261": {
+      "id": "test_6261",
+      "question": "the 49ers tied two out of fourteen games in the 1947 season",
+      "table": "row_id | week | result | tie_game_flag\n---|---|---|---\n1 | 1 | W | 0\n2 | 2 | W | 0\n3 | 3 | W | 0\n4 | 4 | L | 0\n5 | 5 | W | 0\n6 | 6 | T | 1\n7 | 7 | W | 0\n8 | 8 | L | 0\n9 | 9 | W | 0\n10 | 10 | L | 0\n11 | 11 | L | 0\n12 | 12 | W | 0\n13 | 13 | W | 0\n14 | 14 | T | 1",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00323475,
+        "plan_time_sec": 4.008936100000028,
+        "implementation_cost_usd": 0.0076495,
+        "implementation_time_sec": 6.864518800000042
+      }
+    },
+    "test_7262": {
+      "id": "test_7262",
+      "question": "during the 2007 - 08 minnesota wild season , the score was the same on february 27 and february 29",
+      "table": "row_id | date | score\n---|---|---\n1 | 2008-02-02 | 4 - 1\n2 | 2008-02-05 | 3 - 2\n3 | 2008-02-07 | 1 - 0\n4 | 2008-02-09 | 3 - 4\n5 | 2008-02-10 | 2 - 1\n6 | 2008-02-12 | 2 - 4\n7 | 2008-02-14 | 5 - 4\n8 | 2008-02-17 | 4 - 5\n9 | 2008-02-19 | 3 - 2\n10 | 2008-02-20 | 0 - 3\n11 | 2008-02-24 | 2 - 1\n12 | 2008-02-26 | 1 - 4\n13 | 2008-02-27 | 3 - 2\n14 | [n.a.] | 3 - 2",
+      "label": "1",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0032325,
+        "plan_time_sec": 3.218769500000235,
+        "implementation_cost_usd": 0.0043549999999999995,
+        "implementation_time_sec": 4.95826070000021
+      }
+    },
+    "test_7267": {
+      "id": "test_7267",
+      "question": "during the 2007 - 08 minnesota wild season , minnesota lost by more than 2 on february 27 and february 29",
+      "table": "row_id | date | visitor | score | score_margin\n---|---|---|---|---\n1 | 02-02 | minnesota | 4 - 1 | 3\n2 | 02-05 | detroit | 3 - 2 | 1\n3 | 02-07 | dallas | 1 - 0 | 1\n4 | 02-09 | ny islanders | 3 - 4 | -1\n5 | 02-10 | minnesota | 2 - 1 | 1\n6 | 02-12 | minnesota | 2 - 4 | -2\n7 | 02-14 | minnesota | 5 - 4 | 1\n8 | 02-17 | nashville | 4 - 5 | -1\n9 | 02-19 | vancouver | 3 - 2 | 1\n10 | 02-20 | minnesota | 0 - 3 | -3\n11 | 02-24 | calgary | 2 - 1 | 1\n12 | 02-26 | minnesota | 1 - 4 | -3\n13 | 02-27 | minnesota | 3 - 2 | 1\n14 | february 29[n.a.] | minnesota | 3 - 2 | 1",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.003627,
+        "plan_time_sec": 5.834861799999999,
+        "implementation_cost_usd": 0.011394000000000001,
+        "implementation_time_sec": 7.054644899999857
+      }
+    },
+    "test_11175": {
+      "id": "test_11175",
+      "question": "the minnesota vikings defeated the lions in both games they played",
+      "table": "row_id | week | date | opponent | result\n---|---|---|---|---\n1 | 1 | september 12 , 1976 | chicago bears | l 10 - 3\n2 | 2 | september 19 , 1976 | atlanta falcons | w 24 - 10\n3 | 3 | september 26 , 1976 | minnesota vikings | l 10 - 9\n4 | 4 | october 3 , 1976 | green bay packers | l 24 - 14\n5 | 5 | october 10 , 1976 | new england patriots | w 30 - 10\n6 | 6 | october 17 , 1976 | washington redskins | l 20 - 7\n7 | 7 | october 24 , 1976 | seattle seahawks | w 41 - 14\n8 | 8 | october 31 , 1976 | green bay packers | w 27 - 6\n9 | 9 | november 7 , 1976 | minnesota vikings | l 31 - 23\n10 | 10 | november 14 , 1976 | new orleans saints | l 17 - 16\n11 | 11 | november 21 , 1976 | chicago bears | w 14 - 10\n12 | 12 | november 25 , 1976 | buffalo bills | w 27 - 14\n13 | 13 | december 5 , 1976 | new york giants | l 24 - 10\n14 | 14 | december 11 , 1976 | los angeles rams | l 20 - 17",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.0027089999999999996,
+        "plan_time_sec": 3.256828399999904,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.00695659999973941
+      }
+    },
+    "test_11181": {
+      "id": "test_11181",
+      "question": "the most points scored by the lions in a single game was 58",
+      "table": "date | result | points_scored | row_id\n---|---|---|---\nseptember 12 , 1976 | 7 | 7 | 1\nseptember 19 , 1976 | 14 | 14 | 2\nseptember 26 , 1976 | 1 | 1 | 3\noctober 3 , 1976 | 10 | 10 | 4\noctober 10 , 1976 | 20 | 20 | 5\noctober 17 , 1976 | 13 | 13 | 6\noctober 24 , 1976 | 27 | 27 | 7\noctober 31 , 1976 | 21 | 21 | 8\nnovember 7 , 1976 | 8 | 8 | 9\nnovember 14 , 1976 | 1 | 1 | 10\nnovember 21 , 1976 | 4 | 4 | 11\nnovember 25 , 1976 | 13 | 13 | 12\ndecember 5 , 1976 | 14 | 14 | 13\ndecember 11 , 1976 | 3 | 3 | 14",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.002979,
+        "plan_time_sec": 3.1333770999999615,
+        "implementation_cost_usd": 0.015297,
+        "implementation_time_sec": 11.98130459999993
+      }
+    },
+    "test_11219": {
+      "id": "test_11219",
+      "question": "the wildcats never scored more than 7 points in any game they won",
+      "table": "row_id | result | wildcats_points\n---|---|---\n1 | loss | 7\n2 | win | 20\n3 | win | 20\n4 | win | 26\n5 | win | 14\n6 | win | 7\n7 | loss | 0\n8 | win | 15\n9 | win | 36\n10 | loss | 6",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00297,
+        "plan_time_sec": 2.9859229999997297,
+        "implementation_cost_usd": 0.0075840000000000005,
+        "implementation_time_sec": 3.7173877999998695
+      }
+    },
+    "test_11493": {
+      "id": "test_11493",
+      "question": "there are more fords then any other with alfa romeo and matra tying for the least",
+      "table": "row_id | driver | laps | time_retired | constructor | grid\n---|---|---|---|---|---\n1 | mario andretti | 79 | 1:47:35.5 | ferrari | 4\n2 | jackie stewart | 79 | + 20.9 | tyrrell-ford | 1\n3 | clay regazzoni | 79 | + 31.4 | ferrari | 3\n4 | reine wisell | 79 | + 1:09.4 | lotus-ford | 14\n5 | chris amon | 78 | + 1 lap | matra | 2\n6 | denny hulme | 78 | + 1 lap | mclaren-ford | 7\n7 | brian redman | 78 | + 1 lap | surtees-ford | 17\n8 | jacky ickx | 78 | + 1 lap | ferrari | 8\n9 | graham hill | 77 | + 2 laps | brabham-ford | 19\n10 | ronnie peterson | 77 | + 2 laps | march-ford | 13\n11 | henri pescarolo | 77 | + 2 laps | march-ford | 18\n12 | rolf stommelen | 77 | + 2 laps | surtees-ford | 15\n13 | andrea de adamich | 75 | + 4 laps | march-alfa romeo | 22\n14 | emerson fittipaldi | 58 | engine | lotus-ford | 5\n15 | john surtees | 56 | gearbox | surtees-ford | 6\n16 | francois cevert | 45 | accident | tyrrell-ford | 9\n17 | howden ganley | 42 | physical | brm | 24\n18 | pedro rodriguez | 33 | overheating | brm | 10\n19 | dave charlton | 31 | engine | brabham-ford | 16\n20 | jo siffert | 31 | overheating | brm | 12\n21 | john love | 30 | differential | march-ford | 21\n22 | jackie pretorius | 22 | engine | brabham-ford | 20\n......",
+      "label": "0",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00271875,
+        "plan_time_sec": 2.3851621999997406,
+        "implementation_cost_usd": 0.008322,
+        "implementation_time_sec": 5.696622599999955
+      }
+    },
+    "test_11806": {
+      "id": "test_11806",
+      "question": "the 15th in the liga of the 2003 - 2004 season was in estádio do restelo while the 2nd in the liga was held in estádio cidade de coimbra",
+      "table": "row_id | club | head_coach | city | stadium | 2003_2004_season\n---|---|---|---|---|---\n1 | academica de coimbra | joao carlos pereira | coimbra | estadio cidade de coimbra | 13\n2 | belenenses | carlos carvalhal | lisbon | estadio do restelo | 15\n3 | benfica | giovanni trapattoni | lisbon | estadio da luz | 2\n4 | boavista | jaime pacheco | porto | estadio do bessa - seculo xxi | 8\n5 | braga | jesualdo ferreira | braga | estadio municipal de braga - axa | 5\n6 | estoril - praia | litos | estoril | estadio antonio coimbra da mota | 1\n7 | gil vicente | luis campos | barcelos | estadio cidade de barcelos | 12\n8 | uniao de leiria | vitor pontes | leiria | estadio dr magalhaes pessoa | 10\n9 | penafiel | manuel fernandes | penafiel | estadio municipal 25 de abril | 3\n10 | maritimo | manuel cajuda | funchal | estadio dos barreiros | 6\n11 | nacional | casemiro mior | funchal | estadio da madeira | 4\n12 | beira - mar | mick wadsworth | aveiro | estadio municipal de aveiro | 11\n13 | moreirense | vitor oliveira | guimaraes | estadio do moreirense | 9\n14 | porto | luigi delneri | porto | estadio do dragao | 1\n15 | sporting cp | jose peseiro | lisbon | estadio jose alvalade - seculo xxi | 3\n16 | rio ave | carlos brito | vila do conde | estadio dos arcos | 7\n17 | vitoria de guimaraes | manuel machado | guimaraes | estadio d afonso henriques | 14\n18 | vitoria de setubal | jose couceiro | setubal | estadio do bonfim | 2",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00355275,
+        "plan_time_sec": 3.6820926000000327,
+        "implementation_cost_usd": 0.009576000000000001,
+        "implementation_time_sec": 7.800464200000079
+      }
+    },
+    "test_11853": {
+      "id": "test_11853",
+      "question": "quentin is the only person to be a police officer in the cube",
+      "table": "row_id | name | occupation | status\n---|---|---|---\n1 | kazan | autistic savant | alive after exiting the cube\n2 | david worth | architect | dead\n3 | quentin | police officer | dead\n4 | joan leaven | mathematics student | dead\n5 | dr helen holloway | free clinic doctor | dead\n6 | rennes | prison escapist | dead",
+      "label": "1",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00284025,
+        "plan_time_sec": 2.672719099999995,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0034242000001540873
+      }
+    },
+    "test_11855": {
+      "id": "test_11855",
+      "question": "both females left the cube alive",
+      "table": "row_id | name | occupation | gender | prison_connection | played_by | status\n---|---|---|---|---|---|---\n1 | kazan | autistic savant | 1 | kazan prison (russia) | andrew miller | 0\n2 | david worth | architect | 1 | leavenworth prison (usa) | david hewlett | 1\n3 | quentin | police officer | 1 | san quentin state prison (usa) | maurice dean wint | 1\n4 | joan leaven | mathematics student | 0 | leavenworth prison (usa) | nicole de boer | 1\n5 | dr helen holloway | free clinic doctor | 0 | holloway women 's prison (uk) | nicky guadagni | 1\n6 | rennes | prison escapist | 1 | centre panitentiaire de rennes (france) | wayne robson | 1",
+      "label": "0",
+      "answer": [
+        1
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00291075,
+        "plan_time_sec": 5.385163400000238,
+        "implementation_cost_usd": 0.008988,
+        "implementation_time_sec": 23.807196400000066
+      }
+    },
+    "test_12386": {
+      "id": "test_12386",
+      "question": "caisse d'epargne had the least team classifications with 3",
+      "table": "row_id | team_classification\n---|---\n1 | team htc - columbia\n2 | team htc - columbia\n3 | team htc - columbia\n4 | caisse d'epargne\n5 | caisse d'epargne\n6 | caisse d'epargne\n7 | caisse d'epargne\n8 | caisse d'epargne\n9 | caisse d'epargne\n10 | caisse d'epargne\n11 | caisse d'epargne\n12 | caisse d'epargne\n13 | caisse d'epargne\n14 | caisse d'epargne\n15 | team katusha\n16 | team katusha\n17 | team katusha\n18 | team katusha\n19 | team katusha\n20 | team katusha\n21 | team katusha",
+      "label": "0",
+      "answer": [
+        0
+      ],
+      "cost_time": {
+        "plan_cost_usd": 0.00278325,
+        "plan_time_sec": 2.749355899999955,
+        "implementation_cost_usd": 0.0,
+        "implementation_time_sec": 0.0023499999997511622
+      }
+    }
+  }
+}
