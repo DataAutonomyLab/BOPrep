@@ -227,9 +227,18 @@ def rebuild(source, destination):
     payload = json.loads(source.read_bytes())
     meta = payload["meta"]
     records = payload["raw_records"]
-    for row in records:
-        row["utility"] = _utility(row["exec_success"], row["qa_success"], meta["beta"])
-    quality, costs, records = aggregate(records, meta["alpha"], meta.get("lambda_pair"))
+    if "beta" in meta:
+        for row in records:
+            row["utility"] = _utility(row["exec_success"], row["qa_success"], meta["beta"])
+    if "alpha" in meta:
+        quality, costs, records = aggregate(records, meta["alpha"], meta.get("lambda_pair"))
+    else:
+        # Bundled profiles store utilities and the mixing weight but omit smoothing metadata.
+        saved = payload["quality_estimates"]
+        weight, = {entry["lambda"] for entry in saved.values()}
+        quality, costs, records = aggregate(records, alpha=1.0, lambda_pair=weight)
+        if quality != saved or costs != payload["cost_estimates"]:
+            raise ValueError(f"Cannot reproduce bundled profile: {source}")
     output = dict(meta=meta, quality_estimates=quality, cost_estimates=costs, raw_records=records)
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf8")
@@ -239,4 +248,4 @@ def rebuild(source, destination):
 if __name__ == "__main__":
     code = Path(__file__).resolve().parent
     for filename in ("operator_estimator.json", "operator_estimator_bird.json"):
-        rebuild(code / filename, code.parent / "outputs" / "rebuilt" / filename)
+        rebuild(code / filename, code.parent / "result" / "estimators" / "rebuilt" / filename)

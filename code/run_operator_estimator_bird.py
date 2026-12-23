@@ -15,7 +15,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "data"))
-os.environ.setdefault("BOPREP_TMP_DIR", str(ROOT / "outputs" / "profiling"))
+os.environ.setdefault("BOPREP_TMP_DIR", str(ROOT / "result" / "estimators" / "profiling"))
 
 
 import global_values as gv
@@ -102,7 +102,7 @@ def _prepare_bird_stream_context(
     max_base_table_rows: int = 300000,
 ) -> Dict[str, Any]:
     split_norm = _normalize_bird_split(split)
-    data_path = str(unpack_bird(Path(BIRD_DATA_PATH), ROOT / "outputs", split_norm))
+    data_path = str(unpack_bird(Path(BIRD_DATA_PATH), ROOT / "result" / ".cache", split_norm))
     q_path = os.path.join(data_path, split_norm, f"{split_norm}.json")
     t_path = os.path.join(data_path, split_norm, f"{split_norm}_tables.json")
     if not os.path.exists(q_path):
@@ -508,7 +508,7 @@ def main():
     )
     scanned_data_num = int(len(stream_ctx.get("questions", [])))
 
-    out_dir = str(ROOT / "outputs" / "estimators")
+    out_dir = str(ROOT / "result" / "estimators")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, f"{args.out_name}.json")
 
