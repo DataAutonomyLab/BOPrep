@@ -1,0 +1,4360 @@
+{
+  "config": {
+    "run": 2,
+    "system": "NL2SQL",
+    "planner": "gpt-5.4-mini",
+    "answer_model": "gpt-5.1-codex-mini",
+    "budget_usd": 0.004,
+    "kappa": 0.0,
+    "sketches": 5,
+    "profile": "code/operator_estimator.json"
+  },
+  "plans": {
+    "nu-3": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"original_air_date\"",
+          "columns": [
+            "original_air_date"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"title\", \"original_air_date\"]",
+          "columns": [
+            "title",
+            "original_air_date"
+          ]
+        }
+      ]
+    },
+    "nu-6": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"language\"",
+          "columns": [
+            "language"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"film\", \"language\"]",
+          "columns": [
+            "film",
+            "language"
+          ]
+        }
+      ]
+    },
+    "nu-91": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"country\" from source columns [\"circuit\"]",
+          "columns": [
+            "circuit"
+          ],
+          "new_column": "country",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"circuit\"]",
+          "columns": [
+            "circuit",
+            "country"
+          ]
+        }
+      ]
+    },
+    "nu-106": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"year\"",
+          "columns": [
+            "year"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"competition\", \"venue\", \"position\", \"event\", \"notes\", \"year\"]",
+          "columns": [
+            "competition",
+            "venue",
+            "position",
+            "event",
+            "notes",
+            "year"
+          ]
+        }
+      ]
+    },
+    "nu-151": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"year_built\"",
+          "columns": [
+            "year_built"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"year_difference\" from source columns [\"year_built\"]",
+          "columns": [
+            "year_built"
+          ],
+          "new_column": "year_difference",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"church_name\", \"year_built\", \"year_difference\"]",
+          "columns": [
+            "church_name",
+            "year_built",
+            "year_difference"
+          ]
+        }
+      ]
+    },
+    "nu-207": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"language\"",
+          "columns": [
+            "language"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        }
+      ]
+    },
+    "nu-223": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"period\", \"deaths_per_year\"]",
+          "columns": [
+            "period",
+            "deaths_per_year"
+          ]
+        }
+      ]
+    },
+    "nu-235": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"conference_record\"",
+          "columns": [
+            "conference_record"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"conference_wins\" from source columns [\"conference_record\"]",
+          "columns": [
+            "conference_record"
+          ],
+          "new_column": "conference_wins",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"season\", \"conference_record\", \"conference_wins\"]",
+          "columns": [
+            "season",
+            "conference_record",
+            "conference_wins"
+          ]
+        }
+      ]
+    },
+    "nu-274": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"candidate\", \"hometown\"]",
+          "columns": [
+            "candidate",
+            "hometown"
+          ]
+        }
+      ]
+    },
+    "nu-296": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"episode_number\" from source columns [\"no_in_series\"]",
+          "columns": [
+            "no_in_series"
+          ],
+          "new_column": "episode_number",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"title\", \"directed_by\", \"no_in_series\", \"episode_number\"]",
+          "columns": [
+            "title",
+            "directed_by",
+            "no_in_series",
+            "episode_number"
+          ]
+        }
+      ]
+    },
+    "nu-325": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"area_sq_mi\"",
+          "columns": [
+            "area_sq_mi"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"island\", \"area_sq_mi\", \"country_countries_region\"]",
+          "columns": [
+            "island",
+            "area_sq_mi",
+            "country_countries_region"
+          ]
+        }
+      ]
+    },
+    "nu-349": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"location\"",
+          "columns": [
+            "location"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"owner\", \"location\"]",
+          "columns": [
+            "name",
+            "owner",
+            "location"
+          ]
+        }
+      ]
+    },
+    "nu-357": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"pos\"",
+          "columns": [
+            "pos"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"pos\", \"name\"]",
+          "columns": [
+            "pos",
+            "name"
+          ]
+        }
+      ]
+    },
+    "nu-362": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"competition\", \"venue\"]",
+          "columns": [
+            "year",
+            "competition",
+            "venue"
+          ]
+        }
+      ]
+    },
+    "nu-375": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date\"",
+          "columns": [
+            "date"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"opponent_number\"]",
+          "columns": [
+            "date",
+            "opponent_number"
+          ]
+        }
+      ]
+    },
+    "nu-387": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"season\"",
+          "columns": [
+            "season"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"season\", \"episodes\"]",
+          "columns": [
+            "season",
+            "episodes"
+          ]
+        }
+      ]
+    },
+    "nu-466": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date\"",
+          "columns": [
+            "date"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"number\", \"date\", \"venue\"]",
+          "columns": [
+            "number",
+            "date",
+            "venue"
+          ]
+        }
+      ]
+    },
+    "nu-485": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"award\", \"category\", \"nominee\", \"result\"]",
+          "columns": [
+            "award",
+            "category",
+            "nominee",
+            "result"
+          ]
+        }
+      ]
+    },
+    "nu-530": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"attendance\"]",
+          "columns": [
+            "date",
+            "attendance"
+          ]
+        }
+      ]
+    },
+    "nu-555": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\"]",
+          "columns": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "nu-594": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"school\", \"2010\", \"2011\"]",
+          "columns": [
+            "school",
+            "2010",
+            "2011"
+          ]
+        }
+      ]
+    },
+    "nu-605": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"match_no\"",
+          "columns": [
+            "match_no"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"match_no\", \"team_usa\", \"score\"]",
+          "columns": [
+            "match_no",
+            "team_usa",
+            "score"
+          ]
+        }
+      ]
+    },
+    "nu-611": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"reigns\"",
+          "columns": [
+            "reigns"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date\"",
+          "columns": [
+            "date"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"wrestler\", \"reigns\", \"date\"]",
+          "columns": [
+            "wrestler",
+            "reigns",
+            "date"
+          ]
+        }
+      ]
+    },
+    "nu-629": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"episodes\"",
+          "columns": [
+            "episodes"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"season\", \"episodes\"]",
+          "columns": [
+            "season",
+            "episodes"
+          ]
+        }
+      ]
+    },
+    "nu-652": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"silver\"",
+          "columns": [
+            "silver"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"nation\", \"silver\"]",
+          "columns": [
+            "nation",
+            "silver"
+          ]
+        }
+      ]
+    },
+    "nu-662": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"time\"",
+          "columns": [
+            "time"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"boat\", \"time\"]",
+          "columns": [
+            "boat",
+            "time"
+          ]
+        }
+      ]
+    },
+    "nu-752": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"season_number\"",
+          "columns": [
+            "season_number"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "claude-haiku-4-5-20251001"
+        }
+      ]
+    },
+    "nu-755": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"incumbent_electoral_history\"",
+          "columns": [
+            "incumbent_electoral_history"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "qwen3-max"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"vote_percentage\" from source columns [\"incumbent_electoral_history\"]",
+          "columns": [
+            "incumbent_electoral_history"
+          ],
+          "new_column": "vote_percentage",
+          "implementation": "param_generation",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"state_linked_to_summaries_below\", \"incumbent_electoral_history\", \"vote_percentage\"]",
+          "columns": [
+            "state_linked_to_summaries_below",
+            "incumbent_electoral_history",
+            "vote_percentage"
+          ]
+        }
+      ]
+    },
+    "nu-778": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date\"",
+          "columns": [
+            "date"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"tournament\"]",
+          "columns": [
+            "date",
+            "tournament"
+          ]
+        }
+      ]
+    },
+    "nu-799": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"2008\"",
+          "columns": [
+            "2008"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"score_above_800\" from source columns [\"2008\"]",
+          "columns": [
+            "2008"
+          ],
+          "new_column": "score_above_800",
+          "implementation": "direct_reasoning",
+          "model": "claude-sonnet-4-6"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"school\", \"2008\", \"score_above_800\"]",
+          "columns": [
+            "school",
+            "2008",
+            "score_above_800"
+          ]
+        }
+      ]
+    },
+    "nu-823": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"no_in_season\"",
+          "columns": [
+            "no_in_season"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"episode_count\" from source columns [\"directed_by\"]",
+          "columns": [
+            "directed_by"
+          ],
+          "new_column": "episode_count",
+          "implementation": "param_generation",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"no_in_season\", \"directed_by\", \"episode_count\"]",
+          "columns": [
+            "no_in_season",
+            "directed_by",
+            "episode_count"
+          ]
+        }
+      ]
+    },
+    "nu-921": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"notes\"",
+          "columns": [
+            "notes"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"notes\"]",
+          "columns": [
+            "name",
+            "notes"
+          ]
+        }
+      ]
+    },
+    "nu-932": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"athlete\", \"nationality\"]",
+          "columns": [
+            "athlete",
+            "nationality"
+          ]
+        }
+      ]
+    },
+    "nu-975": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"opening\"",
+          "columns": [
+            "opening"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.3-codex"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"opening\"]",
+          "columns": [
+            "opening"
+          ]
+        }
+      ]
+    },
+    "nu-1002": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"density\"",
+          "columns": [
+            "density"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.3-codex"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"common_name\", \"density\"]",
+          "columns": [
+            "common_name",
+            "density"
+          ]
+        }
+      ]
+    },
+    "nu-1005": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"population_2006\"",
+          "columns": [
+            "population_2006"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"area_km_square\"",
+          "columns": [
+            "area_km_square"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"population_2006\", \"area_km_square\"]",
+          "columns": [
+            "name",
+            "population_2006",
+            "area_km_square"
+          ]
+        }
+      ]
+    },
+    "nu-1011": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"weekly_rank\"",
+          "columns": [
+            "weekly_rank"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"episode\", \"weekly_rank\"]",
+          "columns": [
+            "episode",
+            "weekly_rank"
+          ]
+        }
+      ]
+    },
+    "nu-1022": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"games\"",
+          "columns": [
+            "games"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"club\", \"games\"]",
+          "columns": [
+            "club",
+            "games"
+          ]
+        }
+      ]
+    },
+    "nu-1028": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"laps\"",
+          "columns": [
+            "laps"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"driver\", \"laps\"]",
+          "columns": [
+            "driver",
+            "laps"
+          ]
+        }
+      ]
+    },
+    "nu-1057": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"gto_winning_team_gto_winning_drivers\"",
+          "columns": [
+            "gto_winning_team_gto_winning_drivers"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "qwen3-max"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"circuit\", \"gto_winning_team_gto_winning_drivers\"]",
+          "columns": [
+            "circuit",
+            "gto_winning_team_gto_winning_drivers"
+          ]
+        }
+      ]
+    },
+    "nu-1145": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"position\", \"officer\", \"current_officers\", \"superseded_by\"]",
+          "columns": [
+            "position",
+            "officer",
+            "current_officers",
+            "superseded_by"
+          ]
+        }
+      ]
+    },
+    "nu-1157": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"iteration\"",
+          "columns": [
+            "iteration"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"iteration\", \"location\"]",
+          "columns": [
+            "iteration",
+            "location"
+          ]
+        }
+      ]
+    },
+    "nu-1181": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"athlete\", \"judge_official\", \"coach\"]",
+          "columns": [
+            "athlete",
+            "judge_official",
+            "coach"
+          ]
+        }
+      ]
+    },
+    "nu-1187": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"period\"",
+          "columns": [
+            "period"
+          ],
+          "implementation": "param_generation",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"previous_period_deaths_per_year\" from source columns [\"deaths_per_year\"]",
+          "columns": [
+            "deaths_per_year"
+          ],
+          "new_column": "previous_period_deaths_per_year",
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"period\", \"deaths_per_year\", \"previous_period_deaths_per_year\"]",
+          "columns": [
+            "period",
+            "deaths_per_year",
+            "previous_period_deaths_per_year"
+          ]
+        }
+      ]
+    },
+    "nu-1213": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"featuring_artist_flag\" from source columns [\"title\"]",
+          "columns": [
+            "title"
+          ],
+          "new_column": "featuring_artist_flag",
+          "implementation": "param_generation",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"title\"]",
+          "columns": [
+            "title",
+            "featuring_artist_flag"
+          ]
+        }
+      ]
+    },
+    "nu-1218": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"year\"",
+          "columns": [
+            "year"
+          ],
+          "implementation": "param_generation",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"state_territory_mens_division\"]",
+          "columns": [
+            "year",
+            "state_territory_mens_division"
+          ]
+        }
+      ]
+    },
+    "nu-1242": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"total_spectatorship\"",
+          "columns": [
+            "total_spectatorship"
+          ],
+          "implementation": "param_generation",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"competition\", \"total_spectatorship\", \"average_match_attendance\"]",
+          "columns": [
+            "competition",
+            "total_spectatorship",
+            "average_match_attendance"
+          ]
+        }
+      ]
+    },
+    "nu-1254": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"quantity\"",
+          "columns": [
+            "quantity"
+          ],
+          "implementation": "param_generation",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"fuel_propulsion\", \"quantity\"]",
+          "columns": [
+            "fuel_propulsion",
+            "quantity"
+          ]
+        }
+      ]
+    },
+    "nu-1278": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"name\"",
+          "columns": [
+            "name"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.3-codex"
+        }
+      ]
+    },
+    "nu-1286": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date\"",
+          "columns": [
+            "date"
+          ],
+          "implementation": "param_generation",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"score_gap\" from source columns [\"score\"]",
+          "columns": [
+            "score"
+          ],
+          "new_column": "score_gap",
+          "implementation": "param_generation",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"score\", \"opponent\", \"score_gap\"]",
+          "columns": [
+            "date",
+            "score",
+            "opponent",
+            "score_gap"
+          ]
+        }
+      ]
+    },
+    "nu-1293": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"notes\"",
+          "columns": [
+            "notes"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"competition\", \"event\", \"notes\"]",
+          "columns": [
+            "competition",
+            "event",
+            "notes"
+          ]
+        }
+      ]
+    },
+    "nu-1312": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"time_retired\"",
+          "columns": [
+            "time_retired"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "qwen3-max"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"elapsed_time\" from source columns [\"time_retired\"]",
+          "columns": [
+            "time_retired"
+          ],
+          "new_column": "elapsed_time",
+          "implementation": "direct_codegen",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"time_retired\", \"elapsed_time\"]",
+          "columns": [
+            "name",
+            "time_retired",
+            "elapsed_time"
+          ]
+        }
+      ]
+    },
+    "nu-1383": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"loa_metres\"",
+          "columns": [
+            "loa_metres"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"loa_category\" from source columns [\"loa_metres\"]",
+          "columns": [
+            "loa_metres"
+          ],
+          "new_column": "loa_category",
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"yacht\", \"loa_metres\", \"yacht_type\", \"loa_category\"]",
+          "columns": [
+            "yacht",
+            "loa_metres",
+            "yacht_type",
+            "loa_category"
+          ]
+        }
+      ]
+    },
+    "nu-1404": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"decimal_32\", \"format\"]",
+          "columns": [
+            "decimal_32",
+            "format"
+          ]
+        }
+      ]
+    },
+    "nu-1408": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"college\"",
+          "columns": [
+            "college"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"college\", \"pick_number\"]",
+          "columns": [
+            "college",
+            "pick_number"
+          ]
+        }
+      ]
+    },
+    "nu-1416": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"points\"",
+          "columns": [
+            "points"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"points\"]",
+          "columns": [
+            "name",
+            "points"
+          ]
+        }
+      ]
+    },
+    "nu-1425": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"wins\"",
+          "columns": [
+            "wins"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"country\", \"wins\"]",
+          "columns": [
+            "country",
+            "wins"
+          ]
+        }
+      ]
+    },
+    "nu-1433": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date\"",
+          "columns": [
+            "date"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "qwen3-max"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"wrestler\", \"date\", \"notes\"]",
+          "columns": [
+            "wrestler",
+            "date",
+            "notes"
+          ]
+        }
+      ]
+    },
+    "nu-1494": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"month\" from source columns [\"air_date\"]",
+          "columns": [
+            "air_date"
+          ],
+          "new_column": "month",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"number\", \"air_date\", \"month\"]",
+          "columns": [
+            "number",
+            "air_date",
+            "month"
+          ]
+        }
+      ]
+    },
+    "nu-1514": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"length_mi\"",
+          "columns": [
+            "length_mi"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "qwen3-max"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"length_mi\"]",
+          "columns": [
+            "name",
+            "length_mi"
+          ]
+        }
+      ]
+    },
+    "nu-1545": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"country\"",
+          "columns": [
+            "country"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "qwen3-max"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"country\", \"height_metres_ft\", \"structural_type\"]",
+          "columns": [
+            "name",
+            "country",
+            "height_metres_ft",
+            "structural_type"
+          ]
+        }
+      ]
+    },
+    "nu-1592": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"student_teacher_ratio\"",
+          "columns": [
+            "student_teacher_ratio"
+          ],
+          "implementation": "param_generation",
+          "model": "claude-sonnet-4-6"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"school_name\", \"student_teacher_ratio\"]",
+          "columns": [
+            "school_name",
+            "student_teacher_ratio"
+          ]
+        }
+      ]
+    },
+    "nu-1608": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"place\"",
+          "columns": [
+            "place"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"first-place_count\" from source columns [\"place\"]",
+          "columns": [
+            "place"
+          ],
+          "new_column": "first-place_count",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"place\", \"first-place_count\"]",
+          "columns": [
+            "place",
+            "first-place_count"
+          ]
+        }
+      ]
+    },
+    "nu-1612": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"final_points\"",
+          "columns": [
+            "final_points"
+          ],
+          "implementation": "param_generation",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"diver\", \"final_points\"]",
+          "columns": [
+            "diver",
+            "final_points"
+          ]
+        }
+      ]
+    },
+    "nu-1614": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"quantity\"",
+          "columns": [
+            "quantity"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"nation\", \"quantity\", \"type\"]",
+          "columns": [
+            "nation",
+            "quantity",
+            "type"
+          ]
+        }
+      ]
+    },
+    "nu-1630": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"surface\"",
+          "columns": [
+            "surface"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        }
+      ]
+    },
+    "nu-1665": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"representative\", \"party\"]",
+          "columns": [
+            "representative",
+            "party"
+          ]
+        }
+      ]
+    },
+    "nu-1697": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"season\"",
+          "columns": [
+            "season"
+          ],
+          "implementation": "param_generation",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"season\", \"runner_up\", \"head_coach\"]",
+          "columns": [
+            "season",
+            "runner_up",
+            "head_coach"
+          ]
+        }
+      ]
+    },
+    "nu-1715": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"year\"",
+          "columns": [
+            "year"
+          ],
+          "implementation": "param_generation",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"date\", \"winner\", \"result\"]",
+          "columns": [
+            "year",
+            "date",
+            "winner",
+            "result"
+          ]
+        }
+      ]
+    },
+    "nu-1721": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"regular_season\"",
+          "columns": [
+            "regular_season"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"regular_season\"]",
+          "columns": [
+            "year",
+            "regular_season"
+          ]
+        }
+      ]
+    },
+    "nu-1728": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date\"",
+          "columns": [
+            "date"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"match\", \"date\", \"venue\"]",
+          "columns": [
+            "match",
+            "date",
+            "venue"
+          ]
+        }
+      ]
+    },
+    "nu-1745": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"attendance\"",
+          "columns": [
+            "attendance"
+          ],
+          "implementation": "param_generation",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"opponent\", \"venue\", \"attendance\"]",
+          "columns": [
+            "date",
+            "opponent",
+            "venue",
+            "attendance"
+          ]
+        }
+      ]
+    },
+    "nu-1760": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"opening\"",
+          "columns": [
+            "opening"
+          ],
+          "implementation": "param_generation",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"station_name_english\", \"opening\"]",
+          "columns": [
+            "station_name_english",
+            "opening"
+          ]
+        }
+      ]
+    },
+    "nu-1767": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"age_at_end_date\"",
+          "columns": [
+            "age_at_end_date"
+          ],
+          "implementation": "param_generation",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"president\", \"age_at_end_date\", \"duration_days\"]",
+          "columns": [
+            "president",
+            "age_at_end_date",
+            "duration_days"
+          ]
+        }
+      ]
+    },
+    "nu-1768": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"binary\"",
+          "columns": [
+            "binary"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"binary\", \"decimal\"]",
+          "columns": [
+            "binary",
+            "decimal"
+          ]
+        }
+      ]
+    },
+    "nu-1781": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"rank\"",
+          "columns": [
+            "rank"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"contestant\", \"rank\"]",
+          "columns": [
+            "contestant",
+            "rank"
+          ]
+        }
+      ]
+    },
+    "nu-1783": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"viewers_m\"",
+          "columns": [
+            "viewers_m"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"count_episodes_above_8m\" from source columns [\"viewers_m\"]",
+          "columns": [
+            "viewers_m"
+          ],
+          "new_column": "count_episodes_above_8m",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"viewers_m\", \"count_episodes_above_8m\"]",
+          "columns": [
+            "viewers_m",
+            "count_episodes_above_8m"
+          ]
+        }
+      ]
+    },
+    "nu-1790": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"head_coach\"]",
+          "columns": [
+            "head_coach"
+          ]
+        }
+      ]
+    },
+    "nu-1806": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"team_1\", \"team_2\", \"agg\"]",
+          "columns": [
+            "team_1",
+            "team_2",
+            "agg"
+          ]
+        }
+      ]
+    },
+    "nu-1872": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"nationality\"",
+          "columns": [
+            "nationality"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.1-codex-mini"
+        }
+      ]
+    },
+    "nu-1879": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"laps\"",
+          "columns": [
+            "laps"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"drove_at_least_86_laps\" from source columns [\"laps\"]",
+          "columns": [
+            "laps"
+          ],
+          "new_column": "drove_at_least_86_laps",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"driver\", \"laps\", \"drove_at_least_86_laps\"]",
+          "columns": [
+            "driver",
+            "laps",
+            "drove_at_least_86_laps"
+          ]
+        }
+      ]
+    },
+    "nu-1934": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"seasons_played\"",
+          "columns": [
+            "seasons_played"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"team\", \"seasons_played\"]",
+          "columns": [
+            "team",
+            "seasons_played"
+          ]
+        }
+      ]
+    },
+    "nu-1937": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"age\"",
+          "columns": [
+            "age"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"contestant\", \"age\"]",
+          "columns": [
+            "contestant",
+            "age"
+          ]
+        }
+      ]
+    },
+    "nu-1961": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"winner\", \"jockey\"]",
+          "columns": [
+            "year",
+            "winner",
+            "jockey"
+          ]
+        }
+      ]
+    },
+    "nu-1983": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date\"",
+          "columns": [
+            "date"
+          ],
+          "implementation": "param_generation",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"location\"]",
+          "columns": [
+            "date",
+            "location"
+          ]
+        }
+      ]
+    },
+    "nu-1987": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"quantity\"",
+          "columns": [
+            "quantity"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"nation\", \"quantity\"]",
+          "columns": [
+            "nation",
+            "quantity"
+          ]
+        }
+      ]
+    },
+    "nu-2025": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date\"",
+          "columns": [
+            "date"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"points\" from source columns [\"result\"]",
+          "columns": [
+            "result"
+          ],
+          "new_column": "points",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"opponent\", \"result\"]",
+          "columns": [
+            "date",
+            "opponent",
+            "result",
+            "points"
+          ]
+        }
+      ]
+    },
+    "nu-2057": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"place\"",
+          "columns": [
+            "place"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"place\", \"player\"]",
+          "columns": [
+            "place",
+            "player"
+          ]
+        }
+      ]
+    },
+    "nu-2070": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"capacity\"",
+          "columns": [
+            "capacity"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"stadium\", \"capacity\"]",
+          "columns": [
+            "stadium",
+            "capacity"
+          ]
+        }
+      ]
+    },
+    "nu-2100": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"route\", \"name\", \"major_streets\", \"history\"]",
+          "columns": [
+            "route",
+            "name",
+            "major_streets",
+            "history"
+          ]
+        }
+      ]
+    },
+    "nu-2106": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"entrant\"",
+          "columns": [
+            "entrant"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        }
+      ]
+    },
+    "nu-2114": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"height\"",
+          "columns": [
+            "height"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"contestant\", \"height\"]",
+          "columns": [
+            "contestant",
+            "height"
+          ]
+        }
+      ]
+    },
+    "nu-2117": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date\"",
+          "columns": [
+            "date"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        }
+      ]
+    },
+    "nu-2135": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"country\" from source columns [\"constructor\"]",
+          "columns": [
+            "constructor"
+          ],
+          "new_column": "country",
+          "implementation": "param_generation",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"driver\", \"constructor\", \"country\"]",
+          "columns": [
+            "driver",
+            "constructor",
+            "country"
+          ]
+        }
+      ]
+    },
+    "nu-2170": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"to\"",
+          "columns": [
+            "to"
+          ],
+          "implementation": "codegen_self_correction",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"current\" from source columns [\"to\"]",
+          "columns": [
+            "to"
+          ],
+          "new_column": "current",
+          "implementation": "codegen_self_correction",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"to\"]",
+          "columns": [
+            "name",
+            "to",
+            "current"
+          ]
+        }
+      ]
+    },
+    "nu-2204": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"festival\"]",
+          "columns": [
+            "date",
+            "festival"
+          ]
+        }
+      ]
+    },
+    "nu-2256": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"races\"",
+          "columns": [
+            "races"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"season\", \"races\"]",
+          "columns": [
+            "season",
+            "races"
+          ]
+        }
+      ]
+    },
+    "nu-2257": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"hot_black_singles\", \"club_play_singles\"]",
+          "columns": [
+            "year",
+            "hot_black_singles",
+            "club_play_singles"
+          ]
+        }
+      ]
+    },
+    "nu-2269": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"client\", \"area_of_operation\"]",
+          "columns": [
+            "client",
+            "area_of_operation"
+          ]
+        }
+      ]
+    },
+    "nu-2296": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"height_metres_ft\"",
+          "columns": [
+            "height_metres_ft"
+          ],
+          "implementation": "codegen_self_correction",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"country\", \"height_metres_ft\", \"name\"]",
+          "columns": [
+            "country",
+            "height_metres_ft",
+            "name"
+          ]
+        }
+      ]
+    },
+    "nu-2301": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"tires\"",
+          "columns": [
+            "tires"
+          ],
+          "implementation": "codegen_self_correction",
+          "model": "qwen3-coder-flash"
+        }
+      ]
+    },
+    "nu-2315": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"year\"",
+          "columns": [
+            "year"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"result\"",
+          "columns": [
+            "result"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"work\", \"result\"]",
+          "columns": [
+            "year",
+            "work",
+            "result"
+          ]
+        }
+      ]
+    },
+    "nu-2321": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"incumbent_electoral_history\"",
+          "columns": [
+            "incumbent_electoral_history"
+          ],
+          "implementation": "direct_codegen",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"senatorial_career_length\" from source columns [\"incumbent_electoral_history\"]",
+          "columns": [
+            "incumbent_electoral_history"
+          ],
+          "new_column": "senatorial_career_length",
+          "implementation": "codegen_self_correction",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"incumbent_senator\", \"incumbent_electoral_history\", \"most_recent_election_results\", \"senatorial_career_length\"]",
+          "columns": [
+            "incumbent_senator",
+            "incumbent_electoral_history",
+            "most_recent_election_results",
+            "senatorial_career_length"
+          ]
+        }
+      ]
+    },
+    "nu-2398": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"term_started\"",
+          "columns": [
+            "term_started"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"term_started\"]",
+          "columns": [
+            "name",
+            "term_started"
+          ]
+        }
+      ]
+    },
+    "nu-2405": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"city_or_town\"]",
+          "columns": [
+            "city_or_town"
+          ]
+        }
+      ]
+    },
+    "nu-2411": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"nation\"",
+          "columns": [
+            "nation"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"mountain_peak\", \"nation\"]",
+          "columns": [
+            "mountain_peak",
+            "nation"
+          ]
+        }
+      ]
+    },
+    "nu-2433": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"supporting_actor\", \"nominees\"]",
+          "columns": [
+            "supporting_actor",
+            "nominees"
+          ]
+        }
+      ]
+    },
+    "nu-2436": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"total_spectatorship\"",
+          "columns": [
+            "total_spectatorship"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"threshold_indicator\" from source columns [\"total_spectatorship\"]",
+          "columns": [
+            "total_spectatorship"
+          ],
+          "new_column": "threshold_indicator",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"competition\", \"total_spectatorship\", \"threshold_indicator\"]",
+          "columns": [
+            "competition",
+            "total_spectatorship",
+            "threshold_indicator"
+          ]
+        }
+      ]
+    },
+    "nu-2440": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"season\"",
+          "columns": [
+            "season"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"goals\"",
+          "columns": [
+            "goals"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"season\", \"team\", \"goals\"]",
+          "columns": [
+            "season",
+            "team",
+            "goals"
+          ]
+        }
+      ]
+    },
+    "nu-2443": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"num\", \"pod_color\", \"short_description\", \"episode\"]",
+          "columns": [
+            "num",
+            "pod_color",
+            "short_description",
+            "episode"
+          ]
+        }
+      ]
+    },
+    "nu-2446": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"year\"",
+          "columns": [
+            "year"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"recipient\"]",
+          "columns": [
+            "year",
+            "recipient"
+          ]
+        }
+      ]
+    },
+    "nu-2447": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"european_club_game_flag\" from source columns [\"competition\"]",
+          "columns": [
+            "competition"
+          ],
+          "new_column": "european_club_game_flag",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"team\", \"competition\", \"european_club_game_flag\"]",
+          "columns": [
+            "team",
+            "competition",
+            "european_club_game_flag"
+          ]
+        }
+      ]
+    },
+    "nu-2463": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"nation\"]",
+          "columns": [
+            "name",
+            "nation"
+          ]
+        }
+      ]
+    },
+    "nu-2489": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"winning_team\", \"stadium\"]",
+          "columns": [
+            "winning_team",
+            "stadium"
+          ]
+        }
+      ]
+    },
+    "nu-2540": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"citizenship\"",
+          "columns": [
+            "citizenship"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gemini-3-flash-preview"
+        }
+      ]
+    },
+    "nu-2632": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"pennant\"",
+          "columns": [
+            "pennant"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"pennant\"]",
+          "columns": [
+            "name",
+            "pennant"
+          ]
+        }
+      ]
+    },
+    "nu-2652": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date\"",
+          "columns": [
+            "date"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"opponent\", \"result\", \"record\"]",
+          "columns": [
+            "date",
+            "opponent",
+            "result",
+            "record"
+          ]
+        }
+      ]
+    },
+    "nu-2655": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"held_record\"",
+          "columns": [
+            "held_record"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"held_record\"]",
+          "columns": [
+            "name",
+            "held_record"
+          ]
+        }
+      ]
+    },
+    "nu-2659": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"country\" from source columns [\"cyclist\"]",
+          "columns": [
+            "cyclist"
+          ],
+          "new_column": "country",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"rank\", \"cyclist\"]",
+          "columns": [
+            "rank",
+            "cyclist",
+            "country"
+          ]
+        }
+      ]
+    },
+    "nu-2670": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"team\"]",
+          "columns": [
+            "team"
+          ]
+        }
+      ]
+    },
+    "nu-2708": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"state_territory_mens_division\", \"state_territory_womens_division\"]",
+          "columns": [
+            "year",
+            "state_territory_mens_division",
+            "state_territory_womens_division"
+          ]
+        }
+      ]
+    },
+    "nu-2719": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"victories\"",
+          "columns": [
+            "victories"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"rider\", \"victories\", \"bike\"]",
+          "columns": [
+            "rider",
+            "victories",
+            "bike"
+          ]
+        }
+      ]
+    },
+    "nu-2722": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"symbol\"",
+          "columns": [
+            "symbol"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"atomic_no\", \"symbol\"]",
+          "columns": [
+            "name",
+            "atomic_no",
+            "symbol"
+          ]
+        }
+      ]
+    },
+    "nu-2754": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date_closed\"",
+          "columns": [
+            "date_closed"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"open_months\" from source columns [\"date_opened\", \"date_closed\"]",
+          "columns": [
+            "date_opened",
+            "date_closed"
+          ],
+          "new_column": "open_months",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"restaurant\", \"location\", \"date_opened\", \"date_closed\", \"open_months\"]",
+          "columns": [
+            "restaurant",
+            "location",
+            "date_opened",
+            "date_closed",
+            "open_months"
+          ]
+        }
+      ]
+    },
+    "nu-2800": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"imr_1\"",
+          "columns": [
+            "imr_1"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"period\", \"imr_1\"]",
+          "columns": [
+            "period",
+            "imr_1"
+          ]
+        }
+      ]
+    },
+    "nu-2821": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"location\"",
+          "columns": [
+            "location"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"country_in_location\" from source columns [\"location\"]",
+          "columns": [
+            "location"
+          ],
+          "new_column": "country_in_location",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"festival\", \"location\", \"country_in_location\"]",
+          "columns": [
+            "festival",
+            "location",
+            "country_in_location"
+          ]
+        }
+      ]
+    },
+    "nu-2834": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date\"",
+          "columns": [
+            "date"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"result\"]",
+          "columns": [
+            "date",
+            "result"
+          ]
+        }
+      ]
+    },
+    "nu-2847": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"overall\"",
+          "columns": [
+            "overall"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"season\", \"overall\"]",
+          "columns": [
+            "season",
+            "overall"
+          ]
+        }
+      ]
+    },
+    "nu-2861": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"column_group\"",
+          "columns": [
+            "column_group"
+          ],
+          "implementation": "param_generation",
+          "model": "gemini-3.1-pro-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"column_group\"]",
+          "columns": [
+            "name",
+            "column_group"
+          ]
+        }
+      ]
+    },
+    "nu-2866": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"country_countries_region\"",
+          "columns": [
+            "country_countries_region"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"island\", \"country_countries_region\", \"rank\"]",
+          "columns": [
+            "island",
+            "country_countries_region",
+            "rank"
+          ]
+        }
+      ]
+    },
+    "nu-2880": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"candidate\"",
+          "columns": [
+            "candidate"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        }
+      ]
+    },
+    "nu-2921": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"eps_number\"",
+          "columns": [
+            "eps_number"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"eps_number\", \"summary\"]",
+          "columns": [
+            "eps_number",
+            "summary"
+          ]
+        }
+      ]
+    },
+    "nu-2935": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"year\"",
+          "columns": [
+            "year"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"winner\"]",
+          "columns": [
+            "year",
+            "winner"
+          ]
+        }
+      ]
+    },
+    "nu-2939": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"bronze\"",
+          "columns": [
+            "bronze"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"nation\", \"bronze\"]",
+          "columns": [
+            "nation",
+            "bronze"
+          ]
+        }
+      ]
+    },
+    "nu-2982": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"2009\"",
+          "columns": [
+            "2009"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"naturalisations_by_origin\", \"2009\", \"percent_total_2009\"]",
+          "columns": [
+            "naturalisations_by_origin",
+            "2009",
+            "percent_total_2009"
+          ]
+        }
+      ]
+    },
+    "nu-3023": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"year\"",
+          "columns": [
+            "year"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"winner\"]",
+          "columns": [
+            "year",
+            "winner"
+          ]
+        }
+      ]
+    },
+    "nu-3060": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date\"",
+          "columns": [
+            "date"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"tournament\"]",
+          "columns": [
+            "date",
+            "tournament"
+          ]
+        }
+      ]
+    },
+    "nu-3067": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"pick\"",
+          "columns": [
+            "pick"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"pick\"]",
+          "columns": [
+            "pick"
+          ]
+        }
+      ]
+    },
+    "nu-3135": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"rating\"",
+          "columns": [
+            "rating"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"episode\", \"rating\"]",
+          "columns": [
+            "episode",
+            "rating"
+          ]
+        }
+      ]
+    },
+    "nu-3165": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"partnering\"",
+          "columns": [
+            "partnering"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        }
+      ]
+    },
+    "nu-3173": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"time_difference\" from source columns [\"time_retired\"]",
+          "columns": [
+            "time_retired"
+          ],
+          "new_column": "time_difference",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"driver\", \"time_retired\", \"time_difference\"]",
+          "columns": [
+            "driver",
+            "time_retired",
+            "time_difference"
+          ]
+        }
+      ]
+    },
+    "nu-3180": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"title\", \"number\"]",
+          "columns": [
+            "title",
+            "number"
+          ]
+        }
+      ]
+    },
+    "nu-3195": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"title\", \"air_date\"]",
+          "columns": [
+            "title",
+            "air_date"
+          ]
+        }
+      ]
+    },
+    "nu-3207": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"took_office\"",
+          "columns": [
+            "took_office"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"left_office\"",
+          "columns": [
+            "left_office"
+          ],
+          "implementation": "param_generation",
+          "model": "qwen3-coder-plus"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"time_span\" from source columns [\"took_office\", \"left_office\"]",
+          "columns": [
+            "took_office",
+            "left_office"
+          ],
+          "new_column": "time_span",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"party_leader\", \"took_office\", \"left_office\", \"time_span\"]",
+          "columns": [
+            "party_leader",
+            "took_office",
+            "left_office",
+            "time_span"
+          ]
+        }
+      ]
+    },
+    "nu-3211": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"point_margin\" from source columns [\"result\"]",
+          "columns": [
+            "result"
+          ],
+          "new_column": "point_margin",
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"result\"]",
+          "columns": [
+            "result",
+            "point_margin"
+          ]
+        }
+      ]
+    },
+    "nu-3224": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"call_sign\"",
+          "columns": [
+            "call_sign"
+          ],
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"letter_k_presence\" from source columns [\"call_sign\"]",
+          "columns": [
+            "call_sign"
+          ],
+          "new_column": "letter_k_presence",
+          "implementation": "direct_reasoning",
+          "model": "gpt-5.4-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"call_sign\", \"letter_k_presence\"]",
+          "columns": [
+            "call_sign",
+            "letter_k_presence"
+          ]
+        }
+      ]
+    },
+    "nu-3227": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"match_participant\" from source columns [\"team_europe\", \"team_usa\"]",
+          "columns": [
+            "team_europe",
+            "team_usa"
+          ],
+          "new_column": "match_participant",
+          "implementation": "direct_reasoning",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"team_europe\", \"team_usa\", \"match_no\", \"match_participant\"]",
+          "columns": [
+            "team_europe",
+            "team_usa",
+            "match_no",
+            "match_participant"
+          ]
+        }
+      ]
+    },
+    "nu-3229": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"driver_count\" from source columns [\"driver\"]",
+          "columns": [
+            "driver"
+          ],
+          "new_column": "driver_count",
+          "implementation": "param_generation_self_correction",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"team\", \"driver\", \"driver_count\"]",
+          "columns": [
+            "team",
+            "driver",
+            "driver_count"
+          ]
+        }
+      ]
+    },
+    "nu-3242": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"year\"",
+          "columns": [
+            "year"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"playoffs\"]",
+          "columns": [
+            "year",
+            "playoffs"
+          ]
+        }
+      ]
+    },
+    "nu-3244": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"total\"",
+          "columns": [
+            "total"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"driver\", \"total\"]",
+          "columns": [
+            "driver",
+            "total"
+          ]
+        }
+      ]
+    },
+    "nu-3247": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"points_against\"",
+          "columns": [
+            "points_against"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"opponent\", \"points_against\"]",
+          "columns": [
+            "opponent",
+            "points_against"
+          ]
+        }
+      ]
+    },
+    "nu-3248": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"date\"",
+          "columns": [
+            "date"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"location\"]",
+          "columns": [
+            "date",
+            "location"
+          ]
+        }
+      ]
+    },
+    "nu-3272": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"unnamed_2\", \"tournament_name\"]",
+          "columns": [
+            "unnamed_2",
+            "tournament_name"
+          ]
+        }
+      ]
+    },
+    "nu-3298": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"medal_count\" from source columns [\"gold\", \"silver\", \"bronze\"]",
+          "columns": [
+            "gold",
+            "silver",
+            "bronze"
+          ],
+          "new_column": "medal_count",
+          "implementation": "direct_reasoning",
+          "model": "qwen3-max"
+        }
+      ]
+    },
+    "nu-3305": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"year\"",
+          "columns": [
+            "year"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"manufacturer\", \"model\"]",
+          "columns": [
+            "year",
+            "manufacturer",
+            "model"
+          ]
+        }
+      ]
+    },
+    "nu-3309": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"year\"",
+          "columns": [
+            "year"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4"
+        }
+      ]
+    },
+    "nu-3312": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"unicode_name\"]",
+          "columns": [
+            "name",
+            "unicode_name"
+          ]
+        }
+      ]
+    },
+    "nu-3318": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\"]",
+          "columns": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "nu-3358": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"representative\", \"party\"]",
+          "columns": [
+            "representative",
+            "party"
+          ]
+        }
+      ]
+    },
+    "nu-3389": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"police_force_affiliation\" from source columns [\"notes\"]",
+          "columns": [
+            "notes"
+          ],
+          "new_column": "police_force_affiliation",
+          "implementation": "param_generation",
+          "model": "gpt-5.1-codex-mini"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"character\", \"notes\"]",
+          "columns": [
+            "character",
+            "notes",
+            "police_force_affiliation"
+          ]
+        }
+      ]
+    },
+    "nu-3449": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"total_medals\" from source columns [\"gold\", \"silver\", \"bronze\"]",
+          "columns": [
+            "gold",
+            "silver",
+            "bronze"
+          ],
+          "new_column": "total_medals",
+          "implementation": "direct_reasoning",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"nation\", \"gold\", \"silver\", \"bronze\", \"total_medals\"]",
+          "columns": [
+            "nation",
+            "gold",
+            "silver",
+            "bronze",
+            "total_medals"
+          ]
+        }
+      ]
+    },
+    "nu-3451": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"type\", \"status\"]",
+          "columns": [
+            "type",
+            "status"
+          ]
+        }
+      ]
+    },
+    "nu-3465": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"ordered\"",
+          "columns": [
+            "ordered"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Augment",
+          "requirement": "derive \"previous_ship\" from source columns [\"name\", \"ordered\"]",
+          "columns": [
+            "name",
+            "ordered"
+          ],
+          "new_column": "previous_ship",
+          "implementation": "direct_reasoning",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"ordered\", \"previous_ship\"]",
+          "columns": [
+            "name",
+            "ordered",
+            "previous_ship"
+          ]
+        }
+      ]
+    },
+    "nu-3502": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"score\"",
+          "columns": [
+            "score"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"opponents\", \"score\"]",
+          "columns": [
+            "date",
+            "opponents",
+            "score"
+          ]
+        }
+      ]
+    },
+    "nu-3514": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"year\"",
+          "columns": [
+            "year"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"state_territory_mens_division\"]",
+          "columns": [
+            "year",
+            "state_territory_mens_division"
+          ]
+        }
+      ]
+    },
+    "nu-3527": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"loa_metres\"",
+          "columns": [
+            "loa_metres"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"yacht\", \"loa_metres\"]",
+          "columns": [
+            "yacht",
+            "loa_metres"
+          ]
+        }
+      ]
+    },
+    "nu-3557": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"next_eclipse_after_122\" from source columns [\"december_25_26_122\", \"october_13_14_124\"]",
+          "columns": [
+            "december_25_26_122",
+            "october_13_14_124"
+          ],
+          "new_column": "next_eclipse_after_122",
+          "implementation": "direct_reasoning",
+          "model": "claude-haiku-4-5-20251001"
+        }
+      ]
+    },
+    "nu-3572": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"year\"",
+          "columns": [
+            "year"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"result\", \"award\", \"film\"]",
+          "columns": [
+            "year",
+            "result",
+            "award",
+            "film"
+          ]
+        }
+      ]
+    },
+    "nu-3580": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"station\", \"station_connections\", \"date_opened\", \"station_parking\", \"city_neighborhood\"]",
+          "columns": [
+            "station",
+            "station_connections",
+            "date_opened",
+            "station_parking",
+            "city_neighborhood"
+          ]
+        }
+      ]
+    },
+    "nu-3596": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"cost\"",
+          "columns": [
+            "cost"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"cost\"]",
+          "columns": [
+            "name",
+            "cost"
+          ]
+        }
+      ]
+    },
+    "nu-3598": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"success_score\" from source columns [\"regular_season\", \"playoffs\", \"open_cup\"]",
+          "columns": [
+            "regular_season",
+            "playoffs",
+            "open_cup"
+          ],
+          "new_column": "success_score",
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"regular_season\", \"playoffs\", \"open_cup\", \"success_score\"]",
+          "columns": [
+            "year",
+            "regular_season",
+            "playoffs",
+            "open_cup",
+            "success_score"
+          ]
+        }
+      ]
+    },
+    "nu-3603": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"1975_1979_obverse\"",
+          "columns": [
+            "1975_1979_obverse"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"1981_obverse\"",
+          "columns": [
+            "1981_obverse"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "gpt-5.4"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"1975_1979_obverse\", \"1981_obverse\"]",
+          "columns": [
+            "1975_1979_obverse",
+            "1981_obverse"
+          ]
+        }
+      ]
+    },
+    "nu-3646": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"height\"",
+          "columns": [
+            "height"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"contestant\", \"height\"]",
+          "columns": [
+            "contestant",
+            "height"
+          ]
+        }
+      ]
+    },
+    "nu-3666": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"representative\", \"party\"]",
+          "columns": [
+            "representative",
+            "party"
+          ]
+        }
+      ]
+    },
+    "nu-3682": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"week\"",
+          "columns": [
+            "week"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"week\", \"opponent\"]",
+          "columns": [
+            "week",
+            "opponent"
+          ]
+        }
+      ]
+    },
+    "nu-3710": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"viewers\"",
+          "columns": [
+            "viewers"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "claude-sonnet-4-6"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"number\", \"episode\", \"viewers\"]",
+          "columns": [
+            "number",
+            "episode",
+            "viewers"
+          ]
+        }
+      ]
+    },
+    "nu-3732": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"artist\"",
+          "columns": [
+            "artist"
+          ],
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"artist\", \"billboard_hot_100\"]",
+          "columns": [
+            "artist",
+            "billboard_hot_100"
+          ]
+        }
+      ]
+    },
+    "nu-3795": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"prize_money_usd\"",
+          "columns": [
+            "prize_money_usd"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"official_title\", \"prize_money_usd\"]",
+          "columns": [
+            "official_title",
+            "prize_money_usd"
+          ]
+        }
+      ]
+    },
+    "nu-3804": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"zoom\"",
+          "columns": [
+            "zoom"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"zoom\", \"cast_member_1\", \"cast_member_2\", \"cast_member_3\", \"cast_member_4\", \"cast_member_5\", \"cast_member_6\", \"cast_member_7\"]",
+          "columns": [
+            "zoom",
+            "cast_member_1",
+            "cast_member_2",
+            "cast_member_3",
+            "cast_member_4",
+            "cast_member_5",
+            "cast_member_6",
+            "cast_member_7"
+          ]
+        }
+      ]
+    },
+    "nu-3828": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"single\"",
+          "columns": [
+            "single"
+          ],
+          "implementation": "direct_codegen",
+          "model": "qwen3-coder-flash"
+        }
+      ]
+    },
+    "nu-3840": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"attendance\"",
+          "columns": [
+            "attendance"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"iteration\", \"dates\", \"attendance\"]",
+          "columns": [
+            "iteration",
+            "dates",
+            "attendance"
+          ]
+        }
+      ]
+    },
+    "nu-3847": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"area_served\", \"callsign\", \"fate\"]",
+          "columns": [
+            "area_served",
+            "callsign",
+            "fate"
+          ]
+        }
+      ]
+    },
+    "nu-3859": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"mvp\"",
+          "columns": [
+            "mvp"
+          ],
+          "implementation": "direct_codegen",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"newcomer_of_the_year\"",
+          "columns": [
+            "newcomer_of_the_year"
+          ],
+          "implementation": "direct_codegen",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"mvp\", \"newcomer_of_the_year\"]",
+          "columns": [
+            "mvp",
+            "newcomer_of_the_year"
+          ]
+        }
+      ]
+    },
+    "nu-3893": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"identity_reveal_event\" from source columns [\"membership_notes\"]",
+          "columns": [
+            "membership_notes"
+          ],
+          "new_column": "identity_reveal_event",
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"character\", \"membership_notes\"]",
+          "columns": [
+            "character",
+            "membership_notes",
+            "identity_reveal_event"
+          ]
+        }
+      ]
+    },
+    "nu-3897": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"year\" from source columns [\"date\"]",
+          "columns": [
+            "date"
+          ],
+          "new_column": "year",
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"tournament\"]",
+          "columns": [
+            "date",
+            "tournament",
+            "year"
+          ]
+        }
+      ]
+    },
+    "nu-3903": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"robots_name\", \"occupation\"]",
+          "columns": [
+            "robots_name",
+            "occupation"
+          ]
+        }
+      ]
+    },
+    "nu-3905": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"event\", \"gold\", \"silver\", \"bronze\"]",
+          "columns": [
+            "event",
+            "gold",
+            "silver",
+            "bronze"
+          ]
+        }
+      ]
+    },
+    "nu-3909": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"representative\", \"home_town_county\"]",
+          "columns": [
+            "representative",
+            "home_town_county"
+          ]
+        }
+      ]
+    },
+    "nu-3912": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"event\", \"athlete\", \"record\"]",
+          "columns": [
+            "event",
+            "athlete",
+            "record"
+          ]
+        }
+      ]
+    },
+    "nu-3951": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"tv\"",
+          "columns": [
+            "tv"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"date\", \"time\", \"site\", \"tv\"]",
+          "columns": [
+            "date",
+            "time",
+            "site",
+            "tv"
+          ]
+        }
+      ]
+    },
+    "nu-3983": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"year\"",
+          "columns": [
+            "year"
+          ],
+          "implementation": "direct_codegen",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"finish\"",
+          "columns": [
+            "finish"
+          ],
+          "implementation": "direct_codegen",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"year\", \"finish\", \"team\"]",
+          "columns": [
+            "year",
+            "finish",
+            "team"
+          ]
+        }
+      ]
+    },
+    "nu-4014": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"attendance\"",
+          "columns": [
+            "attendance"
+          ],
+          "implementation": "direct_codegen",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"location\", \"attendance\"]",
+          "columns": [
+            "location",
+            "attendance"
+          ]
+        }
+      ]
+    },
+    "nu-4049": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"air_date_order\" from source columns [\"original_air_date\"]",
+          "columns": [
+            "original_air_date"
+          ],
+          "new_column": "air_date_order",
+          "implementation": "param_generation_self_correction",
+          "model": "gemini-3-flash-preview"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"written_by\", \"original_air_date\", \"air_date_order\"]",
+          "columns": [
+            "written_by",
+            "original_air_date",
+            "air_date_order"
+          ]
+        }
+      ]
+    },
+    "nu-4084": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"win_percent\"",
+          "columns": [
+            "win_percent"
+          ],
+          "implementation": "direct_codegen",
+          "model": "qwen3-coder-flash"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"conference\", \"record\", \"win_percent\"]",
+          "columns": [
+            "conference",
+            "record",
+            "win_percent"
+          ]
+        }
+      ]
+    },
+    "nu-4119": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"is_top_3\" from source columns [\"place\"]",
+          "columns": [
+            "place"
+          ],
+          "new_column": "is_top_3",
+          "implementation": "direct_critic_refine",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"school\", \"season\", \"place\", \"is_top_3\"]",
+          "columns": [
+            "school",
+            "season",
+            "place",
+            "is_top_3"
+          ]
+        }
+      ]
+    },
+    "nu-4178": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"is_4th_place\" from source columns [\"past_season\"]",
+          "columns": [
+            "past_season"
+          ],
+          "new_column": "is_4th_place",
+          "implementation": "param_generation",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"team\", \"head_coach\", \"past_season\", \"is_4th_place\"]",
+          "columns": [
+            "team",
+            "head_coach",
+            "past_season",
+            "is_4th_place"
+          ]
+        }
+      ]
+    },
+    "nu-4201": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"place\", \"code\"]",
+          "columns": [
+            "place",
+            "code"
+          ]
+        }
+      ]
+    },
+    "nu-4243": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Normalize",
+          "requirement": "normalize column \"pennant\"",
+          "columns": [
+            "pennant"
+          ],
+          "implementation": "direct_critic_refine",
+          "model": "claude-sonnet-4-6"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"name\", \"pennant\", \"builder\"]",
+          "columns": [
+            "name",
+            "pennant",
+            "builder"
+          ]
+        }
+      ]
+    },
+    "nu-4303": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"number_of_times_in_sweet_sixteen\" from source columns [\"sweet_sixteen\"]",
+          "columns": [
+            "sweet_sixteen"
+          ],
+          "new_column": "number_of_times_in_sweet_sixteen",
+          "implementation": "param_generation",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"conference\", \"sweet_sixteen\", \"number_of_times_in_sweet_sixteen\"]",
+          "columns": [
+            "conference",
+            "sweet_sixteen",
+            "number_of_times_in_sweet_sixteen"
+          ]
+        }
+      ]
+    },
+    "nu-4316": {
+      "status": "ok",
+      "steps": [
+        {
+          "operator": "Augment",
+          "requirement": "derive \"medal_total\" from source columns [\"gold\", \"silver\", \"bronze\"]",
+          "columns": [
+            "gold",
+            "silver",
+            "bronze"
+          ],
+          "new_column": "medal_total",
+          "implementation": "param_generation",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "operator": "Filter",
+          "requirement": "keep only columns [\"nation\", \"gold\", \"silver\", \"bronze\", \"medal_total\"]",
+          "columns": [
+            "nation",
+            "gold",
+            "silver",
+            "bronze",
+            "medal_total"
+          ]
+        }
+      ]
+    }
+  }
+}
