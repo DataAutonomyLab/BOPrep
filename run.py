@@ -17,7 +17,7 @@ ANSWER_MODEL = "gpt-5.1-codex-mini"
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
-OUTPUT_DIR = ROOT / "outputs"
+OUTPUT_DIR = ROOT / "result"
 ESTIMATOR_DIR = ROOT / "code"    # or OUTPUT_DIR / "estimators" for new profiles
 
 
@@ -60,7 +60,7 @@ def main():
 
     sys.path.insert(1, str(DATA_DIR))
     from data_loader import load_examples
-    examples = load_examples(DATASET, DATA_DIR / DATASET, OUTPUT_DIR, SAMPLE_SIZE, SEED)
+    examples = load_examples(DATASET, DATA_DIR / DATASET, OUTPUT_DIR / ".cache", SAMPLE_SIZE, SEED)
     config = dict(dataset=DATASET, sample_size=len(examples), seed=SEED, budget_usd=budget,
                   estimator_dir=str(ESTIMATOR_DIR), kappa=KAPPA, sketches=SKETCHES, planner=PLANNER_MODEL, answer_model=ANSWER_MODEL)
     (out / "config.json").write_text(json.dumps(config, indent=2), encoding="utf8")

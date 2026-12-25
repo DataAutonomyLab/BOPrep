@@ -12,7 +12,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "data"))
-os.environ.setdefault("BOPREP_TMP_DIR", str(ROOT / "outputs" / "profiling"))
+os.environ.setdefault("BOPREP_TMP_DIR", str(ROOT / "result" / "estimators" / "profiling"))
 
 
 from global_values import (
@@ -426,7 +426,7 @@ def main():
     scan_sample_num = max(int(args.sample_num), int(args.max_scan_samples))
     datas = load_wikitq(ROOT / "data" / "wikitq", args.split, scan_sample_num, args.seed)
 
-    out_dir = str(ROOT / "outputs" / "estimators")
+    out_dir = str(ROOT / "result" / "estimators")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, f"{args.out_name}.json")
 
